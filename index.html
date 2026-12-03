@@ -666,6 +666,9 @@ setTimeout(()=>{if(!S.authReady){S.authReady=true;render();}},6000);
 const ph=it=>(it.photos&&it.photos.length)?`<img class="ph" src="${it.photos[0]}" alt="">`:'';
 /* ---------- 真的相機 ---------- */
 let camStream=null,camStarting=false;
+/* 同一個 video 元件重複使用，重新畫面時不會黑屏 */
+const camVid=document.createElement('video');
+camVid.id='cam';camVid.className='camvid';camVid.autoplay=true;camVid.muted=true;camVid.playsInline=true;camVid.setAttribute('playsinline','');
 async function startCam(){
   if(camStream||camStarting)return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){S.camErr='fail';render();return;}
@@ -676,16 +679,20 @@ async function startCam(){
   if(!(S.view==='sell'&&S.shot<NSHOTS)){stopCam();return;}
   render();
 }
-function stopCam(){if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null;}}
+function stopCam(){if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null;camVid.srcObject=null;}}
 function syncCam(){
   if(S.view==='sell'&&S.shot<NSHOTS){
-    const v=document.getElementById('cam');
-    if(camStream&&v){v.srcObject=camStream;v.play().catch(()=>{});}
+    const slot=document.getElementById('cam');
+    if(camStream&&slot){
+      if(slot!==camVid)slot.replaceWith(camVid);
+      if(camVid.srcObject!==camStream)camVid.srcObject=camStream;
+      camVid.play().catch(()=>{});
+    }
     else if(!camStream&&!S.camErr)startCam();
   }else stopCam();
 }
 function toJpeg(src,w,h){const M=1280,k=Math.min(1,M/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.82);}
-function grab(){const v=document.getElementById('cam');if(!camStream||!v||!v.videoWidth)return null;return toJpeg(v,v.videoWidth,v.videoHeight);}
+function grab(){const v=camVid;if(!camStream||!v.videoWidth)return null;return toJpeg(v,v.videoWidth,v.videoHeight);}
 function nextShot(){let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;}
 function render(){
   const t=T();
