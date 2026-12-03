@@ -1,19 +1,9 @@
 // DormLoop — Firebase Google 登入（只允許政大帳號）
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { app } from "./firebase-app.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD1kh1m0V3moaEyX9uwVVox4n2bFGhgzFM",
-  authDomain: "dormloop-124d3.firebaseapp.com",
-  projectId: "dormloop-124d3",
-  storageBucket: "dormloop-124d3.firebasestorage.app",
-  messagingSenderId: "358095985152",
-  appId: "1:358095985152:web:e6083e931f54ac1f9116e5"
-};
-
-const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 auth.languageCode = "zh-TW";
 
@@ -49,7 +39,6 @@ function logout() { return signOut(auth); }
 window.DL_AUTH = { login, logout, get user() { return auth.currentUser; } };
 
 onAuthStateChanged(auth, (user) => {
-  // 保險：非政大帳號一律登出
   if (user && !NCCU.test(user.email || "")) { signOut(auth); return; }
   emit(user);
 });

@@ -1,0 +1,65 @@
+// DormLoop — AI 看照片，自動填好商品資訊（Firebase AI Logic + Gemini）
+import { app } from "./firebase-app.js";
+import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-ai.js";
+
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+
+const CATS = ["desk", "chair", "cabinet", "bed", "lamp", "fan", "books", "basket"];
+
+const schema = Schema.object({
+  properties: {
+    name_zh: Schema.string({ description: "繁體中文品名，簡短，例如「木製三層收納櫃」" }),
+    name_en: Schema.string({ description: "English item name, short" }),
+    category: Schema.enumString({ enum: CATS }),
+    condition: Schema.enumString({ enum: ["new", "used", "worn"], description: "new=近全新, used=輕微使用, worn=有小瑕疵" }),
+    price: Schema.integer({ description: "建議售價，新台幣整數" }),
+    desc_zh: Schema.string({ description: "繁體中文商品描述，1-2 句，寫尺寸、材質、狀況" }),
+    desc_en: Schema.string({ description: "English description, 1-2 sentences" }),
+    defects: Schema.array({
+      items: Schema.object({
+        properties: {
+          photo: Schema.integer({ description: "瑕疵出現在第幾張照片，從 0 開始" }),
+          x: Schema.number({ description: "瑕疵中心在照片中的水平位置，0-100（百分比）" }),
+          y: Schema.number({ description: "瑕疵中心在照片中的垂直位置，0-100（百分比）" }),
+          title_zh: Schema.string({ description: "繁中瑕疵名稱，例如「右側板刮痕」" }),
+          title_en: Schema.string(),
+          detail_zh: Schema.string({ description: "繁中補充，例如「約 3 公分，不影響使用」" }),
+          detail_en: Schema.string(),
+          level: Schema.integer({ description: "1=輕微, 2=明顯" })
+        }
+      })
+    })
+  }
+});
+
+const model = getGenerativeModel(ai, {
+  model: "gemini-2.5-flash",
+  generationConfig: { responseMimeType: "application/json", responseSchema: schema, temperature: 0.2 }
+});
+
+const PROMPT = `你是政大宿舍二手家具平台 DormLoop 的上架小幫手。
+以下是賣家用手機拍的同一件物品照片（依序可能是：正面、背面、側面、標籤、瑕疵特寫）。
+請判斷：品名、分類、使用狀況、建議售價、簡短描述，並找出看得到的瑕疵（刮痕、掉漆、污漬、裂痕、磨損等）。
+規則：
+- 售價用新台幣，參考學生二手行情（通常是新品價的 3～5 成），要合理、偏保守。
+- 瑕疵只列照片中真的看得到的，看不到就回傳空陣列，不要猜。
+- 瑕疵位置 x、y 是該照片中的百分比座標（左上角是 0,0）。
+- 如果照片不是家具或生活用品，仍盡量描述，分類選最接近的。`;
+
+async function analyze(dataUrls) {
+  const parts = [{ text: PROMPT }];
+  dataUrls.forEach((u, i) => {
+    const m = /^data:(image\/[a-z]+);base64,(.+)$/.exec(u);
+    if (m) { parts.push({ text: `照片 ${i}：` }); parts.push({ inlineData: { mimeType: m[1], data: m[2] } }); }
+  });
+  const result = await model.generateContent(parts);
+  const out = JSON.parse(result.response.text());
+  if (!CATS.includes(out.category)) out.category = "cabinet";
+  out.price = Math.max(0, Math.round(Number(out.price) || 0));
+  out.defects = (out.defects || []).filter(d => d && d.photo >= 0 && d.photo < dataUrls.length)
+    .map(d => ({ ...d, x: Math.min(95, Math.max(5, +d.x || 50)), y: Math.min(95, Math.max(5, +d.y || 50)), level: d.level === 2 ? 2 : 1 }));
+  return out;
+}
+
+window.DL_AI = { analyze };
+window.dispatchEvent(new Event("dl-ai-ready"));
