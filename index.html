@@ -50,7 +50,7 @@ button{cursor:pointer}
 .bar h2{margin:0;font-size:16px;font-weight:700}
 .icon-btn{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;border-radius:12px}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative}
-.nav{height:72px;flex-shrink:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav{position:relative;z-index:10;height:72px;flex-shrink:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 .nav button{height:60px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted)}
 .nav button[aria-current="page"]{color:var(--teal-deep);font-weight:700}
 .nav .sell{margin-top:-24px;color:var(--teal-deep);font-weight:700;height:auto}
