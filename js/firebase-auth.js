@@ -1,5 +1,5 @@
 // DormLoop — Firebase Google 登入（只允許政大帳號）
-import { app } from "./firebase-app.js";
+import { app } from "./firebase-app.js?v=6";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";

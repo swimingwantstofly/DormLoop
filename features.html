@@ -734,7 +734,7 @@ function review(){
   const t=T();const d=S.draft;
   const photos=`<div class="photos">${S.shots.map((v,i)=>v?(typeof v==='string'?`<img src="${v}" alt="${t.shots[i][0]}">`:`<span style="background:${TINT[i%4]}">${t.shots[i][0]}</span>`):'').join('')}</div>`;
   if(S.aiBusy) return subBar(t.review_title)+`<div class="scroll"><div class="pad" style="gap:16px">${photos}<div class="aibusy" role="status"><span class="aispin"></span><b>${t.ai_busy}</b><small>${t.ai_busy_sub}</small></div></div></div>`;
-  const banner=S.aiFail?`<div class="aibanner fail" role="alert">${svg(I.spark,18,2)}${t.ai_fail_banner}<button type="button" data-act="airetry">${t.ai_retry}</button></div>`:`<div class="aibanner">${svg(I.spark,18,2)}${t.ai_banner}</div>`;
+  const banner=S.aiFail?`<div class="aibanner fail" role="alert">${svg(I.spark,18,2)}<span>${t.ai_fail_banner}${S.aiErrText?`<br><small style="font-weight:400;font-size:11px;opacity:.75">${esc(S.aiErrText)}</small>`:''}</span><button type="button" data-act="airetry">${t.ai_retry}</button></div>`:`<div class="aibanner">${svg(I.spark,18,2)}${t.ai_banner}</div>`;
   return subBar(t.review_title)+`<div class="scroll"><form class="pad" id="reviewForm" style="gap:16px">
     ${photos}
     ${banner}
@@ -751,6 +751,7 @@ function review(){
 /* 瑕疵：AI 結果（S.aiDefs）或示範資料（REVDEF） */
 const curDefs=()=>Array.isArray(S.aiDefs)?S.aiDefs.map(x=>({photo:x.photo,x:x.x,y:x.y,zh:x.title_zh,en:x.title_en||x.title_zh,dz:x.detail_zh||'',de:x.detail_en||x.detail_zh||'',lv:x.level})):REVDEF;
 function defSection(d){
+  if(S.aiFail)return '';
   const t=T();const defs=curDefs();
   if(Array.isArray(S.aiDefs)&&!defs.length) return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.def_h}</div><span class="nodef">${svg(I.check,15,2.4)} ${t.def_none}</span></div>`;
   const pics=S.aiPics||[];
@@ -769,7 +770,7 @@ function aiErrMsg(e){const t=T();const m=String((e&&(e.message||e.code))||'');
   if(/has not been used|not enabled|PERMISSION_DENIED|API_NOT_ENABLED|403/i.test(m))return t.ai_err_setup;
   return t.ai_err;}
 async function runAI(){
-  const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;render();
+  const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;S.aiErrText='';render();
   try{
     if(!window.DL_AI) throw new Error('not-loaded');
     const r=await window.DL_AI.analyze(pics);
@@ -778,7 +779,7 @@ async function runAI(){
     S.draft={name:zh?r.name_zh:r.name_en,nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,cond:r.condition||'used',price:r.price,desc:zh?r.desc_zh:r.desc_en,descZh:r.desc_zh,descEn:r.desc_en};
     S.draft.aiName=S.draft.name;S.draft.aiDesc=S.draft.desc;
     S.aiDefs=r.defects||[];S.defOk=S.aiDefs.map(()=>1);
-  }catch(e){console.warn('[DormLoop] AI error',e);S.aiFail=true;toast(e&&e.message==='not-loaded'?T().ai_unavail:aiErrMsg(e));}
+  }catch(e){console.warn('[DormLoop] AI error',e);S.aiFail=true;S.aiErrText=String((e&&(e.message||e.code))||'').replace(/^AI:\s*/,'').slice(0,140);toast(e&&e.message==='not-loaded'?T().ai_unavail:aiErrMsg(e));}
   S.aiBusy=false;render();
 }
 function intro(){
@@ -996,7 +997,7 @@ intro();
 render();
 })();
 </script>
-<script type="module" src="js/firebase-auth.js"></script>
-<script type="module" src="js/ai.js"></script>
+<script type="module" src="js/firebase-auth.js?v=6"></script>
+<script type="module" src="js/ai.js?v=6"></script>
 </body>
 </html>
