@@ -260,6 +260,22 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--teal-deep);box-shadow:0 1px 3px rgba(30,42,58,.14)}
 .toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,42,58,.3);z-index:20}
+
+/* ===== 真的相機 ===== */
+.camvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2A2E34}
+.finder>.label,.finder>svg.ghost,.finder>p{position:relative;z-index:1}
+.finder .corner,.finder .dist,.finder .camerr{z-index:1}
+.finder.live svg.ghost{opacity:.5}
+.finder.live>p{background:rgba(20,23,27,.62);border-radius:12px;padding:8px 12px}
+.camerr{position:absolute;left:16px;right:16px;top:64px;background:rgba(20,23,27,.88);border-radius:14px;padding:14px;font-size:13px;line-height:1.6;color:#fff;text-align:center}
+.albumbtn{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#D5DBE3;cursor:pointer}
+.albumbtn i{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--night-line);background:var(--night-2);display:grid;place-items:center;color:#fff}
+.albumbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.shotsteps button.pic{background-size:cover;background-position:center}
+.shotsteps button.pic svg{opacity:0}
+.photos img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sq{position:relative;overflow:hidden}
 </style>
 </head>
 <body>
@@ -326,7 +342,7 @@ zh:{
   adv0:'示範：賣家確認預約',adv1:'示範：賣家核對取貨碼，完成交貨',
   t_booked:'已送出預約，等待賣家確認',t_conf:'賣家已確認，記得準時取貨',t_done:'取貨碼正確，交易完成！',
   t_bundle_on:'已推播給男七舍的同學',t_bundle_off:'已取消打包優惠',t_same:'只顯示男七舍 3F 的商品',t_sale:'退宿特賣：全部宿舍',
-  back:'返回',sell_title:'拍照上架 · 示範',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
+  back:'返回',sell_title:'拍照上架',cam_denied:'沒有相機權限。請在瀏覽器設定裡允許這個網站使用相機，或改從相簿選照片。',cam_fail:'相機開不起來（要用 https 網址，而且裝置要有鏡頭），可以改從相簿選照片。',cam_album:'相簿',cam_wait:'相機還在準備，稍等一下，或改從相簿選',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
   done_h:n=>`拍好 ${n} 張照片了！`,done_p:'AI 已辨識品項、尺寸與使用狀況，<br>下一步幫你確認商品資訊。',
   to_review:'下一步：確認資訊',reshoot:'重新拍攝',shutter:'拍照',skip:'略過 ›',
   review_title:'確認商品資訊',ai_banner:'AI 已幫你填好，請確認後再上架',
@@ -382,7 +398,7 @@ en:{
   adv0:'Demo: seller confirms',adv1:'Demo: seller checks the code',
   t_booked:'Request sent. Waiting for the seller.',t_conf:'Seller confirmed. See you at pickup.',t_done:'Code matched. Handoff complete!',
   t_bundle_on:'Sent to everyone in Boys’ Dorm 7',t_bundle_off:'Bundle deal cancelled',t_same:'Showing Boys’ Dorm 7, 3F only',t_sale:'Move-out sale: all dorms',
-  back:'Back',sell_title:'Photo listing · demo',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
+  back:'Back',sell_title:'Photo listing',cam_denied:'No camera permission. Allow this site to use the camera in your browser settings, or pick a photo from your album.',cam_fail:'The camera could not start (it needs an https address and a device with a camera). You can pick a photo from your album.',cam_album:'Album',cam_wait:'The camera is still starting. Wait a moment or pick from your album',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
   done_h:n=>`${n} photos taken!`,done_p:'AI has recognised the item, size and condition.<br>Next, check the details.',
   to_review:'Next: check details',reshoot:'Retake all',shutter:'Take photo',skip:'Skip ›',
   review_title:'Check your listing',ai_banner:'AI filled this in. Check it before you publish.',
@@ -476,7 +492,7 @@ function homeList(){
   if(!list.length) return head+`<p class="empty">${t.empty_home}</p>`;
   return head+`<div class="grid">${list.map(it=>`<article class="card">
     <button class="open" data-act="open" data-id="${it.id}">
-      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></span>
+      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></span>
       <span class="meta"><span class="name">${esc(tx(it.name))}</span><span class="sub">${loc(it)}</span><span class="price">NT$ ${it.price}</span></span>
     </button>${heartBtn(it)}</article>`).join('')}</div>`;
 }
@@ -491,13 +507,6 @@ function home(){
     <label class="search" for="q">${svg(I.search,18,2)}<span class="sr">${t.search_sr}</span><input id="q" type="search" value="${esc(S.query)}" placeholder="${t.search_ph}" autocomplete="off"></label>
   </div>
   <div class="tabs">${t.tabs.map((x,i)=>`<button data-act="htab" data-id="${i}" aria-pressed="${S.homeTab===i}">${x}</button>`).join('')}</div>
-  <section class="hero" aria-label="${t.hero_aria}">
-    <span class="tag">${t.hero_tag}</span>
-    <h3>${t.hero_h}</h3>
-    <p>${t.hero_p}</p>
-    <button data-act="sell">${t.hero_btn}</button>
-    <svg class="art" width="120" height="140" viewBox="0 0 120 140" fill="none" stroke="#F9C975" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M66 24l-12 28h34l-12-28zM71 52v24M24 76h92M32 76v60M108 76v60M84 76v60M84 100h24"/></svg>
-  </section>
   <div class="promos">
     <button data-act="sell"><i style="background:var(--pink-soft)">${svg(I.spark,20,2)}</i><span>${t.promo[0]}</span></button>
     <button data-act="samefloor"><i style="background:var(--blue)">${svg(I.building,20,2)}</i><span>${t.promo[1]}</span></button>
@@ -524,7 +533,7 @@ function me(){
   const rows=S.mine.map(m=>{const it=byId(m.id);
     const priceTxt=rate===null?`NT$ ${it.price}`:(rate===0?t.free:`NT$ ${Math.round(it.price*rate)}`);
     const old=rate===null?'':`<s class="sub" style="font-size:12px">NT$ ${it.price}</s>`;
-    return `<div class="row"><span class="sq" style="width:56px;height:56px;background:${tint(it)}">${svg(I[it.cat],28,1.4)}</span><span class="col" style="flex:1"><span class="name">${esc(tx(it.name))}</span><span class="pill ${m.cls}">${t.st[m.st]}</span></span><span class="col" style="align-items:flex-end">${old}<span class="price">${priceTxt}</span></span></div>`;}).join('');
+    return `<div class="row"><span class="sq" style="width:56px;height:56px;background:${tint(it)}">${svg(I[it.cat],28,1.4)}${ph(it)}</span><span class="col" style="flex:1"><span class="name">${esc(tx(it.name))}</span><span class="pill ${m.cls}">${t.st[m.st]}</span></span><span class="col" style="align-items:flex-end">${old}<span class="price">${priceTxt}</span></span></div>`;}).join('');
   const cur=S.deal===null?null:t.deal_on[String(S.deal)];
   const menu=S.dealOpen?`<div class="dealmenu" role="menu" aria-label="${t.deal_none}">${t.deal_opts.map(o=>`<button role="menuitemradio" aria-checked="${String(S.deal)===o[0]}" data-act="deal" data-id="${o[0]}"><span>${o[1]}${o[0]===SUGGEST?` <em class="sugtag">${t.tag_suggest}</em>`:''}</span>${String(S.deal)===o[0]?svg(I.check,18,2.4):''}</button>`).join('')}${S.deal!==null?`<button class="cancel" role="menuitem" data-act="deal" data-id="cancel">${t.deal_cancel}</button>`:''}</div>`:'';
   const storage=S.deal==='storage'?`<div class="storage"><b style="font-size:14px">${t.storage_title}</b><span class="sub" style="font-size:13px">${t.storage_note}</span>
@@ -552,7 +561,7 @@ function me(){
 function detail(){
   const t=T();const it=byId(S.itemId);const booked=S.orders.some(o=>o.itemId===it.id);
   return subBar(t.detail_title)+`<div class="scroll detail">
-    <div class="detail-img" style="background:${tint(it)}">${svg(I[it.cat],110,1)}<small>${t.photos}</small></div>
+    <div class="detail-img" style="background:${tint(it)}">${svg(I[it.cat],110,1)}${ph(it)}<small>${t.photos}</small></div>
     <div class="pad" style="gap:14px">
       <div class="col" style="gap:6px"><h1>${esc(tx(it.name))}</h1><div style="display:flex;align-items:center;gap:10px"><span class="price">NT$ ${it.price}</span><span class="pill ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></div></div>
       <p>${esc(tx(it.desc))}</p>
@@ -579,19 +588,19 @@ function sell(){
   const t=T();const finished=S.shot>=NSHOTS;const ci=Math.min(S.shot,NSHOTS-1);const cur=t.shots[ci];const g=SHOTGFX[ci];
   const count=S.shots.filter(Boolean).length;
   const strip=`<ol class="shotsteps" aria-label="${t.shots_aria}">${t.shots.map((s,i)=>{const c=i===S.shot?'cur':(S.shots[i]?'ok':'');
-    return `<li class="${i===S.shot?'cur':''}"><button class="${c}" data-act="pickshot" data-id="${i}" aria-label="${s[0]}${S.shots[i]?t.retake:''}">${svg(SHOTGFX[i].icon,28,1.6)}</button>${s[0]}</li>`;}).join('')}</ol>`;
+    return `<li class="${i===S.shot?'cur':''}"><button class="${c}${typeof S.shots[i]==='string'?' pic':''}" ${typeof S.shots[i]==='string'?`style="background-image:url('${S.shots[i]}')"`:''} data-act="pickshot" data-id="${i}" aria-label=""${s[0]}${S.shots[i]?t.retake:''}">${svg(SHOTGFX[i].icon,28,1.6)}</button>${s[0]}</li>`;}).join('')}</ol>`;
   const body=finished?`<div class="donebox"><span class="ok">${svg(I.check,36,2.5)}</span><h3>${t.done_h(count)}</h3><p>${t.done_p}</p>
       <button class="btn btn-main" data-act="toreview" style="min-width:220px">${t.to_review}</button><button class="skip" style="justify-self:auto;text-decoration:underline" data-act="reshoot">${t.reshoot}</button></div>`
-    :`<div class="finder ${S.flash?'flash':''}"><div class="label"><em>${S.shot+1} / ${NSHOTS}</em>${cur[1]}</div>
+    :`<div class="finder ${S.flash?'flash':''} ${camStream?'live':''}"><video id="cam" class="camvid" autoplay playsinline muted></video>${S.camErr?`<div class="camerr" role="alert">${S.camErr==='denied'?t.cam_denied:t.cam_fail}</div>`:''}<div class="label"><em>${S.shot+1} / ${NSHOTS}</em>${cur[1]}</div>
       <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".35" stroke-dasharray=".9 .6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g.ghost}"/></svg>
       <p>${cur[2]}</p><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="dist">${cur[3]}</span></div>
-      <div class="shutterbar"><span></span><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<button class="skip" data-act="skipshot">${t.skip}</button>`:'<span></span>'}</div>`;
+      <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.cam_album}<input type="file" accept="image/*" id="filepick"></label><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<button class="skip" data-act="skipshot">${t.skip}</button>`:'<span></span>'}</div>`;
   return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${strip}${body}</div>`;
 }
 function review(){
   const t=T();const d=S.draft;
   return subBar(t.review_title)+`<div class="scroll"><form class="pad" id="reviewForm" style="gap:16px">
-    <div class="photos">${S.shots.map((v,i)=>v?`<span style="background:${TINT[i%4]}">${t.shots[i][0]}</span>`:'').join('')}</div>
+    <div class="photos">${S.shots.map((v,i)=>v?(typeof v==='string'?`<img src="${v}" alt="${t.shots[i][0]}">`:`<span style="background:${TINT[i%4]}">${t.shots[i][0]}</span>`):'').join('')}</div>
     <div class="aibanner">${svg(I.spark,18,2)}${t.ai_banner}</div>
     <div class="field"><label for="f-name">${t.f_name}</label><input id="f-name" value="${esc(d.name)}" required></div>
     <div class="field"><label for="f-cat">${t.f_cat}</label><select id="f-cat">${CATKEYS.slice(1).map(k=>`<option value="${k}" ${d.cat===k?'selected':''}>${t.cats[k]}</option>`).join('')}</select></div>
@@ -654,6 +663,30 @@ window.addEventListener('dl-auth',e=>{
   else{if(!S.deep)S.view='login';render();}
 });
 setTimeout(()=>{if(!S.authReady){S.authReady=true;render();}},6000);
+const ph=it=>(it.photos&&it.photos.length)?`<img class="ph" src="${it.photos[0]}" alt="">`:'';
+/* ---------- 真的相機 ---------- */
+let camStream=null,camStarting=false;
+async function startCam(){
+  if(camStream||camStarting)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){S.camErr='fail';render();return;}
+  camStarting=true;
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});S.camErr=null;}
+  catch(e){S.camErr=(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))?'denied':'fail';console.warn('[DormLoop] camera',e);}
+  camStarting=false;
+  if(!(S.view==='sell'&&S.shot<NSHOTS)){stopCam();return;}
+  render();
+}
+function stopCam(){if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null;}}
+function syncCam(){
+  if(S.view==='sell'&&S.shot<NSHOTS){
+    const v=document.getElementById('cam');
+    if(camStream&&v){v.srcObject=camStream;v.play().catch(()=>{});}
+    else if(!camStream&&!S.camErr)startCam();
+  }else stopCam();
+}
+function toJpeg(src,w,h){const M=1280,k=Math.min(1,M/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.82);}
+function grab(){const v=document.getElementById('cam');if(!camStream||!v||!v.videoWidth)return null;return toJpeg(v,v.videoWidth,v.videoHeight);}
+function nextShot(){let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;}
 function render(){
   const t=T();
   document.documentElement.lang=t.html;
@@ -673,6 +706,7 @@ function render(){
   app.innerHTML=html+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
   lastKey=key;
+  syncCam();
 }
 
 app.addEventListener('click',e=>{
@@ -706,9 +740,9 @@ app.addEventListener('click',e=>{
       S.deal=+id;const lbl=t.deal_opts.find(o=>o[0]===id)[1];render();toast(t.t_deal(lbl));return;}
     case 'storebook': toast(t.t_storage);return;
     case 'lang': {if(S.lang===id)return;S.lang=id;try{localStorage.setItem('dormloop-lang',id);}catch(err){}intro();render();toast(T().t_lang);return;}
-    case 'sell': S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];break;
+    case 'sell': S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;break;
     case 'pickshot': S.shot=+id;break;
-    case 'shoot': {S.shots[S.shot]=1;let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;S.flash=true;render();S.flash=false;return;}
+    case 'shoot': {const img=grab();if(!img){toast(t.cam_wait);return;}S.shots[S.shot]=img;let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;S.flash=true;render();S.flash=false;return;}
     case 'skipshot': {let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;break;}
     case 'reshoot': S.shot=0;S.shots=[0,0,0,0,0];break;
     case 'toreview': S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300};S.view='review';break;
@@ -721,13 +755,20 @@ app.addEventListener('input',e=>{
   if(e.target.id==='login-email'){S.email=e.target.value;if(S.emailErr){S.emailErr=false;const er=document.getElementById('login-err');if(er)er.remove();e.target.setAttribute('aria-invalid','false');}}
   if(S.draft){ if(e.target.id==='f-name')S.draft.name=e.target.value; if(e.target.id==='f-price')S.draft.price=e.target.value; }
 });
-app.addEventListener('change',e=>{ if(e.target.id==='f-cat'&&S.draft)S.draft.cat=e.target.value; });
+app.addEventListener('change',e=>{
+  if(e.target.id==='f-cat'&&S.draft)S.draft.cat=e.target.value;
+  if(e.target.id==='filepick'){const f=e.target.files&&e.target.files[0];if(!f)return;
+    const url=URL.createObjectURL(f);const img=new Image();
+    img.onload=()=>{S.shots[S.shot]=toJpeg(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(url);nextShot();render();};
+    img.onerror=()=>{URL.revokeObjectURL(url);toast(T().cam_fail);};
+    img.src=url;}
+});
 app.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='loginForm'){const v=(S.email||'').trim();if(/^[^\s@]+@(g\.)?nccu\.edu\.tw$/i.test(v)){signIn();}else{S.emailErr=true;render();const el=document.getElementById('login-email');if(el)el.focus();}return;}
   const t=T();const d=S.draft;const price=Math.max(0,parseInt(d.price,10)||0);
   const name=d.name.trim()||t.untitled;
-  const it={id:nextId++,name:{zh:name,en:name},price,cond:d.cond,b:1,cat:d.cat,hot:0,sale:0,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:L.zh.new_desc,en:L.en.new_desc}};
+  const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:{zh:name,en:name},price,cond:d.cond,b:1,cat:d.cat,hot:0,sale:0,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:L.zh.new_desc,en:L.en.new_desc}};
   items.unshift(it);
   S.mine=[{id:it.id,st:'fresh',cls:'c-new'}].concat(S.mine);
   S.draft=null;S.view=null;S.tab='me';render();toast(t.t_published);
