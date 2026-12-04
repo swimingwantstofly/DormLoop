@@ -41,9 +41,11 @@ async function publish(item, photos) {
   const packed = photos.length ? await packPhotos(photos) : [];
   const batch = writeBatch(db);
   batch.set(ref, {
-    name: item.name, desc: item.desc, price: item.price, cond: item.cond, cat: item.cat,
-    b: item.b, defects: item.defects || [], thumb, photoCount: packed.length,
-    sellerUid: u.uid, sellerName: u.displayName || u.email.split("@")[0],
+    name: { zh: String(item.name.zh || "").slice(0, 60), en: String(item.name.en || item.name.zh || "").slice(0, 60) },
+    desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
+    price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))), cond: item.cond, cat: item.cat,
+    b: Math.round(Number(item.b) || 0), defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,
+    sellerUid: u.uid, sellerName: String(u.displayName || u.email.split("@")[0]).slice(0, 60),
     status: "active", createdAt: serverTimestamp()
   });
   batch.set(doc(db, "itemPhotos", ref.id), { photos: packed, sellerUid: u.uid });

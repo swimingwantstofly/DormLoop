@@ -261,6 +261,66 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--teal-deep);box-shadow:0 1px 3px rgba(30,42,58,.14)}
 .toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,42,58,.3);z-index:20}
 
+/* ===== v2：會員搶先看、手續費、AI 瑕疵標記 ===== */
+.early{margin:18px 0 0;padding:14px 0 14px;background:linear-gradient(180deg,#FFF6E0,#FFFBF2);border-block:1px solid #F6E3B4}
+.early .eh{display:flex;align-items:center;justify-content:space-between;margin:0 16px 10px;gap:8px}
+.early .eh b{font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.early .eh small{font-size:12px;color:var(--muted)}
+.early .row2{display:flex;gap:10px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none}
+.ecard{flex:0 0 150px;border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;font:inherit;color:inherit}
+.ecard .th{height:96px;display:grid;place-items:center;color:var(--muted);position:relative}
+.ecard.locked .th>svg{filter:blur(5px);opacity:.6}
+.ecard .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);font-size:12px;font-weight:700}
+.ecard .lk i{width:34px;height:34px;border-radius:17px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.ecard .mt{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.ecard .mt .name{font-size:13px;font-weight:700}
+.ecard.locked .mt .name{filter:blur(3.5px)}
+.ecard .mt .sub{font-size:12px;color:var(--muted)}
+.mtag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;background:var(--yellow);color:var(--ink);padding:2px 7px;border-radius:999px;position:absolute;top:8px;left:8px}
+.backdrop{position:absolute;inset:0;background:rgba(30,42,58,.45);z-index:40;display:flex;align-items:flex-end}
+.msheet{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.msheet .pass{border-radius:18px;background:var(--teal-deep);color:#fff;padding:18px;position:relative;overflow:hidden}
+.msheet .pass small{font-size:12px;color:var(--on-teal);font-weight:700;letter-spacing:.04em}
+.msheet .pass h3{margin:4px 0 2px;font-size:22px;font-weight:900}
+.msheet .pass .pr{font-size:28px;font-weight:900;color:var(--yellow)}
+.msheet .pass .pr span{font-size:14px;color:#fff;font-weight:700}
+.msheet ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.msheet li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.msheet li i{flex-shrink:0;width:26px;height:26px;border-radius:13px;background:var(--mint);color:var(--teal-deep);display:grid;place-items:center}
+.msheet li b{display:block;font-size:14px}
+.msheet li span{font-size:12px;color:var(--muted)}
+.msheet .later{border:0;background:transparent;color:var(--muted);font-size:14px;min-height:40px}
+.feebox{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.feebox .fr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.feebox .fr.tot{border-top:1px dashed var(--chip);padding-top:8px;font-weight:900}
+.feebox s{color:var(--muted)}
+.feebox .free{font-size:12px;font-weight:700;color:var(--teal-deep);background:var(--mint);padding:2px 8px;border-radius:999px;margin-left:6px}
+.feebox small{font-size:12px;color:var(--muted)}
+.memcard{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;background:#FFF6E0;border:1.5px solid #F6E3B4;width:100%;text-align:left;font:inherit;color:inherit}
+.memcard i{flex-shrink:0;width:38px;height:38px;border-radius:19px;background:var(--yellow);display:grid;place-items:center}
+.memcard b{display:block;font-size:14px}
+.memcard span{font-size:12px;color:var(--muted)}
+.memcard.on{background:var(--mint);border-color:#BFE6E0}
+.memcard.on i{background:var(--teal);color:#fff}
+.dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:13px;background:var(--pink-deep);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(217,102,122,.28)}
+.dot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px dashed rgba(217,102,122,.7)}
+.defbox{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.defbox .dh{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900}
+.defbox .dh em{font-style:normal;font-size:11px;font-weight:700;background:var(--yellow);padding:2px 7px;border-radius:999px}
+.defbox ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.defbox li{display:flex;align-items:center;gap:10px;font-size:13px}
+.defbox li .n{flex-shrink:0;width:22px;height:22px;border-radius:11px;background:var(--pink-deep);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.defbox li .tx{flex:1;display:flex;flex-direction:column}
+.defbox li .tx b{font-size:13px}
+.defbox li .tx small{font-size:12px;color:var(--muted)}
+.lv{flex-shrink:0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+.lv.l2{background:var(--pink-soft);color:#A3324A}
+.defbox .nodef{font-size:13px;color:var(--teal-deep);font-weight:700}
+.defpic{height:170px;border-radius:12px;position:relative;display:grid;place-items:center;color:var(--muted)}
+.defbox li button{flex-shrink:0;min-height:32px;border-radius:999px;border:1.5px solid var(--chip);background:var(--card);font-size:12px;font-weight:700;padding:0 10px;color:var(--ink-2)}
+.defbox li button[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.defbox li.off .tx{opacity:.45;text-decoration:line-through}
+
 /* ===== 真的相機 ===== */
 .camvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2A2E34}
 .finder>.label,.finder>svg.ghost,.finder>p{position:relative;z-index:1}
@@ -318,7 +378,7 @@ const I = {
   chev:'M6 9l6 6 6-6', search:'M11 4.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13M20 20l-4-4', shield:'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4',
   loop:'M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4',
   spark:'M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2', building:'M4 21V9l8-5 8 5v12M9 21v-5h6v5', box:'M4 7h16v13H4zM9 7V4h6v3M4 12h16',
-  check:'M5 12l5 5 9-10', globe:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9'
+  check:'M5 12l5 5 9-10', lock:'M6 11h12v10H6zM9 11V8a3 3 0 0 1 6 0v3', crown:'M3 8l4 4 5-7 5 7 4-4-2 11H5z', clock:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M12 7v5l3 2', leaf:'M5 19C5 10 11 5 20 4c-1 9-6 15-15 15zM5 19l7-7', globe:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9'
 };
 const svg=(d,s=24,w=1.9,extra='')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}><path d="${d}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -373,6 +433,16 @@ zh:{
   intro_p:'退宿不丟家具，留給同棟的下一位。拍照就能上架，下樓就能取貨。',
   intro_li:['拍照上架，AI 幫你填好資訊','依宿舍與樓層找好物','4 位數取貨碼確認交貨'],
   intro_small:'示範原型：商品、價格與人名皆為範例資料。',
+  early_h:'會員搶先看',early_sub:'新品上架後 1 小時，只有會員看得到',early_lock:m=>`${m} 分鐘後公開`,early_tag:'搶先',
+  pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 49',pass_per:' / 學期',
+  pass_li:[['新品搶先看 1 小時','好東西上架，會員先看到、先預約'],['免買家手續費','每筆省 NT$ 10，買越多越划算'],['搬家週優先配對寄放','找儲物空間時優先安排']],
+  pass_join:'加入通行證（示範）',pass_later:'先不用',t_joined:'已加入搬家週通行證',
+  mem_off:'加入搬家週通行證',mem_off_sub:'NT$ 49 / 學期：搶先看新品、免手續費',mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：搶先看、免手續費',
+  fee_item:'商品',fee_buyer:'買家手續費',fee_member:'會員免收',fee_total:'合計',fee_note:'賣家不收手續費；免費贈送的物品也不收。',fee_freeitem:'免費物品不收',
+  def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
+  lv1:'輕微',lv2:'明顯',
+  rev_def_h:n=>`AI 找到 ${n} 處瑕疵，已標在照片上`,rev_def_sub:'請確認是否正確，確認後會顯示在商品頁，買家比較放心。',def_yes:'是瑕疵',def_no:'不是',
+
   shots:[
     ['正面','拍家具正面','站在正前方，讓整件家具完整入框，門和抽屜先關上。','距離約 1.5 公尺'],
     ['背面','轉過來拍背面','拍出背板和固定螺絲，買家最在意有沒有受潮或破損。','距離約 1.5 公尺'],
@@ -429,6 +499,16 @@ en:{
   intro_p:'Don’t throw out your furniture when you move out. Pass it on to the next student in your building.',
   intro_li:['Snap photos, AI fills in the listing','Browse by dorm and floor','4-digit code confirms each handoff'],
   intro_small:'Demo prototype: items, prices and names are examples.',
+  early_h:'Members first',early_sub:'New listings are members-only for the first hour',early_lock:m=>`Public in ${m} min`,early_tag:'Early',
+  pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 49',pass_per:' / semester',
+  pass_li:[['See new listings 1 hour early','Members see and book good items first'],['No buyer fee','Save NT$ 10 on every order'],['Priority storage matching','Get first pick when you need storage']],
+  pass_join:'Join the pass (demo)',pass_later:'Not now',t_joined:'You joined the Move-out Pass',
+  mem_off:'Join the Move-out Pass',mem_off_sub:'NT$ 49 / semester: early access, no fees',mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: early access, no fees',
+  fee_item:'Item',fee_buyer:'Buyer fee',fee_member:'Free for members',fee_total:'Total',fee_note:'Sellers pay no fee. Free items have no fee either.',fee_freeitem:'No fee on free items',
+  def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
+  lv1:'Minor',lv2:'Visible',
+  rev_def_h:n=>`AI found ${n} flaw${n>1?'s':''} and marked ${n>1?'them':'it'} on the photo`,rev_def_sub:'Check they are right. Confirmed flaws show on the listing so buyers can trust it.',def_yes:'Flaw',def_no:'Not a flaw',
+
   shots:[
     ['Front','Shoot the front','Stand straight in front so the whole piece fits. Close doors and drawers first.','About 1.5 m away'],
     ['Back','Turn it and shoot the back','Show the back panel and screws. Buyers want to know about damp or damage.','About 1.5 m away'],
@@ -444,13 +524,16 @@ const CONDCLS={new:'c-new',used:'c-used',worn:'c-worn'};
 const TINT=['#FCEEF3','#EAF3FB','#FEF5E1','#E6F4F2'];
 const items=[
   {id:1,name:{zh:'書桌檯燈（暖白光）',en:'Desk lamp (warm white)'},price:150,cond:'new',b:1,cat:'lamp',hot:1,sale:0,seller:{zh:'阿哲',en:'Zhe'},desc:{zh:'用了一學期，三段亮度可調，燈泡正常。附原廠變壓器。',en:'Used for one semester. Three brightness levels, bulb works. Comes with the original adapter.'}},
-  {id:2,name:{zh:'木製三層收納櫃',en:'Wooden 3-tier cabinet'},price:400,cond:'used',b:1,cat:'cabinet',hot:1,sale:1,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:'寬 60 公分，背板完好沒有受潮。側邊有一點刮痕，瑕疵照有拍。',en:'60 cm wide, back panel intact with no damp. Small scratch on the side, shown in the flaw photo.'}},
-  {id:3,name:{zh:'可調高度辦公椅',en:'Adjustable office chair'},price:900,cond:'used',b:1,cat:'chair',hot:0,sale:0,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:'氣壓棒正常，椅背可後仰。坐墊稍有使用痕跡。',en:'Gas lift works and the back reclines. Some wear on the seat.'}},
-  {id:4,name:{zh:'單人床墊 3×6.2 尺',en:'Single mattress 3×6.2 ft'},price:600,cond:'worn',b:2,cat:'bed',hot:0,sale:1,seller:{zh:'宇恩',en:'Yuen'},desc:{zh:'獨立筒，一角有小污漬（已拍瑕疵照）。可以幫忙抬到樓梯口。',en:'Pocket springs. Small stain on one corner (see flaw photo). I can help carry it to the stairs.'}},
+  {id:2,defects:[{x:70,y:38,zh:'右側板刮痕',en:'Scratch on right panel',dz:'約 3 公分，不影響使用',de:'About 3 cm, does not affect use',lv:1},{x:34,y:72,zh:'底部邊角掉漆',en:'Chipped paint at bottom corner',dz:'約 1 公分',de:'About 1 cm',lv:1}],name:{zh:'木製三層收納櫃',en:'Wooden 3-tier cabinet'},price:400,cond:'used',b:1,cat:'cabinet',hot:1,sale:1,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:'寬 60 公分，背板完好沒有受潮。側邊有一點刮痕，瑕疵照有拍。',en:'60 cm wide, back panel intact with no damp. Small scratch on the side, shown in the flaw photo.'}},
+  {id:3,defects:[{x:50,y:44,zh:'坐墊磨損',en:'Worn seat cushion',dz:'表面起毛，沒有破洞',de:'Fuzzy surface, no holes',lv:2}],name:{zh:'可調高度辦公椅',en:'Adjustable office chair'},price:900,cond:'used',b:1,cat:'chair',hot:0,sale:0,seller:{zh:'申惟旻',en:'Wei-Min'},desc:{zh:'氣壓棒正常，椅背可後仰。坐墊稍有使用痕跡。',en:'Gas lift works and the back reclines. Some wear on the seat.'}},
+  {id:4,defects:[{x:28,y:36,zh:'左上角污漬',en:'Stain at top-left corner',dz:'約 5 公分，已清潔過',de:'About 5 cm, cleaned',lv:2}],name:{zh:'單人床墊 3×6.2 尺',en:'Single mattress 3×6.2 ft'},price:600,cond:'worn',b:2,cat:'bed',hot:0,sale:1,seller:{zh:'宇恩',en:'Yuen'},desc:{zh:'獨立筒，一角有小污漬（已拍瑕疵照）。可以幫忙抬到樓梯口。',en:'Pocket springs. Small stain on one corner (see flaw photo). I can help carry it to the stairs.'}},
   {id:5,name:{zh:'小型電風扇',en:'Small electric fan'},price:250,cond:'new',b:1,cat:'fan',hot:1,sale:0,seller:{zh:'阿哲',en:'Zhe'},desc:{zh:'12 吋桌扇，三段風速，用不到一個月。',en:'12-inch desk fan, three speeds, used for less than a month.'}},
-  {id:6,name:{zh:'微積分課本（第 9 版）',en:'Calculus textbook (9th ed.)'},price:200,cond:'used',b:3,cat:'books',hot:1,sale:1,seller:{zh:'佳穎',en:'Jiaying'},desc:{zh:'少量螢光筆畫記，沒有缺頁。',en:'A little highlighting, no missing pages.'}},
+  {id:6,defects:[{x:55,y:50,zh:'螢光筆畫記',en:'Highlighter marks',dz:'第 1–3 章少量',de:'A few in chapters 1–3',lv:1}],name:{zh:'微積分課本（第 9 版）',en:'Calculus textbook (9th ed.)'},price:200,cond:'used',b:3,cat:'books',hot:1,sale:1,seller:{zh:'佳穎',en:'Jiaying'},desc:{zh:'少量螢光筆畫記，沒有缺頁。',en:'A little highlighting, no missing pages.'}},
   {id:7,name:{zh:'折疊書桌',en:'Folding desk'},price:500,cond:'used',b:3,cat:'desk',hot:0,sale:0,seller:{zh:'佳穎',en:'Jiaying'},desc:{zh:'寬 80 公分，收起來很薄，適合放床邊。',en:'80 cm wide and folds flat. Fits next to a bed.'}},
-  {id:8,name:{zh:'曬衣籃＋衣架 20 支',en:'Laundry basket + 20 hangers'},price:80,cond:'worn',b:4,cat:'basket',hot:0,sale:1,seller:{zh:'柏翰',en:'Bohan'},desc:{zh:'籃子把手有一點裂，不影響使用。',en:'Small crack in the handle, still works fine.'}},
+  {id:8,defects:[{x:66,y:30,zh:'把手裂痕',en:'Crack in handle',dz:'約 2 公分，不影響提',de:'About 2 cm, still holds',lv:2}],name:{zh:'曬衣籃＋衣架 20 支',en:'Laundry basket + 20 hangers'},price:80,cond:'worn',b:4,cat:'basket',hot:0,sale:1,seller:{zh:'柏翰',en:'Bohan'},desc:{zh:'籃子把手有一點裂，不影響使用。',en:'Small crack in the handle, still works fine.'}},
+  {id:10,early:42,defects:[],name:{zh:'三層鞋架',en:'3-tier shoe rack'},price:180,cond:'new',b:1,cat:'cabinet',hot:0,sale:0,seller:{zh:'子晴',en:'Ziqing'},desc:{zh:'買來半年，組裝穩固，螺絲齊全。',en:'Six months old, sturdy, all screws included.'}},
+  {id:11,early:18,defects:[],name:{zh:'L 型書桌',en:'L-shaped desk'},price:700,cond:'used',b:1,cat:'desk',hot:0,sale:0,seller:{zh:'品睿',en:'Pinrui'},desc:{zh:'桌面 120 公分，可以拆成兩張。',en:'120 cm top, splits into two desks.'}},
+  {id:12,early:55,defects:[],name:{zh:'循環扇',en:'Air circulator fan'},price:300,cond:'new',b:1,cat:'fan',hot:0,sale:0,seller:{zh:'子晴',en:'Ziqing'},desc:{zh:'遙控器還在，三段風速。',en:'Remote included, three speeds.'}},
   {id:9,name:{zh:'落地燈',en:'Floor lamp'},price:350,cond:'new',b:2,cat:'lamp',hot:0,sale:0,seller:{zh:'宇恩',en:'Yuen'},desc:{zh:'高 150 公分，暖光，開關正常。',en:'150 cm tall, warm light, switch works.'}}
 ];
 const tint=it=>TINT[it.id%4];
@@ -470,7 +553,7 @@ try{const v=localStorage.getItem('dormloop-lang');if(v==='en'||v==='zh')savedLan
 const S={lang:savedLang,tab:'home',view:null,itemId:null,slot:0,building:1,drop:false,homeTab:0,cat:'all',query:'',
   saved:[2],deal:null,dealOpen:false,method:'dorm',orders:[{id:'o1',itemId:5,method:'dorm',when:{zh:'今天 18:30',en:'Today 18:30'},status:1}],
   mine:[{id:2,st:'req2',cls:'c-used'},{id:3,st:'none',cls:'c-worn'}],
-  shot:0,shots:[0,0,0,0,0],flash:false,draft:null};
+  shot:0,shots:[0,0,0,0,0],flash:false,draft:null,member:false,sheet:null,defOk:[1,1]};
 
 const T=()=>L[S.lang];
 const tx=v=>(v&&typeof v==='object')?v[S.lang]:v;
@@ -508,14 +591,44 @@ function subBar(title,dark){
 
 function homeList(){
   const t=T();const q=S.query.trim().toLowerCase();
-  const list=items.filter(it=>(S.building===0||it.b===S.building)&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?it.hot:it.sale))&&(!q||tx(it.name).toLowerCase().includes(q)));
+  const list=items.filter(it=>(S.member||!it.early)&&(S.building===0||it.b===S.building)&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?it.hot:it.sale))&&(!q||tx(it.name).toLowerCase().includes(q)));
   const head=`<div class="sechead"><h3>${t.list_title(t.B[S.building])}</h3><span>${t.total(list.length)}</span></div>`;
   if(!list.length) return head+`<p class="empty">${t.empty_home}</p>`;
   return head+`<div class="grid">${list.map(it=>`<article class="card">
     <button class="open" data-act="open" data-id="${it.id}">
-      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></span>
+      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}${it.early?`<span class="mtag">${svg(I.crown,11,2.2)}${t.early_tag}</span>`:''}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></span>
       <span class="meta"><span class="name">${esc(tx(it.name))}</span><span class="sub">${loc(it)}</span><span class="price">NT$ ${it.price}</span></span>
     </button>${heartBtn(it)}</article>`).join('')}</div>`;
+}
+function earlyStrip(){
+  const t=T();const list=items.filter(it=>it.early).sort((a,b)=>a.early-b.early);
+  return `<section class="early" aria-label="${t.early_h}"><div class="eh"><b>${svg(I.crown,18,2)}${t.early_h}</b><small>${t.early_sub}</small></div>
+  <div class="row2">${list.map(it=>S.member
+    ?`<button class="ecard" data-act="open" data-id="${it.id}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="mtag">${svg(I.crown,11,2.2)}${t.early_tag}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`
+    :`<button class="ecard locked" data-act="member" aria-label="${t.early_h}: ${t.early_lock(it.early)}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="lk"><i>${svg(I.lock,16,2.2)}</i>${t.early_lock(it.early)}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`).join('')}</div></section>`;
+}
+function memberSheet(){
+  const t=T();const ic=[I.clock,I.check,I.box];
+  return `<div class="backdrop" data-act="closesheet"><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.pass_kicker}" data-act="noop">
+    <div class="pass"><small>${t.pass_kicker}</small><h3>${t.pass_h}</h3><div class="pr">${t.pass_price}<span>${t.pass_per}</span></div>
+    <svg style="position:absolute;right:-8px;bottom:-10px;opacity:.18" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${I.crown}"/></svg></div>
+    <ul>${t.pass_li.map((x,i)=>`<li><i>${svg(ic[i],15,2.2)}</i><span><b>${x[0]}</b><span>${x[1]}</span></span></li>`).join('')}</ul>
+    <button class="btn btn-main" data-act="join" style="height:52px;font-size:16px">${t.pass_join}</button>
+    <button class="later" data-act="closesheet">${t.pass_later}</button>
+  </div></div>`;
+}
+function defMarks(it){const hasPh=it.photos&&it.photos.length;return (it.defects||[]).map((d,i)=>(hasPh&&(d.photo||0)!==0)?'':`<span class="dot" style="left:${d.x}%;top:${d.y}%" aria-hidden="true">${i+1}</span>`).join('');}
+function defList(it){
+  const t=T();const ds=it.defects||[];
+  return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.def_h}<em>${t.def_beta}</em></div>
+  ${ds.length?`<ol>${ds.map((d,i)=>`<li><span class="n">${i+1}</span><span class="tx"><b>${S.lang==='zh'?d.zh:d.en}</b><small>${S.lang==='zh'?d.dz:d.de}</small></span><span class="lv ${d.lv===2?'l2':''}">${d.lv===2?t.lv2:t.lv1}</span></li>`).join('')}</ol><small class="sub" style="font-size:12px">${t.def_hint}</small>`:`<span class="nodef">${svg(I.check,15,2.4)} ${t.def_none}</span>`}</div>`;
+}
+function feeBox(it){
+  const t=T();const free=it.price===0;const fee=(free||S.member)?0:10;
+  return `<div class="feebox"><div class="fr"><span>${t.fee_item}</span><span>NT$ ${it.price}</span></div>
+  <div class="fr"><span>${t.fee_buyer}${S.member?`<span class="free">${t.fee_member}</span>`:''}</span><span>${(S.member&&!free)?'<s>NT$ 10</s> NT$ 0':(free?t.fee_freeitem:'NT$ 10')}</span></div>
+  <div class="fr tot"><span>${t.fee_total}</span><span>NT$ ${it.price+fee}</span></div>
+  <small>${t.fee_note}</small>${S.member?'':`<button class="memcard" data-act="member" style="margin-top:4px"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub}</span></span></button>`}</div>`;
 }
 function home(){
   const t=T();
@@ -533,6 +646,7 @@ function home(){
     <button data-act="samefloor"><i style="background:var(--blue)">${svg(I.building,20,2)}</i><span>${t.promo[1]}</span></button>
     <button data-act="salepromo"><i style="background:var(--yellow)">${svg(I.box,20,2)}</i><span>${t.promo[2]}</span></button>
   </div>
+  ${earlyStrip()}
   <div class="chips" role="group" aria-label="${t.cats_aria}">${CATKEYS.map(k=>`<button data-act="cat" data-id="${k}" aria-pressed="${S.cat===k}">${svg(I[k],18,1.8)}${t.cats[k]}</button>`).join('')}</div>
   <div id="homeList">${homeList()}</div>`;
 }
@@ -561,6 +675,7 @@ function me(){
     ${t.storage_spots.map((sp,i)=>`<div class="spot"><span class="col"><span class="name">${sp[0]}</span><span class="sub">${sp[1]}</span></span><button data-act="storebook" data-id="${i}">${t.storage_btn}</button></div>`).join('')}</div>`:'';
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col"><b>${S.user?esc(S.user.name):t.me_name}</b><span class="sub" style="font-size:13px">${t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}</span>`:''}</span></div>
+    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}</span></span></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub}</span></span></button>`}
     <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${(cur&&S.deal!=='storage')?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
       ${S.deal===null&&!S.dealOpen?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
@@ -582,10 +697,12 @@ function me(){
 function detail(){
   const t=T();const it=byId(S.itemId);const booked=S.orders.some(o=>o.itemId===it.id);
   return subBar(t.detail_title)+`<div class="scroll detail">
-    <div class="detail-img" style="background:${tint(it)}">${svg(I[it.cat],110,1)}${phBig(it)}<small>${t.photos}</small></div>
+    <div class="detail-img" style="background:${tint(it)}">${svg(I[it.cat],110,1)}${phBig(it)}${defMarks(it)}<small>${t.photos}</small></div>
     <div class="pad" style="gap:14px">
       <div class="col" style="gap:6px"><h1>${esc(tx(it.name))}</h1><div style="display:flex;align-items:center;gap:10px"><span class="price">NT$ ${it.price}</span><span class="pill ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span></div></div>
       <p>${esc(tx(it.desc))}</p>
+      ${defList(it)}
+      ${feeBox(it)}
       <div class="box"><b>${t.m_dorm} · ${t.B[it.b]}</b><small>${t.dorm_note}</small></div>
       <div class="col" style="gap:8px"><b style="font-size:14px">${S.method==='room'?t.pick_session:t.pick_time}</b><div class="slots">${(S.method==='room'?t.room_slots:t.slots).map((s,i)=>`<button data-act="slot" data-id="${i}" aria-pressed="${S.slot===i}">${s}</button>`).join('')}</div></div>
       <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px"><span class="avatar" style="width:36px;height:36px;background:var(--blue);font-size:14px">${tx(it.seller)[0]}</span><span class="sub" style="font-size:13px;color:var(--ink-2)">${t.seller(tx(it.seller))}</span></div>
@@ -618,6 +735,7 @@ function sell(){
       <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.cam_album}<input type="file" accept="image/*" id="filepick"></label><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<button class="skip" data-act="skipshot">${t.skip}</button>`:'<span></span>'}</div>`;
   return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${strip}${body}</div>`;
 }
+const REVDEF=[{x:70,y:38,zh:'右側板刮痕',en:'Scratch on right panel',dz:'約 3 公分',de:'About 3 cm',lv:1},{x:32,y:70,zh:'底部邊角掉漆',en:'Chipped paint at bottom corner',dz:'約 1 公分',de:'About 1 cm',lv:1}];
 function review(){
   const t=T();const d=S.draft;
   const photos=`<div class="photos">${S.shots.map((v,i)=>v?(typeof v==='string'?`<img src="${v}" alt="${t.shots[i][0]}">`:`<span style="background:${TINT[i%4]}">${t.shots[i][0]}</span>`):'').join('')}</div>`;
@@ -626,6 +744,7 @@ function review(){
   return subBar(t.review_title)+`<div class="scroll"><form class="pad" id="reviewForm" style="gap:16px">
     ${photos}
     ${banner}
+    ${defSection(d)}
     <div class="field"><label for="f-name">${t.f_name}</label><input id="f-name" value="${esc(d.name)}" required></div>
     <div class="field"><label for="f-cat">${t.f_cat}</label><select id="f-cat">${CATKEYS.slice(1).map(k=>`<option value="${k}" ${d.cat===k?'selected':''}>${t.cats[k]}</option>`).join('')}</select></div>
     <div class="field"><span class="lbl">${t.f_cond}</span><div class="condpick">${Object.keys(CONDCLS).map(c=>`<button type="button" data-act="cond" data-id="${c}" aria-pressed="${d.cond===c}">${t.cond[c]}</button>`).join('')}</div></div>
@@ -634,6 +753,21 @@ function review(){
     <div class="field"><span class="lbl">${t.f_place}</span><div class="box"><b>${t.place_room} · ${t.B[1]}</b><small>${t.place_note2}</small></div></div>
     <button class="btn btn-main" type="submit" style="height:52px;font-size:16px">${t.publish}</button>
   </form></div>`;
+}
+/* 瑕疵：AI 結果（S.aiDefs）或示範資料（REVDEF） */
+const curDefs=()=>Array.isArray(S.aiDefs)?S.aiDefs.map(x=>({photo:x.photo,x:x.x,y:x.y,zh:x.title_zh,en:x.title_en||x.title_zh,dz:x.detail_zh||'',de:x.detail_en||x.detail_zh||'',lv:x.level})):REVDEF;
+function defSection(d){
+  if(S.aiFail)return '';
+  const t=T();const defs=curDefs();
+  if(Array.isArray(S.aiDefs)&&!defs.length) return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.def_h}</div><span class="nodef">${svg(I.check,15,2.4)} ${t.def_none}</span></div>`;
+  const pics=S.aiPics||[];
+  const groups=[...new Set(defs.map(x=>x.photo==null?-1:x.photo))];
+  const pic=g=>{const src=g>=0?pics[g]:null;
+    return `<div class="defpic" style="background:${TINT[2]}">${src?`<img src="${src}" alt="">`:svg(I[d.cat]||I.cabinet,90,1)}${defs.map((x,i)=>((x.photo==null?-1:x.photo)===g&&S.defOk[i])?`<span class="dot" style="left:${x.x}%;top:${x.y}%" aria-hidden="true">${i+1}</span>`:'').join('')}</div>`;};
+  return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.rev_def_h(defs.length)}</div><small class="sub" style="font-size:12px;margin-top:-4px">${t.rev_def_sub}</small>
+      <div class="defpics ${groups.length>1?'many':''}">${groups.map(pic).join('')}</div>
+      <ol>${defs.map((x,i)=>`<li class="${S.defOk[i]?'':'off'}"><span class="n">${i+1}</span><span class="tx"><b>${esc(S.lang==='zh'?x.zh:x.en)}</b><small>${esc(S.lang==='zh'?x.dz:x.de)}</small></span><button type="button" data-act="defok" data-id="${i}" aria-pressed="${!!S.defOk[i]}">${S.defOk[i]?svg(I.check,12,2.6)+' '+t.def_yes:t.def_no}</button></li>`).join('')}</ol>
+    </div>`;
 }
 /* ---------- AI 填資料 ---------- */
 function aiErrMsg(e){const t=T();const m=String((e&&(e.message||e.code))||'');
@@ -771,7 +905,7 @@ function render(){
     const body={home:home,saved:saved,msg:msgs,me:me}[S.tab]();
     html=topBar(title)+`<div class="scroll">${body}</div>`+navBar();
   }
-  app.innerHTML=html+'<div class="toast" role="status" hidden></div>';
+  app.innerHTML=html+(S.sheet==='member'?memberSheet():'')+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
   lastKey=key;
   syncCam();
@@ -785,6 +919,11 @@ app.addEventListener('click',e=>{
   switch(act){
     case 'nav': S.tab=id;S.view=null;break;
     case 'glogin': signIn();return;
+    case 'noop': return;
+    case 'member': S.sheet='member';break;
+    case 'closesheet': S.sheet=null;break;
+    case 'join': S.member=true;S.sheet=null;render();toast(t.t_joined);return;
+    case 'defok': S.defOk[+id]=S.defOk[+id]?0:1;break;
     case 'logout': if(window.DL_AUTH)window.DL_AUTH.logout(); S.user=null;S.deep=false;S.view='login';S.email='';render();toast(T().t_logout);return;
     case 'drop': S.drop=!S.drop;break;
     case 'bld': S.building=+id;break;
@@ -817,7 +956,7 @@ app.addEventListener('click',e=>{
     case 'skipshot': {let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;break;}
     case 'reshoot': S.shot=0;S.shots=[0,0,0,0,0];break;
     case 'toreview': {const pics=S.shots.filter(x=>typeof x==='string');S.view='review';
-      if(!pics.length){S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300,desc:''};S.aiDefs=null;S.aiPics=null;S.aiFail=false;break;}
+      if(!pics.length){S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300,desc:''};S.aiDefs=null;S.aiPics=null;S.aiFail=false;S.defOk=[1,1];break;}
       S.aiPics=pics;S.draft={name:'',cat:'cabinet',cond:'used',price:'',desc:''};S.aiDefs=[];S.defOk=[];runAI();return;}
     case 'airetry': runAI();return;
     case 'cond': S.draft.cond=id;break;
@@ -844,7 +983,7 @@ app.addEventListener('submit',e=>{
   const name=d.name.trim()||t.untitled;
   const nm=(d.aiName&&d.name===d.aiName&&d.nameZh)?{zh:d.nameZh,en:d.nameEn||d.nameZh}:{zh:name,en:name};
   const dtx=(d.desc||'').trim();const ds=(d.aiDesc&&d.desc===d.aiDesc&&d.descZh)?{zh:d.descZh,en:d.descEn||d.descZh}:(dtx?{zh:dtx,en:dtx}:{zh:L.zh.new_desc,en:L.en.new_desc});
-  const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:nm,price,cond:d.cond,b:1,cat:d.cat,hot:0,sale:0,seller:S.user?{zh:S.user.name,en:S.user.name}:{zh:'申惟旻',en:'Wei-Min'},desc:ds};
+  const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:nm,price,cond:d.cond,b:1,cat:d.cat,hot:0,sale:0,seller:S.user?{zh:S.user.name,en:S.user.name}:{zh:'申惟旻',en:'Wei-Min'},defects:curDefs().filter((x,i)=>S.defOk[i]),desc:ds};
   if(S.user&&window.DL_DB){
     S.draft=null;S.view=null;S.tab='me';render();toast(t.t_uploading);
     window.DL_DB.publish({name:it.name,desc:it.desc,price:it.price,cond:it.cond,cat:it.cat,b:it.b,defects:it.defects||[]},it.photos)
@@ -863,6 +1002,12 @@ app.addEventListener('submit',e=>{
   if(!h||h==='login') S.view='login'; else S.deep=true;
   switch(h){
     case 'home': break;
+    case 'early': break;
+    case 'early-on': S.member=true;break;
+    case 'member': S.sheet='member';break;
+    case 'me-member': S.tab='me';S.member=true;break;
+    case 'detail-member': S.view='detail';S.itemId=2;S.member=true;break;
+    case 'detail-chair': S.view='detail';S.itemId=3;break;
     case 'drop': S.drop=true;break;
     case 'saved': S.tab='saved';break;
     case 'msg': S.tab='msg';break;
@@ -886,6 +1031,6 @@ render();
 </script>
 <script type="module" src="js/firebase-auth.js?v=6"></script>
 <script type="module" src="js/ai.js?v=6"></script>
-<script type="module" src="js/db.js?v=7"></script>
+<script type="module" src="js/db.js?v=8"></script>
 </body>
 </html>

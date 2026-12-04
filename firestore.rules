@@ -2,33 +2,72 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 只有用政大 Google 帳號登入的人
+    // ---------- 身分 ----------
+    // 只有用政大 Google 帳號（@nccu.edu.tw / @g.nccu.edu.tw）登入、且信箱已驗證的人
     function isNccu() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@(g[.])?nccu[.]edu[.]tw$');
     }
+    // 這筆資料是不是登入者自己的
     function isOwner() {
       return isNccu() && resource.data.sellerUid == request.auth.uid;
     }
 
-    // 商品：政大學生都看得到；只能用自己的身分上架；只能改、刪自己的
+    // ---------- 商品資料格式檢查（防止亂塞資料）----------
+    function validItem(d) {
+      return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
+                               'photoCount','sellerUid','sellerName','status','createdAt'])
+        && d.name is map && d.name.zh is string
+        && d.name.zh.size() > 0 && d.name.zh.size() <= 60
+        && d.desc is map
+        && d.price is int && d.price >= 0 && d.price <= 100000
+        && d.cond in ['new', 'used', 'worn']
+        && d.cat in ['desk', 'chair', 'cabinet', 'bed', 'lamp', 'fan', 'books', 'basket']
+        && d.b is int
+        && d.defects is list && d.defects.size() <= 10
+        && d.thumb is string && d.thumb.size() < 200000
+        && d.sellerName is string && d.sellerName.size() <= 60
+        && d.status in ['active', 'sold', 'removed'];
+    }
+
+    // ---------- 商品 ----------
     match /items/{itemId} {
+      // 政大學生都看得到
       allow read: if isNccu();
+      // 只能用「自己的身分」上架，上架時間由伺服器決定
       allow create: if isNccu()
         && request.resource.data.sellerUid == request.auth.uid
-        && request.resource.data.price is int
-        && request.resource.data.price >= 0;
-      allow update: if isOwner() && request.resource.data.sellerUid == request.auth.uid;
+        && request.resource.data.createdAt == request.time
+        && validItem(request.resource.data);
+      // 只能改自己的商品，而且不能改賣家、不能改上架時間
+      allow update: if isOwner()
+        && validItem(request.resource.data)
+        && request.resource.data.sellerUid == resource.data.sellerUid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      // 只能下架（刪除）自己的商品
       allow delete: if isOwner();
     }
 
-    // 商品照片（另外存，首頁比較快）
+    // ---------- 商品照片（跟商品分開存，首頁比較快）----------
     match /itemPhotos/{itemId} {
       allow read: if isNccu();
-      allow create: if isNccu() && request.resource.data.sellerUid == request.auth.uid;
-      allow update: if isOwner() && request.resource.data.sellerUid == request.auth.uid;
+      allow create: if isNccu()
+        && request.resource.data.keys().hasOnly(['photos', 'sellerUid'])
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.photos is list
+        && request.resource.data.photos.size() <= 5;
+      allow update: if isOwner()
+        && request.resource.data.keys().hasOnly(['photos', 'sellerUid'])
+        && request.resource.data.sellerUid == resource.data.sellerUid
+        && request.resource.data.photos is list
+        && request.resource.data.photos.size() <= 5;
       allow delete: if isOwner();
+    }
+
+    // 其他所有路徑：一律禁止
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
