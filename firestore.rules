@@ -28,7 +28,7 @@ service cloud.firestore {
         && d.defects is list && d.defects.size() <= 10
         && d.thumb is string && d.thumb.size() < 200000
         && d.sellerName is string && d.sellerName.size() <= 60
-        && d.status in ['active', 'sold', 'removed'];
+        && d.status in ['active', 'reserved', 'sold', 'removed'];
     }
 
     // ---------- 商品 ----------
@@ -63,6 +63,78 @@ service cloud.firestore {
         && request.resource.data.photos is list
         && request.resource.data.photos.size() <= 5;
       allow delete: if isOwner();
+    }
+
+    // ---------- 預約（訂單）----------
+    function orderDoc(orderId) {
+      return get(/databases/$(database)/documents/orders/$(orderId)).data;
+    }
+    function orderAfter(orderId) {
+      return getAfter(/databases/$(database)/documents/orders/$(orderId)).data;
+    }
+    function isParty(o) {
+      return isNccu() && (o.buyerUid == request.auth.uid || o.sellerUid == request.auth.uid);
+    }
+
+    match /orders/{orderId} {
+      // 只有買家和賣家看得到
+      allow read: if isParty(resource.data);
+
+      // 買家預約：只能用自己的身分、不能預約自己的商品、賣家要跟商品一致、商品還沒被預約
+      allow create: if isNccu()
+        && request.resource.data.keys().hasOnly(['itemId','itemName','itemCat','price','buyerUid','buyerName',
+             'sellerUid','sellerName','slot','status','codeHash','createdAt','updatedAt','lastMsg','lastAt','lastFrom'])
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.sellerUid != request.auth.uid
+        && request.resource.data.status == 'requested'
+        && request.resource.data.codeHash is string && request.resource.data.codeHash.size() == 64
+        && request.resource.data.slot is string && request.resource.data.slot.size() <= 40
+        && request.resource.data.createdAt == request.time
+        && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.sellerUid == request.resource.data.sellerUid
+        && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.status == 'active';
+
+      // 狀態只能照流程走：
+      //   等待確認 → 已確認（賣家）
+      //   等待確認／已確認 → 已取消（買家或賣家）
+      //   已確認 → 完成（賣家，而且要輸入正確的取貨碼）
+      //   其他欄位只能更新「最後一則訊息」
+      allow update: if isParty(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status','updatedAt','codeCheck','lastMsg','lastAt','lastFrom'])
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status == 'requested' && request.resource.data.status == 'confirmed'
+              && resource.data.sellerUid == request.auth.uid)
+          || (resource.data.status in ['requested', 'confirmed'] && request.resource.data.status == 'cancelled')
+          || (resource.data.status == 'confirmed' && request.resource.data.status == 'done'
+              && resource.data.sellerUid == request.auth.uid
+              && request.resource.data.codeCheck == resource.data.codeHash)
+        );
+
+      allow delete: if false;
+
+      // 取貨碼：只有買家自己看得到
+      match /private/{docId} {
+        allow read: if isNccu() && orderDoc(orderId).buyerUid == request.auth.uid;
+        allow create: if isNccu() && docId == 'code'
+          && orderAfter(orderId).buyerUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['code', 'buyerUid'])
+          && request.resource.data.buyerUid == request.auth.uid
+          && request.resource.data.code is string && request.resource.data.code.size() == 4;
+        allow update, delete: if false;
+      }
+
+      // 私訊：只有買賣雙方能看、能傳；訊息傳出後不能修改或刪除
+      match /messages/{msgId} {
+        allow read: if isParty(orderDoc(orderId));
+        allow create: if isParty(orderAfter(orderId))
+          && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
     }
 
     // 其他所有路徑：一律禁止
