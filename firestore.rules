@@ -144,6 +144,31 @@ service cloud.firestore {
       }
     }
 
+    // ---------- 評分：交易完成後，買賣雙方各評對方一次 ----------
+    match /reviews/{reviewId} {
+      // 政大學生都看得到（用來顯示賣家的平均評分）
+      allow read: if isNccu();
+      allow create: if isNccu()
+        && request.resource.data.keys().hasOnly(['orderId','fromUid','toUid','role','stars','comment','at'])
+        && reviewId == request.resource.data.orderId + '_' + request.auth.uid
+        && request.resource.data.fromUid == request.auth.uid
+        && orderDoc(request.resource.data.orderId).status == 'done'
+        && (
+          (orderDoc(request.resource.data.orderId).buyerUid == request.auth.uid
+            && request.resource.data.toUid == orderDoc(request.resource.data.orderId).sellerUid
+            && request.resource.data.role == 'buyer')
+          || (orderDoc(request.resource.data.orderId).sellerUid == request.auth.uid
+            && request.resource.data.toUid == orderDoc(request.resource.data.orderId).buyerUid
+            && request.resource.data.role == 'seller')
+        )
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 200
+        && request.resource.data.at == request.time;
+      // 評分送出後不能修改或刪除
+      allow update, delete: if false;
+    }
+
     // 其他所有路徑：一律禁止
     match /{document=**} {
       allow read, write: if false;

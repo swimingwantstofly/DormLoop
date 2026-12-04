@@ -3,7 +3,7 @@ import { app } from "./firebase-app.js?v=6";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, getDoc, onSnapshot, query, where, orderBy, limit,
-  serverTimestamp, writeBatch, updateDoc
+  serverTimestamp, writeBatch, updateDoc, setDoc, getDocs
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const db = getFirestore(app);
@@ -122,6 +122,40 @@ function openChat(orderId) {
 }
 function closeChat() { if (stopChat) { stopChat(); stopChat = null; } }
 
+/* ---------- 評分：交易完成後，買賣雙方互相評分（每人每筆一次）---------- */
+async function rate(order, stars, comment) {
+  need();
+  const u = me();
+  const buyer = order.buyerUid === u.uid;
+  await setDoc(doc(db, "reviews", order.id + "_" + u.uid), {
+    orderId: order.id, fromUid: u.uid, toUid: buyer ? order.sellerUid : order.buyerUid,
+    role: buyer ? "buyer" : "seller",
+    stars: Math.min(5, Math.max(1, Math.round(Number(stars) || 0))),
+    comment: String(comment || "").trim().slice(0, 200),
+    at: serverTimestamp()
+  });
+}
+// 某個人收到的平均評分
+const statCache = {};
+async function stats(uid, fresh) {
+  if (!uid) return null;
+  if (statCache[uid] && !fresh) return statCache[uid];
+  const snap = await getDocs(query(collection(db, "reviews"), where("toUid", "==", uid), limit(300)));
+  const list = snap.docs.map(d => d.data());
+  const count = list.length;
+  const avg = count ? list.reduce((a, r) => a + (r.stars || 0), 0) / count : 0;
+  return (statCache[uid] = { avg, count });
+}
+// 我給過的評分（用來知道哪些交易已經評過）
+let stopRev = null;
+function watchMyReviews(u) {
+  if (stopRev) { stopRev(); stopRev = null; }
+  if (!u) { window.dispatchEvent(new CustomEvent("dl-myreviews", { detail: { list: [] } })); return; }
+  stopRev = onSnapshot(query(collection(db, "reviews"), where("fromUid", "==", u.uid), limit(300)), (snap) => {
+    window.dispatchEvent(new CustomEvent("dl-myreviews", { detail: { list: snap.docs.map(d => d.data()) } }));
+  }, (err) => console.warn("[DormLoop] reviews", err));
+}
+
 /* ---------- 即時同步「我的訂單」（我是買家或賣家）---------- */
 let stops = [];
 const parts = { buyer: [], seller: [] };
@@ -138,6 +172,7 @@ function conv(d) {
 onAuthStateChanged(auth, (u) => {
   stops.forEach(f => f()); stops = []; parts.buyer = []; parts.seller = [];
   closeChat();
+  watchMyReviews(u);
   if (!u) { emit(null); return; }
   for (const role of ["buyer", "seller"]) {
     const q = query(collection(db, "orders"), where(role + "Uid", "==", u.uid), limit(100));
@@ -146,4 +181,4 @@ onAuthStateChanged(auth, (u) => {
   }
 });
 
-window.DL_ORD = { book, getCode, confirm, cancel, complete, markSold, reopen, send, openChat, closeChat };
+window.DL_ORD = { book, getCode, confirm, cancel, complete, markSold, reopen, send, openChat, closeChat, rate, stats };
