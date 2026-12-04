@@ -190,7 +190,8 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if isNccu() && request.auth.uid == uid;
       allow create, update: if isNccu() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'dormBld', 'dormFloor', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'dormBld', 'dormFloor', 'saved', 'updatedAt'])
+        && (!('saved' in request.resource.data) || (request.resource.data.saved is list && request.resource.data.saved.size() <= 300))
         && (!('dormBld' in request.resource.data) || (request.resource.data.dormBld is string && request.resource.data.dormBld.size() <= 20))
         && (!('dormFloor' in request.resource.data) || (request.resource.data.dormFloor is int && request.resource.data.dormFloor >= 1 && request.resource.data.dormFloor <= 30))
         && (!('aiMonth' in request.resource.data) || (request.resource.data.aiMonth is string && request.resource.data.aiMonth.size() <= 7))

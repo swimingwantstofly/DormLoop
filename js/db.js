@@ -87,8 +87,8 @@ async function remove(id) {
 
 /* ---------- 即時同步商品清單 ---------- */
 let stop = null;
-function emit(list, error) {
-  window.dispatchEvent(new CustomEvent("dl-items", { detail: { list, error } }));
+function emit(list, error, live) {
+  window.dispatchEvent(new CustomEvent("dl-items", { detail: { list, error, live: !!live } }));
 }
 /* ---------- 暱稱 ---------- */
 function emitNick(name) { window.dispatchEvent(new CustomEvent("dl-nick", { detail: { name } })); }
@@ -97,6 +97,7 @@ async function loadNick(u) {
     const s = await getDoc(doc(db, "users", u.uid));
     const data = s.exists() ? s.data() : {};
     window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
+    window.dispatchEvent(new CustomEvent("dl-saved", { detail: { ids: Array.isArray(data.saved) ? data.saved : null } }));
     window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: data.dormBld || "", floor: data.dormFloor || 0 } }));
     window.dispatchEvent(new CustomEvent("dl-ai-usage", { detail: { month: data.aiMonth || "", count: data.aiCount || 0 } }));
     const nick = data.nickname || "";
@@ -148,6 +149,12 @@ async function setDorm(bld, floor) {
     await batch.commit();
   }
 }
+/* ---------- 收藏（存在雲端，換手機也在）---------- */
+async function setSaved(ids) {
+  const u = auth.currentUser;
+  if (!u) return;
+  await setDoc(doc(db, "users", u.uid), { saved: ids.map(String).slice(0, 300), updatedAt: serverTimestamp() }, { merge: true });
+}
 /* ---------- 免費用戶每月 AI 次數 ---------- */
 async function saveAIUsage(month, count) {
   const u = auth.currentUser;
@@ -166,9 +173,9 @@ onAuthStateChanged(auth, (u) => {
   loadNick(u);
   const q = query(collection(db, "items"), orderBy("createdAt", "desc"), limit(200));
   stop = onSnapshot(q, (snap) => {
-    emit(snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })), null);
+    emit(snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })), null, true);
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved };
 window.dispatchEvent(new Event("dl-db-ready"));
