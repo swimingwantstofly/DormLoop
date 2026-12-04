@@ -176,6 +176,9 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .shotsteps button.ok{border-color:var(--teal);background:#0E3A35;color:#fff}
 .shotsteps button.ok::after{content:"✓";position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:10px;background:var(--teal);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;border:2px solid var(--night)}
 .shotsteps li.cur{color:#fff;font-weight:700}
+.shotsteps .opt{font-size:10px;font-weight:400;color:#8A919B;margin-top:-4px}
+.skipcol{justify-self:end;display:flex;flex-direction:column;align-items:flex-end}
+.skipcol .skip{min-height:36px}
 .finder{margin:0 16px;flex:1;min-height:340px;border-radius:20px;background:#2A2E34;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center}
 .finder .label{margin-top:16px;display:flex;align-items:center;gap:6px;background:rgba(20,23,27,.75);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
 .finder .label em{font-style:normal;font-size:12px;color:var(--ink);background:var(--yellow);padding:2px 8px;border-radius:999px}
@@ -335,6 +338,8 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .finder .corner,.finder .dist,.finder .camerr{z-index:1}
 .finder.live svg.ghost{opacity:.5}
 .finder.live>p{background:rgba(20,23,27,.62);border-radius:12px;padding:8px 12px}
+/* 相機開著時下面有倍數按鈕（bottom:56px、高 44px），提示文字要留在它上面 */
+.finder.live>p{margin-bottom:112px}
 .camerr{position:absolute;left:16px;right:16px;top:64px;background:rgba(20,23,27,.88);border-radius:14px;padding:14px;font-size:13px;line-height:1.6;color:#fff;text-align:center}
 .albumbtn{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#D5DBE3;cursor:pointer}
 .albumbtn i{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--night-line);background:var(--night-2);display:grid;place-items:center;color:#fff}
@@ -590,7 +595,7 @@ zh:{
   adv0:'示範：賣家確認預約',adv1:'示範：賣家核對取貨碼，完成交貨',
   t_booked:'已送出預約，等待賣家確認',t_conf:'賣家已確認，記得準時取貨',t_done:'取貨碼正確，交易完成！',
   t_bundle_on:'已推播給同棟的同學',t_bundle_off:'已取消打包優惠',t_same:'只顯示男七舍 3F 的商品',t_sale:'退宿特賣：全部宿舍',
-  back:'返回',sell_title:'拍照上架',cam_denied:'沒有相機權限。請在瀏覽器設定裡允許這個網站使用相機，或改從相簿選照片。',cam_fail:'相機開不起來（要用 https 網址，而且裝置要有鏡頭），可以改從相簿選照片。',cam_album:'相簿',cam_wait:'相機還在準備，稍等一下，或改從相簿選',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
+  back:'返回',sell_title:'拍照上架',cam_denied:'沒有相機權限。請在瀏覽器設定裡允許這個網站使用相機，或改從相簿選照片。',cam_fail:'相機開不起來（要用 https 網址，而且裝置要有鏡頭），可以改從相簿選照片。',cam_album:'相簿',shot_opt:'選填',shots_done:'完成拍攝 ›',need_req:'正面和背面一定要拍喔',cam_wait:'相機還在準備，稍等一下，或改從相簿選',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
   done_h:n=>`拍好 ${n} 張照片了！`,done_p:'AI 已辨識品項、尺寸與使用狀況，<br>下一步幫你確認商品資訊。',
   to_review:'下一步：確認資訊',reshoot:'重新拍攝',shutter:'拍照',skip:'略過 ›',
   review_title:'確認商品資訊',view_fail:'觀看次數沒有存到（Firebase 規則可能還沒發布）',price_basis:(n,b)=>`AI 估計${b?`「${b}」`:'這件東西'}全新約 NT$ ${n}，再依使用狀況打折。`,views_n:n=>`${n} 次觀看`,hot_empty:'還沒有人看過商品。多逛逛，熱門好物就會出現在這裡！',hot_rank:n=>`熱門 No.${n}`,loading_items:'商品載入中…',items_err:'商品載入失敗，請重新整理再試一次。',dorm_title:'設定你的宿舍',dorm_lead:'選你住的那一棟。你上架的商品會標上棟別，同棟的同學下樓就能面交。',dorm_area:{zq:'自強宿舍區（山上）',zj:'莊敬宿舍區（山下）'},dorm_name:b=>b,dorm_bld:'宿舍棟別',dorm_bld_ph:'例如：自強十舍',dorm_floor:'樓層',dorm_floor_opt:n=>`${n} 樓`,dorm_save:'儲存',dorm_privacy:'只會顯示棟別，不會顯示樓層和房號。之後可以在「我的」修改。',dorm_need:'請選擇宿舍',t_dorm:'已設定宿舍',dorm_edit:'改宿舍',dorm_unset:'還沒設定宿舍',same_bldg:' · 同棟',dorm_unknown:'未標示宿舍',all_dorms:'全部宿舍',mode_single:'單件・引導拍',mode_batch:'多件連拍',batch_label:'多件連拍：每件東西拍一張',batch_hint:'對準一件家具按快門，再換下一件',batch_n:n=>`已拍 ${n} 件`,batch_done:'交給 AI',batch_title:n=>`一次上架 ${n} 件`,batch_ai:'AI 分析中…',batch_ok:'AI 已填好，請確認',batch_fail:'AI 沒成功，請自己填',batch_pub:n=>`全部上架（${n} 件）`,batch_pubbing:(i,n)=>`上架中 ${i} / ${n}…`,t_batch_done:n=>`已上架 ${n} 件商品！`,batch_name_ph:'品名',batch_note:'會員專屬：一次拍完整間宿舍，AI 逐件幫你填好。',batch_album:'相簿多選',ai_left:n=>`本月還剩 ${n} 次免費 AI`,ai_quota_out:'本月 3 次免費 AI 估價用完了。加入搬家週通行證可以無限使用，或先自己填寫。',ai_quota_join:'加入通行證',edit:'編輯',edit_title:'編輯商品',edit_save:'儲存變更',edit_note:'照片不能修改；想換照片的話，請下架後重新上架。',t_saved_edit:'已更新商品資訊',edit_reserved:'這件商品已有人預約，改價格前建議先私訊買家說一聲。',rate_h:'幫這次交易評分',rate_sub_buyer:'賣家東西跟描述一樣嗎？面交準時嗎？',rate_sub_seller:'買家準時、好溝通嗎？',rate_ph:'想說點什麼嗎？（選填）',rate_send:'送出評分',rate_need:'請先點選星星',t_rated:'謝謝你的評分！',rated_you:'你的評分',no_rating:'尚無評分',zoom_lbl:'縮放',inapp_h:'請改用 Safari 或 Chrome 開啟',inapp_p:'你現在在 LINE／IG 等 App 裡面的瀏覽器，Google 不允許在這裡登入。請點右上或右下角的「⋯」，選「用瀏覽器開啟」。',inapp_copy:'複製網址',t_copied:'已複製網址，貼到 Safari 或 Chrome 打開',chat_ph:'輸入訊息…',send:'送出',ord_st:{requested:'等待賣家確認',confirmed:'已確認，等待面交',done:'交易完成',cancelled:'已取消'},ord_slot:'面交時間',act_confirm:'確認預約',act_decline:'婉拒',act_cancel:'取消預約',code_buyer:'你的取貨碼',code_buyer_note:'面交拿到東西時，把這 4 個數字給賣家看。賣家輸入後交易就完成。',code_seller:'輸入買家的取貨碼',code_seller_note:'東西交給買家時，請買家給你看 4 位數取貨碼，輸入後交易完成。',act_complete:'完成交易',t_wrong_code:'取貨碼不對，請再確認一次',t_done:'交易完成！',t_req_sent:'已送出預約，等賣家確認',t_confirmed:'已確認預約',t_cancelled:'已取消',own_item:'這是你上架的商品',see_order:'查看預約與私訊',no_threads:'還沒有對話。預約商品後，就能跟賣家私訊約面交地點。',first_msg:s=>`你好，我想預約 ${s} 面交，可以嗎？`,role_buyer:'你是買家',role_seller:'你是賣家',with_who:n=>`和 ${n}`,reserved_tag:'已預約',st_reqn:n=>`${n} 人預約`,st_reserved:'已預約',st_sold:'已售出',ord_err:'操作失敗：',need_login:'請先用政大帳號登入',ord_wait_buyer:'等賣家確認後，這裡會出現你的取貨碼。',ord_wait_seller:'確認後這件商品會顯示「已預約」，其他人就不能再預約。',done_note:'謝謝你讓家具繼續被使用 🌱',ord_wait_buyer:'賣家確認後，面交時掃賣家手機上的 QR Code，就能完成交易。',code_seller:'面交時讓買家掃這個 QR Code',code_seller_note:'買家拿到東西、掃了 QR Code，交易就會自動完成。掃不到的話，請買家輸入下面的 6 位數。',code_buyer:'拿到東西了嗎？',code_buyer_note:'檢查東西沒問題後，再掃賣家手機上的 QR Code，或輸入賣家的 6 位數。完成後就不能取消。',scan_btn:'掃描賣家的 QR Code',or_type:'或輸入賣家的 6 位數',act_received:'我收到了',t_wrong_code:'號碼不對，請再確認一次',scan_title:'對準賣家手機上的 QR Code',scan_close:'關閉',scan_wrong:'這不是這筆交易的 QR Code',scan_err:'相機開不起來，請改用輸入 6 位數',qr_loading:'QR Code 產生中…',t_uploading:'上架中，正在上傳照片…',t_pub_local:'還沒登入，商品只存在這台手機',t_pub_fail:'上架失敗：',db_err_rules:'雲端資料庫權限不足（安全規則還沒設定好）',db_err_nodb:'雲端資料庫還沒建立',db_err:'雲端連線有問題，請稍後再試',unlist:'下架',unlist_q:'確定要下架這件商品嗎？',t_unlisted:'已下架',ai_busy:'AI 正在看你的照片…',ai_busy_sub:'大約 5–15 秒，好了會自動幫你填好',ai_fail_banner:'AI 這次沒有成功，請自己填寫',ai_retry:'重新分析',ai_unavail:'AI 還在載入，這次請先自己填寫',ai_err:'AI 分析失敗，可以按「重新分析」或自己填寫',ai_err_setup:'AI 還沒在 Firebase 啟用（AI Logic）',ai_err_appcheck:'AI 被 App Check 擋下，需要設定 reCAPTCHA 金鑰',ai_err_quota:'AI 今天的免費額度用完了，請稍後再試',f_desc:'商品描述',ai_banner:'AI 已幫你填好，請確認後再上架',
@@ -616,8 +621,8 @@ zh:{
   shots:[
     ['正面','拍家具正面','站在正前方，讓整件家具完整入框，門和抽屜先關上。','距離約 1.5 公尺'],
     ['背面','轉過來拍背面','拍出背板和固定螺絲，買家最在意有沒有受潮或破損。','距離約 1.5 公尺'],
-    ['側面','拍側面看深度','從側邊拍，讓買家判斷放不放得進自己的房間。','距離約 1.5 公尺'],
-    ['標籤','拍品牌標籤或型號','對準貼紙或型號牌拍特寫，AI 會自動帶入品牌與尺寸。','距離約 15 公分'],
+    ['側面','拍側面看深度（選填）','從側邊拍，讓買家判斷放不放得進自己的房間。不需要可以略過。','距離約 1.5 公尺'],
+    ['標籤','拍品牌標籤或型號（選填）','對準貼紙或型號牌拍特寫，AI 會自動帶入品牌與尺寸。沒有標籤就略過。','距離約 15 公分'],
     ['瑕疵','有刮痕或破損嗎？（選填）','主動拍出瑕疵特寫，可以減少面交時的糾紛。沒有就略過。','距離約 20 公分']
   ]
 },
@@ -657,7 +662,7 @@ en:{
   adv0:'Demo: seller confirms',adv1:'Demo: seller checks the code',
   t_booked:'Request sent. Waiting for the seller.',t_conf:'Seller confirmed. See you at pickup.',t_done:'Code matched. Handoff complete!',
   t_bundle_on:'Sent to everyone in your building',t_bundle_off:'Bundle deal cancelled',t_same:'Showing Boys’ Dorm 7, 3F only',t_sale:'Move-out sale: all dorms',
-  back:'Back',sell_title:'Photo listing',cam_denied:'No camera permission. Allow this site to use the camera in your browser settings, or pick a photo from your album.',cam_fail:'The camera could not start (it needs an https address and a device with a camera). You can pick a photo from your album.',cam_album:'Album',cam_wait:'The camera is still starting. Wait a moment or pick from your album',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
+  back:'Back',sell_title:'Photo listing',cam_denied:'No camera permission. Allow this site to use the camera in your browser settings, or pick a photo from your album.',cam_fail:'The camera could not start (it needs an https address and a device with a camera). You can pick a photo from your album.',cam_album:'Album',shot_opt:'Optional',shots_done:'Done ›',need_req:'Front and back photos are required',cam_wait:'The camera is still starting. Wait a moment or pick from your album',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
   done_h:n=>`${n} photos taken!`,done_p:'AI has recognised the item, size and condition.<br>Next, check the details.',
   to_review:'Next: check details',reshoot:'Retake all',shutter:'Take photo',skip:'Skip ›',
   review_title:'Check your listing',view_fail:'View count not saved (Firebase rules may not be published yet)',price_basis:(n,b)=>`AI estimates ${b?`“${b}”`:'this item'} costs about NT$ ${n} new, then discounts it by condition. `,views_n:n=>`${n} view${n===1?'':'s'}`,hot_empty:'No views yet. Browse around and popular items will show up here!',hot_rank:n=>`Top ${n}`,loading_items:'Loading items…',items_err:'Couldn’t load items. Please refresh and try again.',dorm_title:'Set your dorm',dorm_lead:'Pick the building you live in. Your listings are tagged with it, so neighbours can pick up just downstairs.',dorm_area:{zq:'Ziqiang area (uphill)',zj:'Zhuangjing area (downhill)'},dorm_name:b=>b,dorm_bld:'Building',dorm_bld_ph:'e.g. Ziqiang 10',dorm_floor:'Floor',dorm_floor_opt:n=>`Floor ${n}`,dorm_save:'Save',dorm_privacy:'Only your building is shown, never your floor or room number. You can change it later in My page.',dorm_need:'Please choose your dorm',t_dorm:'Dorm saved',dorm_edit:'Change dorm',dorm_unset:'Dorm not set',same_bldg:' · your building',dorm_unknown:'Dorm not given',all_dorms:'All dorms',mode_single:'One item · guided',mode_batch:'Batch shoot',batch_label:'Batch: one photo per item',batch_hint:'Point at an item, tap the shutter, move to the next',batch_n:n=>`${n} item${n>1?'s':''} shot`,batch_done:'Send to AI',batch_title:n=>`List ${n} items at once`,batch_ai:'AI is analyzing…',batch_ok:'AI filled this in. Please check.',batch_fail:'AI failed. Please fill it in.',batch_pub:n=>`List all (${n})`,batch_pubbing:(i,n)=>`Listing ${i} / ${n}…`,t_batch_done:n=>`Listed ${n} items!`,batch_name_ph:'Item name',batch_note:'Members only: shoot your whole room, and AI fills in each item.',batch_album:'Pick photos',ai_left:n=>`${n} free AI use${n===1?'':'s'} left this month`,ai_quota_out:'You’ve used your 3 free AI estimates this month. Join the Move-out Pass for unlimited use, or fill it in yourself.',ai_quota_join:'Join the pass',edit:'Edit',edit_title:'Edit listing',edit_save:'Save changes',edit_note:'Photos can’t be changed. To use new photos, unlist and list it again.',t_saved_edit:'Listing updated',edit_reserved:'Someone has reserved this item. Message the buyer before changing the price.',rate_h:'Rate this deal',rate_sub_buyer:'Did the item match the listing? Was the seller on time?',rate_sub_seller:'Was the buyer on time and easy to talk to?',rate_ph:'Anything to add? (optional)',rate_send:'Submit rating',rate_need:'Tap a star first',t_rated:'Thanks for rating!',rated_you:'Your rating',no_rating:'No ratings yet',zoom_lbl:'Zoom',inapp_h:'Please open in Safari or Chrome',inapp_p:'You are in an in-app browser (LINE, Instagram…). Google doesn’t allow sign-in here. Tap “⋯” and choose “Open in browser”.',inapp_copy:'Copy link',t_copied:'Link copied. Paste it into Safari or Chrome.',chat_ph:'Type a message…',send:'Send',ord_st:{requested:'Waiting for seller',confirmed:'Confirmed, meet up next',done:'Completed',cancelled:'Cancelled'},ord_slot:'Pickup time',act_confirm:'Confirm',act_decline:'Decline',act_cancel:'Cancel request',code_buyer:'Your pickup code',code_buyer_note:'When you get the item, show these 4 digits to the seller. The deal completes when they enter it.',code_seller:'Enter the buyer’s pickup code',code_seller_note:'When you hand over the item, ask the buyer for their 4-digit code and enter it to complete the deal.',act_complete:'Complete',t_wrong_code:'Wrong code. Please check again.',t_done:'Deal completed!',t_req_sent:'Request sent. Waiting for the seller.',t_confirmed:'Request confirmed',t_cancelled:'Cancelled',own_item:'This is your listing',see_order:'View request & chat',no_threads:'No chats yet. Request an item to message the seller about where to meet.',first_msg:s=>`Hi! Can I pick this up ${s}?`,role_buyer:'You are the buyer',role_seller:'You are the seller',with_who:n=>`with ${n}`,reserved_tag:'Reserved',st_reqn:n=>`${n} request${n>1?'s':''}`,st_reserved:'Reserved',st_sold:'Sold',ord_err:'Something went wrong: ',need_login:'Please sign in with your NCCU account',ord_wait_buyer:'Your pickup code appears here once the seller confirms.',ord_wait_seller:'Once confirmed, the item shows as Reserved and others can’t request it.',done_note:'Thanks for giving this furniture another life 🌱',ord_wait_buyer:'Once the seller confirms, scan the QR code on their phone at pickup to complete the deal.',code_seller:'Let the buyer scan this QR code at pickup',code_seller_note:'When the buyer gets the item and scans this code, the deal completes. If scanning fails, they can type the 6-digit code below.',code_buyer:'Got the item?',code_buyer_note:'Check the item first, then scan the QR code on the seller’s phone or type their 6-digit code. This can’t be undone.',scan_btn:'Scan the seller’s QR code',or_type:'or type the seller’s 6-digit code',act_received:'I got it',t_wrong_code:'Wrong code. Please check again.',scan_title:'Point at the QR code on the seller’s phone',scan_close:'Close',scan_wrong:'This QR code is for a different deal',scan_err:'Camera unavailable. Type the 6-digit code instead.',qr_loading:'Making QR code…',t_uploading:'Publishing and uploading photos…',t_pub_local:'Not signed in. This item is only saved on this phone.',t_pub_fail:'Publishing failed: ',db_err_rules:'No permission for the cloud database (security rules not set up)',db_err_nodb:'The cloud database has not been created yet',db_err:'Cloud connection problem. Try again later.',unlist:'Unlist',unlist_q:'Unlist this item?',t_unlisted:'Unlisted',ai_busy:'AI is looking at your photos…',ai_busy_sub:'About 5–15 seconds. It fills everything in for you.',ai_fail_banner:'AI didn’t work this time. Please fill it in yourself.',ai_retry:'Try again',ai_unavail:'AI is still loading. Please fill this in yourself.',ai_err:'AI analysis failed. Tap “Try again” or fill it in yourself.',ai_err_setup:'AI is not enabled in Firebase yet (AI Logic)',ai_err_appcheck:'AI was blocked by App Check. A reCAPTCHA key is needed.',ai_err_quota:'The free AI quota is used up for now. Try again later.',f_desc:'Description',ai_banner:'AI filled this in. Check it before you publish.',
@@ -683,8 +688,8 @@ en:{
   shots:[
     ['Front','Shoot the front','Stand straight in front so the whole piece fits. Close doors and drawers first.','About 1.5 m away'],
     ['Back','Turn it and shoot the back','Show the back panel and screws. Buyers want to know about damp or damage.','About 1.5 m away'],
-    ['Side','Shoot the side for depth','A side view helps buyers check if it fits their room.','About 1.5 m away'],
-    ['Label','Shoot the brand label','Get close to the sticker or model plate. AI fills in the brand and size.','About 15 cm away'],
+    ['Side','Shoot the side for depth (optional)','A side view helps buyers check if it fits their room. Skip if not needed.','About 1.5 m away'],
+    ['Label','Shoot the brand label (optional)','Get close to the sticker or model plate. AI fills in the brand and size. Skip if there is none.','About 15 cm away'],
     ['Flaws','Any scratches or damage? (optional)','A close-up of flaws prevents arguments at pickup. Skip if there are none.','About 20 cm away']
   ]
 }};
@@ -704,11 +709,13 @@ const catOther=(id,v,cat,extra='')=>`<input id="${id}" class="catx" ${extra} val
 const SHOTGFX=[
   {icon:'M6 3h12v18H6zM6 12h12M10 7.5h4M10 16.5h4',ghost:'M5 2h14v20H5zM5 12h14M10 7h4M10 17h4'},
   {icon:'M6 3h12v18H6zM6 3l12 18M18 3L6 21',ghost:'M5 2h14v20H5zM5 2l14 20M19 2L5 22'},
-  {icon:'M9 3h6v18H9zM9 12h6',ghost:'M8 2h8v20H8zM8 12h8'},
-  {icon:'M4 7h16v10H4zM7 10v4M9.5 10v4M12 10v4M15 10v4M17 10v4',ghost:'M3 7h18v10H3zM6 10v4M8 10v4M9.5 10v4M12 10v4M14 10v4M15.5 10v4M18 10v4'},
+  {icon:'M9 3h6v18H9zM9 12h6',ghost:'M8 2h8v20H8zM8 12h8',optional:true},
+  {icon:'M4 7h16v10H4zM7 10v4M9.5 10v4M12 10v4M15 10v4M17 10v4',ghost:'M3 7h18v10H3zM6 10v4M8 10v4M9.5 10v4M12 10v4M14 10v4M15.5 10v4M18 10v4',optional:true},
   {icon:'M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13M15.5 15.5L20 20',ghost:'M10 3a7 7 0 1 1 0 14a7 7 0 1 1 0-14M15 15l6 6M7 9l3 1.5L8 12l5 1',optional:true}
 ];
 const NSHOTS=SHOTGFX.length;
+// 必拍的照片（正面、背面）還沒拍的第一張；都拍了就是 -1
+const missingReq=()=>SHOTGFX.findIndex((g,i)=>!g.optional&&!S.shots[i]);
 
 let savedLang='zh';
 try{const v=localStorage.getItem('dormloop-lang');if(v==='en'||v==='zh')savedLang=v;}catch(e){}
@@ -1057,13 +1064,13 @@ function sell(){
   const t=T();const finished=S.shot>=NSHOTS;const ci=Math.min(S.shot,NSHOTS-1);const cur=t.shots[ci];const g=SHOTGFX[ci];
   const count=S.shots.filter(Boolean).length;
   const strip=`<ol class="shotsteps" aria-label="${t.shots_aria}">${t.shots.map((s,i)=>{const c=i===S.shot?'cur':(S.shots[i]?'ok':'');
-    return `<li class="${i===S.shot?'cur':''}"><button class="${c}${typeof S.shots[i]==='string'?' pic':''}" ${typeof S.shots[i]==='string'?`style="background-image:url('${S.shots[i]}')"`:''} data-act="pickshot" data-id="${i}" aria-label=""${s[0]}${S.shots[i]?t.retake:''}">${svg(SHOTGFX[i].icon,28,1.6)}</button>${s[0]}</li>`;}).join('')}</ol>`;
+    return `<li class="${i===S.shot?'cur':''}"><button class="${c}${typeof S.shots[i]==='string'?' pic':''}" ${typeof S.shots[i]==='string'?`style="background-image:url('${S.shots[i]}')"`:''} data-act="pickshot" data-id="${i}" aria-label="${s[0]}${SHOTGFX[i].optional?'（'+t.shot_opt+'）':''}${S.shots[i]?t.retake:''}">${svg(SHOTGFX[i].icon,28,1.6)}</button>${s[0]}${SHOTGFX[i].optional?`<small class="opt">${t.shot_opt}</small>`:''}</li>`;}).join('')}</ol>`;
   const body=finished?`<div class="donebox"><span class="ok">${svg(I.check,36,2.5)}</span><h3>${t.done_h(count)}</h3><p>${t.done_p}</p>
       <button class="btn btn-main" data-act="toreview" style="min-width:220px">${t.to_review}</button><button class="skip" style="justify-self:auto;text-decoration:underline" data-act="reshoot">${t.reshoot}</button></div>`
     :`<div class="finder ${S.flash?'flash':''} ${camStream?'live':''}"><video id="cam" class="camvid" autoplay playsinline muted></video>${camStream?`<div class="zoombar" role="group" aria-label="${t.zoom_lbl}">${[1,2,3].map(z=>`<button data-act="zoom" data-id="${z}" aria-pressed="${Math.round(S.zoom)===z}">${Math.round(S.zoom)===z&&S.zoom!==z?S.zoom.toFixed(1):z}×</button>`).join('')}</div>`:''}${S.camErr?`<div class="camerr" role="alert">${S.camErr==='denied'?t.cam_denied:t.cam_fail}</div>`:''}<div class="label"><em>${S.shot+1} / ${NSHOTS}</em>${cur[1]}</div>
       <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".35" stroke-dasharray=".9 .6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g.ghost}"/></svg>
       <p>${cur[2]}</p><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="dist">${cur[3]}</span></div>
-      <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.cam_album}<input type="file" accept="image/*" id="filepick"></label><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<button class="skip" data-act="skipshot">${t.skip}</button>`:'<span></span>'}</div>`;
+      <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.cam_album}<input type="file" accept="image/*" id="filepick"></label><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<span class="skipcol"><button class="skip" data-act="skipshot">${t.skip}</button>${missingReq()<0?`<button class="skip" data-act="shotsdone">${t.shots_done}</button>`:''}</span>`:'<span></span>'}</div>`;
   const seg=`<div class="modeseg" role="group"><button data-act="mode" data-id="single" aria-pressed="${!S.batch}">${t.mode_single}</button><button data-act="mode" data-id="batch" aria-pressed="${!!S.batch}">${svg(I.crown,13,2.2)}${t.mode_batch}</button></div>`;
   if(S.batch)return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${seg}${batchCam()}</div>`;
   return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${seg}${strip}${body}</div>`;
@@ -1354,7 +1361,10 @@ let pinch=null;
 app.addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target.closest('.finder')&&camStream){const[a,b]=e.touches;pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:S.zoom};}},{passive:true});
 app.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const[a,b]=e.touches;setZoom(pinch.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch.d);}},{passive:false});
 app.addEventListener('touchend',()=>{if(pinch)pinch=null;});
-function nextShot(){let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;}
+function nextShot(){let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;
+  // 拍到最後還缺正面或背面，就回去補拍
+  if(n>=NSHOTS){const m=missingReq();if(m>=0){n=m;toast(T().need_req);}}
+  S.shot=n;}
 function render(){
   const t=T();
   document.documentElement.lang=t.html;
@@ -1481,10 +1491,11 @@ app.addEventListener('click',e=>{
     case 'lang': {if(S.lang===id)return;S.lang=id;try{localStorage.setItem('dormloop-lang',id);}catch(err){}intro();render();toast(T().t_lang);return;}
     case 'sell': S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;S.batchShots=[];loadAI().catch(()=>{});break;
     case 'pickshot': S.shot=+id;break;
-    case 'shoot': {const img=grab();if(!img){toast(t.cam_wait);return;}S.shots[S.shot]=img;let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;S.flash=true;render();S.flash=false;return;}
-    case 'skipshot': {let n=S.shot+1;while(n<NSHOTS&&S.shots[n])n++;S.shot=n;break;}
+    case 'shoot': {const img=grab();if(!img){toast(t.cam_wait);return;}S.shots[S.shot]=img;nextShot();S.flash=true;render();S.flash=false;return;}
+    case 'skipshot': nextShot();break;
+    case 'shotsdone': {const m=missingReq();if(m>=0){S.shot=m;toast(t.need_req);}else S.shot=NSHOTS;break;}
     case 'reshoot': S.shot=0;S.shots=[0,0,0,0,0];break;
-    case 'toreview': {const pics=S.shots.filter(x=>typeof x==='string');S.view='review';
+    case 'toreview': {if(missingReq()>=0){S.shot=missingReq();toast(t.need_req);break;}const pics=S.shots.filter(x=>typeof x==='string');S.view='review';
       if(!pics.length){S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300,desc:''};S.aiDefs=null;S.aiPics=null;S.aiFail=false;S.defOk=[1,1];break;}
       S.aiPics=pics;S.draft={name:'',cat:'cabinet',cond:'used',price:'',desc:''};S.aiDefs=[];S.defOk=[];
       if(aiLeft()<=0){S.aiQuotaOut=true;S.aiFail=false;S.aiDefs=null;break;}
