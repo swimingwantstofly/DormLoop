@@ -44,6 +44,7 @@ async function publish(item, photos) {
     name: { zh: String(item.name.zh || "").slice(0, 60), en: String(item.name.en || item.name.zh || "").slice(0, 60) },
     desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
     price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))), cond: item.cond, cat: item.cat,
+    ...(item.cat === "other" && String(item.catText || "").trim().slice(0, 20) ? { catText: String(item.catText || "").trim().slice(0, 20) } : {}),
     b: Math.round(Number(item.b) || 0),
     bldg: String(item.bldg || "").slice(0, 20), dorm: String(item.dorm || "").slice(0, 30),
     defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,
@@ -63,7 +64,9 @@ async function update(id, item) {
     name: { zh: String(item.name.zh || "").slice(0, 60), en: String(item.name.en || item.name.zh || "").slice(0, 60) },
     desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
     price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))),
-    cond: item.cond, cat: item.cat
+    cond: item.cond, cat: item.cat,
+    // 分類選「其他」才存自訂文字，換回一般分類就刪掉
+    catText: item.cat === "other" && String(item.catText || "").trim().slice(0, 20) ? String(item.catText || "").trim().slice(0, 20) : deleteField()
   });
 }
 

@@ -22,7 +22,7 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText'])
         // 宿舍棟別和樓層（不會有房號）
         && (!('bldg' in d) || (d.bldg is string && d.bldg.size() <= 20))
         && (!('dorm' in d) || (d.dorm is string && d.dorm.size() <= 30))
@@ -35,7 +35,10 @@ service cloud.firestore {
         && d.desc is map
         && d.price is int && d.price >= 0 && d.price <= 100000
         && d.cond in ['new', 'used', 'worn']
-        && d.cat in ['desk', 'chair', 'cabinet', 'bed', 'lamp', 'fan', 'books', 'basket']
+        && d.cat in ['desk', 'chair', 'cabinet', 'bed', 'lamp', 'fan', 'tech', 'books',
+                     'clothes', 'kitchen', 'bath', 'sports', 'basket', 'other']
+        // 分類選「其他」時，使用者自己打的分類名稱（最多 20 字）
+        && (!('catText' in d) || (d.catText is string && d.catText.size() <= 20))
         && d.b is int
         && d.defects is list && d.defects.size() <= 10
         && d.thumb is string && d.thumb.size() < 200000

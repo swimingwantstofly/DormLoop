@@ -5,13 +5,14 @@ import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from "https://www.
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
-const CATS = ["desk", "chair", "cabinet", "bed", "lamp", "fan", "books", "basket"];
+const CATS = ["desk", "chair", "cabinet", "bed", "lamp", "fan", "tech", "books", "clothes", "kitchen", "bath", "sports", "basket", "other"];
 
 const schema = Schema.object({
   properties: {
     name_zh: Schema.string({ description: "繁體中文品名，簡短，例如「木製三層收納櫃」" }),
     name_en: Schema.string({ description: "English item name, short" }),
-    category: Schema.enumString({ enum: CATS }),
+    category: Schema.enumString({ enum: CATS, description: "desk=書桌/桌子, chair=椅子, cabinet=收納櫃/層架, bed=寢具/床墊/枕頭, lamp=燈具, fan=小家電（電風扇、吹風機、電鍋等）, tech=3C 電子（耳機、螢幕、鍵盤、充電器等）, books=書籍文具, clothes=衣物配件（衣服、鞋、包包）, kitchen=廚具餐具, bath=衛浴清潔（衣架、洗衣籃、清潔用品）, sports=運動休閒, basket=其他生活雜貨, other=以上都不適合" }),
+    cat_other: Schema.string({ description: "只有 category 是 other 時才填：繁體中文 2～6 字的分類名稱，例如「樂器」；其他情況給空字串" }),
     condition: Schema.enumString({ enum: ["new", "used", "worn"], description: "new=近全新, used=輕微使用, worn=有小瑕疵" }),
     price: Schema.integer({ description: "建議售價，新台幣整數" }),
     desc_zh: Schema.string({ description: "繁體中文商品描述，1-2 句，寫尺寸、材質、狀況" }),
@@ -45,7 +46,7 @@ const PROMPT = `你是政大宿舍二手家具平台 DormLoop 的上架小幫手
 - 售價用新台幣，參考學生二手行情（通常是新品價的 3～5 成），要合理、偏保守。
 - 瑕疵只列照片中真的看得到的，看不到就回傳空陣列，不要猜。
 - 瑕疵位置 x、y 是該照片中的百分比座標（左上角是 0,0）。
-- 如果照片不是家具或生活用品，仍盡量描述，分類選最接近的。`;
+- 分類選最接近的；真的都不適合才選 other，並在 cat_other 寫一個簡短的分類名稱。`;
 
 async function analyze(dataUrls) {
   const parts = [{ text: PROMPT }];
@@ -55,7 +56,8 @@ async function analyze(dataUrls) {
   });
   const result = await model.generateContent(parts);
   const out = JSON.parse(result.response.text());
-  if (!CATS.includes(out.category)) out.category = "cabinet";
+  if (!CATS.includes(out.category)) out.category = "other";
+  out.cat_other = out.category === "other" ? String(out.cat_other || "").trim().slice(0, 20) : "";
   out.price = Math.max(0, Math.round(Number(out.price) || 0));
   out.defects = (out.defects || []).filter(d => d && d.photo >= 0 && d.photo < dataUrls.length)
     .map(d => ({ ...d, x: Math.min(95, Math.max(5, +d.x || 50)), y: Math.min(95, Math.max(5, +d.y || 50)), level: d.level === 2 ? 2 : 1 }));
