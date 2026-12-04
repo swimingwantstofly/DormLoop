@@ -17,7 +17,11 @@ async function sha256(text) {
 }
 function newCode() {
   const a = new Uint32Array(1); crypto.getRandomValues(a);
-  return String(1000 + (a[0] % 9000));
+  return String(100000 + (a[0] % 900000));          // 6 位數
+}
+function newToken() {
+  const a = new Uint8Array(12); crypto.getRandomValues(a);
+  return [...a].map(b => b.toString(16).padStart(2, "0")).join("");   // 24 個亂碼字元（放在 QR Code 裡）
 }
 function need() { if (!me()) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; } }
 
@@ -26,36 +30,41 @@ async function book(item, slot, firstMsg) {
   need();
   const u = me();
   const ref = doc(collection(db, "orders"));
-  const code = newCode();
   const text = String(firstMsg || "").slice(0, 500);
   const batch = writeBatch(db);
   batch.set(ref, {
     itemId: item.id, itemName: item.name, itemCat: item.cat, price: item.price,
     buyerUid: u.uid, buyerName: myName(), sellerUid: item.sellerUid, sellerName: item.sellerName,
     slot: String(slot).slice(0, 40), status: "requested",
-    codeHash: await sha256(ref.id + ":" + code),
     createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
     lastMsg: text, lastAt: serverTimestamp(), lastFrom: u.uid
   });
-  batch.set(doc(db, "orders", ref.id, "private", "code"), { code, buyerUid: u.uid });
   if (text) batch.set(doc(collection(db, "orders", ref.id, "messages")), { from: u.uid, text, at: serverTimestamp() });
   await batch.commit();
   return ref.id;
 }
 
-/* 買家看自己的取貨碼（只有買家讀得到） */
+/* 賣家看自己的取貨碼和 QR 內容（只有賣家讀得到） */
 const codeCache = {};
 async function getCode(orderId) {
   if (codeCache[orderId]) return codeCache[orderId];
-  const s = await getDoc(doc(db, "orders", orderId, "private", "code"));
-  return (codeCache[orderId] = s.exists() ? s.data().code : null);
+  const s = await getDoc(doc(db, "orders", orderId, "private", "seller"));
+  if (!s.exists()) return null;
+  const d = s.data();
+  return (codeCache[orderId] = { code: d.code, qr: "DL:" + orderId + ":" + d.token });
 }
 
 /* ---------- 賣家：確認 / 婉拒；雙方：取消 ---------- */
 async function confirm(order) {
   need();
+  const code = newCode(), token = newToken();
   const batch = writeBatch(db);
   batch.update(doc(db, "orders", order.id), { status: "confirmed", updatedAt: serverTimestamp() });
+  batch.set(doc(db, "orders", order.id, "private", "seller"), {
+    code, token, sellerUid: me().uid,
+    codeHash: await sha256(order.id + ":" + code),
+    tokenHash: await sha256(order.id + ":" + token)
+  });
   batch.update(doc(db, "items", order.itemId), { status: "reserved" });
   await batch.commit();
 }
@@ -74,15 +83,22 @@ async function reopen(itemId) {
   await updateDoc(doc(db, "items", itemId), { status: "active" });
 }
 
-/* ---------- 賣家：輸入買家的 4 位數取貨碼，完成交易 ---------- */
-async function complete(order, code) {
+/* ---------- 買家：掃賣家的 QR Code（或輸入 6 位數），確認收到、完成交易 ----------
+   比對的答案藏在只有賣家讀得到的地方，由 Firebase 安全規則在伺服器端檢查，買家看不到答案。 */
+async function complete(order, secret) {
   need();
-  const check = await sha256(order.id + ":" + String(code).trim());
-  if (check !== order.codeHash) { const e = new Error("wrong code"); e.code = "dl/wrong-code"; throw e; }
-  const batch = writeBatch(db);
-  batch.update(doc(db, "orders", order.id), { status: "done", codeCheck: check, updatedAt: serverTimestamp() });
-  batch.update(doc(db, "items", order.itemId), { status: "sold" });
-  await batch.commit();
+  const check = await sha256(order.id + ":" + String(secret).trim());
+  try {
+    await updateDoc(doc(db, "orders", order.id), { status: "done", codeCheck: check, updatedAt: serverTimestamp() });
+  } catch (err) {
+    if (err && err.code === "permission-denied") { const e = new Error("wrong code"); e.code = "dl/wrong-code"; throw e; }
+    throw err;
+  }
+}
+/* 賣家：交易完成後把商品標成已售出 */
+async function markSold(itemId) {
+  need();
+  await updateDoc(doc(db, "items", itemId), { status: "sold" });
 }
 
 /* ---------- 私訊 ---------- */
@@ -130,4 +146,4 @@ onAuthStateChanged(auth, (u) => {
   }
 });
 
-window.DL_ORD = { book, getCode, confirm, cancel, complete, reopen, send, openChat, closeChat };
+window.DL_ORD = { book, getCode, confirm, cancel, complete, markSold, reopen, send, openChat, closeChat };

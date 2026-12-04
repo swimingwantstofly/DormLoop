@@ -72,6 +72,9 @@ service cloud.firestore {
     function orderAfter(orderId) {
       return getAfter(/databases/$(database)/documents/orders/$(orderId)).data;
     }
+    function sellerSecret(orderId) {
+      return get(/databases/$(database)/documents/orders/$(orderId)/private/seller).data;
+    }
     function isParty(o) {
       return isNccu() && (o.buyerUid == request.auth.uid || o.sellerUid == request.auth.uid);
     }
@@ -83,11 +86,10 @@ service cloud.firestore {
       // 買家預約：只能用自己的身分、不能預約自己的商品、賣家要跟商品一致、商品還沒被預約
       allow create: if isNccu()
         && request.resource.data.keys().hasOnly(['itemId','itemName','itemCat','price','buyerUid','buyerName',
-             'sellerUid','sellerName','slot','status','codeHash','createdAt','updatedAt','lastMsg','lastAt','lastFrom'])
+             'sellerUid','sellerName','slot','status','createdAt','updatedAt','lastMsg','lastAt','lastFrom'])
         && request.resource.data.buyerUid == request.auth.uid
         && request.resource.data.sellerUid != request.auth.uid
         && request.resource.data.status == 'requested'
-        && request.resource.data.codeHash is string && request.resource.data.codeHash.size() == 64
         && request.resource.data.slot is string && request.resource.data.slot.size() <= 40
         && request.resource.data.createdAt == request.time
         && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.sellerUid == request.resource.data.sellerUid
@@ -96,7 +98,8 @@ service cloud.firestore {
       // 狀態只能照流程走：
       //   等待確認 → 已確認（賣家）
       //   等待確認／已確認 → 已取消（買家或賣家）
-      //   已確認 → 完成（賣家，而且要輸入正確的取貨碼）
+      //   已確認 → 完成（買家，而且要掃到賣家的 QR Code 或輸入正確的 6 位數）
+      //   正確答案藏在只有賣家讀得到的 private/seller 裡，規則在伺服器端比對，買家看不到答案
       //   其他欄位只能更新「最後一則訊息」
       allow update: if isParty(resource.data)
         && request.resource.data.diff(resource.data).affectedKeys()
@@ -107,20 +110,24 @@ service cloud.firestore {
               && resource.data.sellerUid == request.auth.uid)
           || (resource.data.status in ['requested', 'confirmed'] && request.resource.data.status == 'cancelled')
           || (resource.data.status == 'confirmed' && request.resource.data.status == 'done'
-              && resource.data.sellerUid == request.auth.uid
-              && request.resource.data.codeCheck == resource.data.codeHash)
+              && resource.data.buyerUid == request.auth.uid
+              && (request.resource.data.codeCheck == sellerSecret(orderId).codeHash
+                  || request.resource.data.codeCheck == sellerSecret(orderId).tokenHash))
         );
 
       allow delete: if false;
 
-      // 取貨碼：只有買家自己看得到
+      // 取貨碼和 QR 內容：只有賣家自己看得到；賣家確認預約時建立
       match /private/{docId} {
-        allow read: if isNccu() && orderDoc(orderId).buyerUid == request.auth.uid;
-        allow create: if isNccu() && docId == 'code'
-          && orderAfter(orderId).buyerUid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['code', 'buyerUid'])
-          && request.resource.data.buyerUid == request.auth.uid
-          && request.resource.data.code is string && request.resource.data.code.size() == 4;
+        allow read: if isNccu() && docId == 'seller' && orderDoc(orderId).sellerUid == request.auth.uid;
+        allow create: if isNccu() && docId == 'seller'
+          && orderAfter(orderId).sellerUid == request.auth.uid
+          && orderAfter(orderId).status == 'confirmed'
+          && request.resource.data.keys().hasOnly(['code', 'token', 'codeHash', 'tokenHash', 'sellerUid'])
+          && request.resource.data.sellerUid == request.auth.uid
+          && request.resource.data.code is string && request.resource.data.code.size() == 6
+          && request.resource.data.codeHash is string && request.resource.data.codeHash.size() == 64
+          && request.resource.data.tokenHash is string && request.resource.data.tokenHash.size() == 64;
         allow update, delete: if false;
       }
 

@@ -380,6 +380,21 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .chatbar input{flex:1;min-width:0;height:44px;border:1.5px solid var(--chip);border-radius:999px;padding:0 16px;font:inherit;font-size:15px}
 .chatbar button{height:44px;border:0;border-radius:999px;background:var(--teal-deep);color:#fff;font-weight:700;padding:0 18px}
 .owntag{flex:1;display:grid;place-items:center;font-size:14px;color:var(--muted);font-weight:700}
+
+/* ===== QR Code 完成交易 ===== */
+.qrbox{align-self:center;background:#fff;padding:10px;border-radius:14px;border:1.5px solid var(--line);line-height:0}
+.qrbox svg{width:200px;height:200px;display:block}
+.qrbox.wait{width:200px;height:200px;display:grid;place-items:center;color:var(--muted);font-size:13px;line-height:1.4}
+.ordcard .code span{width:40px;height:50px;font-size:24px}
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.scanov{position:absolute;inset:0;z-index:60;background:#0d1114;display:flex;flex-direction:column;color:#fff}
+.scanov .sbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.scanov .sbar b{font-size:16px}
+.scanov .sbar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;min-height:40px;padding:0 16px;font-weight:700}
+.scanov .sview{position:relative;flex:1;margin:0 16px;border-radius:20px;overflow:hidden;background:#000}
+.scanov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanov .frame{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--yellow);border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.scanov p{margin:14px 24px 28px;text-align:center;font-size:14px;line-height:1.6;color:#D5DBE3}
 </style>
 </head>
 <body>
@@ -449,7 +464,7 @@ zh:{
   back:'返回',sell_title:'拍照上架',cam_denied:'沒有相機權限。請在瀏覽器設定裡允許這個網站使用相機，或改從相簿選照片。',cam_fail:'相機開不起來（要用 https 網址，而且裝置要有鏡頭），可以改從相簿選照片。',cam_album:'相簿',cam_wait:'相機還在準備，稍等一下，或改從相簿選',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
   done_h:n=>`拍好 ${n} 張照片了！`,done_p:'AI 已辨識品項、尺寸與使用狀況，<br>下一步幫你確認商品資訊。',
   to_review:'下一步：確認資訊',reshoot:'重新拍攝',shutter:'拍照',skip:'略過 ›',
-  review_title:'確認商品資訊',chat_ph:'輸入訊息…',send:'送出',ord_st:{requested:'等待賣家確認',confirmed:'已確認，等待面交',done:'交易完成',cancelled:'已取消'},ord_slot:'面交時間',act_confirm:'確認預約',act_decline:'婉拒',act_cancel:'取消預約',code_buyer:'你的取貨碼',code_buyer_note:'面交拿到東西時，把這 4 個數字給賣家看。賣家輸入後交易就完成。',code_seller:'輸入買家的取貨碼',code_seller_note:'東西交給買家時，請買家給你看 4 位數取貨碼，輸入後交易完成。',act_complete:'完成交易',t_wrong_code:'取貨碼不對，請再確認一次',t_done:'交易完成！',t_req_sent:'已送出預約，等賣家確認',t_confirmed:'已確認預約',t_cancelled:'已取消',own_item:'這是你上架的商品',see_order:'查看預約與私訊',no_threads:'還沒有對話。預約商品後，就能跟賣家私訊約面交地點。',first_msg:s=>`你好，我想預約 ${s} 面交，可以嗎？`,role_buyer:'你是買家',role_seller:'你是賣家',with_who:n=>`和 ${n}`,reserved_tag:'已預約',st_reqn:n=>`${n} 人預約`,st_reserved:'已預約',st_sold:'已售出',ord_err:'操作失敗：',need_login:'請先用政大帳號登入',ord_wait_buyer:'等賣家確認後，這裡會出現你的取貨碼。',ord_wait_seller:'確認後這件商品會顯示「已預約」，其他人就不能再預約。',done_note:'謝謝你讓家具繼續被使用 🌱',t_uploading:'上架中，正在上傳照片…',t_pub_local:'還沒登入，商品只存在這台手機',t_pub_fail:'上架失敗：',db_err_rules:'雲端資料庫權限不足（安全規則還沒設定好）',db_err_nodb:'雲端資料庫還沒建立',db_err:'雲端連線有問題，請稍後再試',unlist:'下架',unlist_q:'確定要下架這件商品嗎？',t_unlisted:'已下架',ai_busy:'AI 正在看你的照片…',ai_busy_sub:'大約 5–15 秒，好了會自動幫你填好',ai_fail_banner:'AI 這次沒有成功，請自己填寫',ai_retry:'重新分析',ai_unavail:'AI 還在載入，這次請先自己填寫',ai_err:'AI 分析失敗，可以按「重新分析」或自己填寫',ai_err_setup:'AI 還沒在 Firebase 啟用（AI Logic）',ai_err_appcheck:'AI 被 App Check 擋下，需要設定 reCAPTCHA 金鑰',ai_err_quota:'AI 今天的免費額度用完了，請稍後再試',f_desc:'商品描述',ai_banner:'AI 已幫你填好，請確認後再上架',
+  review_title:'確認商品資訊',chat_ph:'輸入訊息…',send:'送出',ord_st:{requested:'等待賣家確認',confirmed:'已確認，等待面交',done:'交易完成',cancelled:'已取消'},ord_slot:'面交時間',act_confirm:'確認預約',act_decline:'婉拒',act_cancel:'取消預約',code_buyer:'你的取貨碼',code_buyer_note:'面交拿到東西時，把這 4 個數字給賣家看。賣家輸入後交易就完成。',code_seller:'輸入買家的取貨碼',code_seller_note:'東西交給買家時，請買家給你看 4 位數取貨碼，輸入後交易完成。',act_complete:'完成交易',t_wrong_code:'取貨碼不對，請再確認一次',t_done:'交易完成！',t_req_sent:'已送出預約，等賣家確認',t_confirmed:'已確認預約',t_cancelled:'已取消',own_item:'這是你上架的商品',see_order:'查看預約與私訊',no_threads:'還沒有對話。預約商品後，就能跟賣家私訊約面交地點。',first_msg:s=>`你好，我想預約 ${s} 面交，可以嗎？`,role_buyer:'你是買家',role_seller:'你是賣家',with_who:n=>`和 ${n}`,reserved_tag:'已預約',st_reqn:n=>`${n} 人預約`,st_reserved:'已預約',st_sold:'已售出',ord_err:'操作失敗：',need_login:'請先用政大帳號登入',ord_wait_buyer:'等賣家確認後，這裡會出現你的取貨碼。',ord_wait_seller:'確認後這件商品會顯示「已預約」，其他人就不能再預約。',done_note:'謝謝你讓家具繼續被使用 🌱',ord_wait_buyer:'賣家確認後，面交時掃賣家手機上的 QR Code，就能完成交易。',code_seller:'面交時讓買家掃這個 QR Code',code_seller_note:'買家拿到東西、掃了 QR Code，交易就會自動完成。掃不到的話，請買家輸入下面的 6 位數。',code_buyer:'拿到東西了嗎？',code_buyer_note:'檢查東西沒問題後，再掃賣家手機上的 QR Code，或輸入賣家的 6 位數。完成後就不能取消。',scan_btn:'掃描賣家的 QR Code',or_type:'或輸入賣家的 6 位數',act_received:'我收到了',t_wrong_code:'號碼不對，請再確認一次',scan_title:'對準賣家手機上的 QR Code',scan_close:'關閉',scan_wrong:'這不是這筆交易的 QR Code',scan_err:'相機開不起來，請改用輸入 6 位數',qr_loading:'QR Code 產生中…',t_uploading:'上架中，正在上傳照片…',t_pub_local:'還沒登入，商品只存在這台手機',t_pub_fail:'上架失敗：',db_err_rules:'雲端資料庫權限不足（安全規則還沒設定好）',db_err_nodb:'雲端資料庫還沒建立',db_err:'雲端連線有問題，請稍後再試',unlist:'下架',unlist_q:'確定要下架這件商品嗎？',t_unlisted:'已下架',ai_busy:'AI 正在看你的照片…',ai_busy_sub:'大約 5–15 秒，好了會自動幫你填好',ai_fail_banner:'AI 這次沒有成功，請自己填寫',ai_retry:'重新分析',ai_unavail:'AI 還在載入，這次請先自己填寫',ai_err:'AI 分析失敗，可以按「重新分析」或自己填寫',ai_err_setup:'AI 還沒在 Firebase 啟用（AI Logic）',ai_err_appcheck:'AI 被 App Check 擋下，需要設定 reCAPTCHA 金鑰',ai_err_quota:'AI 今天的免費額度用完了，請稍後再試',f_desc:'商品描述',ai_banner:'AI 已幫你填好，請確認後再上架',
   f_name:'品名',f_cat:'分類',f_cond:'使用狀況',f_price:'售價（NT$）',f_price_note:'這只是 AI 依品項和狀況估算的建議價格，不是定價。請依物品實際狀況自己決定，可以直接修改上面的金額。',ai_tag:'AI 建議',
   f_place:'面交地點',place_note:'只會顯示棟別和樓層，不會顯示房號',publish:'上架',
   t_published:'已上架！同棟同學現在看得到了',draft_name:'木製雙層書架',untitled:'未命名商品',new_desc:'剛上架的商品，照片由引導拍照產生。',
@@ -515,7 +530,7 @@ en:{
   back:'Back',sell_title:'Photo listing',cam_denied:'No camera permission. Allow this site to use the camera in your browser settings, or pick a photo from your album.',cam_fail:'The camera could not start (it needs an https address and a device with a camera). You can pick a photo from your album.',cam_album:'Album',cam_wait:'The camera is still starting. Wait a moment or pick from your album',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
   done_h:n=>`${n} photos taken!`,done_p:'AI has recognised the item, size and condition.<br>Next, check the details.',
   to_review:'Next: check details',reshoot:'Retake all',shutter:'Take photo',skip:'Skip ›',
-  review_title:'Check your listing',chat_ph:'Type a message…',send:'Send',ord_st:{requested:'Waiting for seller',confirmed:'Confirmed, meet up next',done:'Completed',cancelled:'Cancelled'},ord_slot:'Pickup time',act_confirm:'Confirm',act_decline:'Decline',act_cancel:'Cancel request',code_buyer:'Your pickup code',code_buyer_note:'When you get the item, show these 4 digits to the seller. The deal completes when they enter it.',code_seller:'Enter the buyer’s pickup code',code_seller_note:'When you hand over the item, ask the buyer for their 4-digit code and enter it to complete the deal.',act_complete:'Complete',t_wrong_code:'Wrong code. Please check again.',t_done:'Deal completed!',t_req_sent:'Request sent. Waiting for the seller.',t_confirmed:'Request confirmed',t_cancelled:'Cancelled',own_item:'This is your listing',see_order:'View request & chat',no_threads:'No chats yet. Request an item to message the seller about where to meet.',first_msg:s=>`Hi! Can I pick this up ${s}?`,role_buyer:'You are the buyer',role_seller:'You are the seller',with_who:n=>`with ${n}`,reserved_tag:'Reserved',st_reqn:n=>`${n} request${n>1?'s':''}`,st_reserved:'Reserved',st_sold:'Sold',ord_err:'Something went wrong: ',need_login:'Please sign in with your NCCU account',ord_wait_buyer:'Your pickup code appears here once the seller confirms.',ord_wait_seller:'Once confirmed, the item shows as Reserved and others can’t request it.',done_note:'Thanks for giving this furniture another life 🌱',t_uploading:'Publishing and uploading photos…',t_pub_local:'Not signed in. This item is only saved on this phone.',t_pub_fail:'Publishing failed: ',db_err_rules:'No permission for the cloud database (security rules not set up)',db_err_nodb:'The cloud database has not been created yet',db_err:'Cloud connection problem. Try again later.',unlist:'Unlist',unlist_q:'Unlist this item?',t_unlisted:'Unlisted',ai_busy:'AI is looking at your photos…',ai_busy_sub:'About 5–15 seconds. It fills everything in for you.',ai_fail_banner:'AI didn’t work this time. Please fill it in yourself.',ai_retry:'Try again',ai_unavail:'AI is still loading. Please fill this in yourself.',ai_err:'AI analysis failed. Tap “Try again” or fill it in yourself.',ai_err_setup:'AI is not enabled in Firebase yet (AI Logic)',ai_err_appcheck:'AI was blocked by App Check. A reCAPTCHA key is needed.',ai_err_quota:'The free AI quota is used up for now. Try again later.',f_desc:'Description',ai_banner:'AI filled this in. Check it before you publish.',
+  review_title:'Check your listing',chat_ph:'Type a message…',send:'Send',ord_st:{requested:'Waiting for seller',confirmed:'Confirmed, meet up next',done:'Completed',cancelled:'Cancelled'},ord_slot:'Pickup time',act_confirm:'Confirm',act_decline:'Decline',act_cancel:'Cancel request',code_buyer:'Your pickup code',code_buyer_note:'When you get the item, show these 4 digits to the seller. The deal completes when they enter it.',code_seller:'Enter the buyer’s pickup code',code_seller_note:'When you hand over the item, ask the buyer for their 4-digit code and enter it to complete the deal.',act_complete:'Complete',t_wrong_code:'Wrong code. Please check again.',t_done:'Deal completed!',t_req_sent:'Request sent. Waiting for the seller.',t_confirmed:'Request confirmed',t_cancelled:'Cancelled',own_item:'This is your listing',see_order:'View request & chat',no_threads:'No chats yet. Request an item to message the seller about where to meet.',first_msg:s=>`Hi! Can I pick this up ${s}?`,role_buyer:'You are the buyer',role_seller:'You are the seller',with_who:n=>`with ${n}`,reserved_tag:'Reserved',st_reqn:n=>`${n} request${n>1?'s':''}`,st_reserved:'Reserved',st_sold:'Sold',ord_err:'Something went wrong: ',need_login:'Please sign in with your NCCU account',ord_wait_buyer:'Your pickup code appears here once the seller confirms.',ord_wait_seller:'Once confirmed, the item shows as Reserved and others can’t request it.',done_note:'Thanks for giving this furniture another life 🌱',ord_wait_buyer:'Once the seller confirms, scan the QR code on their phone at pickup to complete the deal.',code_seller:'Let the buyer scan this QR code at pickup',code_seller_note:'When the buyer gets the item and scans this code, the deal completes. If scanning fails, they can type the 6-digit code below.',code_buyer:'Got the item?',code_buyer_note:'Check the item first, then scan the QR code on the seller’s phone or type their 6-digit code. This can’t be undone.',scan_btn:'Scan the seller’s QR code',or_type:'or type the seller’s 6-digit code',act_received:'I got it',t_wrong_code:'Wrong code. Please check again.',scan_title:'Point at the QR code on the seller’s phone',scan_close:'Close',scan_wrong:'This QR code is for a different deal',scan_err:'Camera unavailable. Type the 6-digit code instead.',qr_loading:'Making QR code…',t_uploading:'Publishing and uploading photos…',t_pub_local:'Not signed in. This item is only saved on this phone.',t_pub_fail:'Publishing failed: ',db_err_rules:'No permission for the cloud database (security rules not set up)',db_err_nodb:'The cloud database has not been created yet',db_err:'Cloud connection problem. Try again later.',unlist:'Unlist',unlist_q:'Unlist this item?',t_unlisted:'Unlisted',ai_busy:'AI is looking at your photos…',ai_busy_sub:'About 5–15 seconds. It fills everything in for you.',ai_fail_banner:'AI didn’t work this time. Please fill it in yourself.',ai_retry:'Try again',ai_unavail:'AI is still loading. Please fill this in yourself.',ai_err:'AI analysis failed. Tap “Try again” or fill it in yourself.',ai_err_setup:'AI is not enabled in Firebase yet (AI Logic)',ai_err_appcheck:'AI was blocked by App Check. A reCAPTCHA key is needed.',ai_err_quota:'The free AI quota is used up for now. Try again later.',f_desc:'Description',ai_banner:'AI filled this in. Check it before you publish.',
   f_name:'Item name',f_cat:'Category',f_cond:'Condition',f_price:'Price (NT$)',f_price_note:'This is only an AI suggestion based on the item and its condition, not a set price. Decide the final price yourself; you can edit it above.',ai_tag:'AI suggested',
   f_place:'Pickup spot',place_note:'Only the building and floor are shown, never the room number.',publish:'Publish',
   t_published:'Published! Your building can see it now.',draft_name:'Wooden 2-tier shelf',untitled:'Untitled item',new_desc:'Just listed. Photos taken with guided capture.',
@@ -701,8 +716,10 @@ function ordCard(o){
     ?`<p class="note">${t.ord_wait_seller}</p><div class="acts"><button class="btn btn-line" data-act="odecline" data-id="${o.id}">${t.act_decline}</button><button class="btn btn-main" data-act="oconfirm" data-id="${o.id}">${t.act_confirm}</button></div>`
     :`<p class="note">${t.ord_wait_buyer}</p><div class="acts"><button class="btn btn-line" data-act="ocancel" data-id="${o.id}">${t.act_cancel}</button></div>`;
   else if(o.status==='confirmed'){
-    if(seller) body=`<b style="font-size:14px">${t.code_seller}</b><div class="codein"><input id="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${esc(S.codeInput||'')}" aria-label="${t.code_seller}"><button class="btn btn-main" data-act="ocomplete" data-id="${o.id}">${t.act_complete}</button></div><p class="note">${t.code_seller_note}</p><div class="acts"><button class="btn btn-line" data-act="ocancel" data-id="${o.id}">${t.act_cancel}</button></div>`;
-    else {const c=S.codes[o.id];body=`<b style="font-size:14px">${t.code_buyer}</b>${c?`<div class="code" aria-label="${t.code_buyer} ${c}">${c.split('').map(d=>`<span>${d}</span>`).join('')}</div>`:`<div class="code"><span>·</span><span>·</span><span>·</span><span>·</span></div>`}<p class="note">${t.code_buyer_note}</p><div class="acts"><button class="btn btn-line" data-act="ocancel" data-id="${o.id}">${t.act_cancel}</button></div>`;}
+    const cancelBtn=`<div class="acts"><button class="btn btn-line" data-act="ocancel" data-id="${o.id}">${t.act_cancel}</button></div>`;
+    if(seller){const c=S.codes[o.id];
+      body=`<b style="font-size:14px;text-align:center">${t.code_seller}</b>${c&&window.qrcode?`<div class="qrbox">${qrSvg(c.qr)}</div>`:`<div class="qrbox wait">${t.qr_loading}</div>`}${c?`<div class="code" aria-label="${c.code}">${c.code.split('').map(d=>`<span>${d}</span>`).join('')}</div>`:''}<p class="note">${t.code_seller_note}</p>${cancelBtn}`;}
+    else body=`<b style="font-size:14px">${t.code_buyer}</b><button class="btn btn-main scanbtn" data-act="oscan" data-id="${o.id}">${svg(I.cam,20,2)}${t.scan_btn}</button><span class="note">${t.or_type}</span><div class="codein"><input id="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="${esc(S.codeInput||'')}" aria-label="${t.or_type}"><button class="btn btn-line" data-act="ocomplete" data-id="${o.id}">${t.act_received}</button></div><p class="note">${t.code_buyer_note}</p>${cancelBtn}`;
   }
   else if(o.status==='done') body=`<p class="done">${svg(I.check,16,2.6)} ${t.ord_st.done}</p><p class="note" style="text-align:center">${t.done_note}</p>`;
   return `<div class="ohead"><span class="sq2" style="background:${it?tint(it):'var(--soft)'}">${svg(I[o.itemCat]||I.box,28,1.4)}${it?ph(it):''}</span><span class="col" style="flex:1;min-width:0;gap:2px"><b style="font-size:15px">${esc(tx(o.itemName))}</b><span class="meta">NT$ ${o.price} · ${t.ord_slot} ${esc(o.slot)}</span><span class="meta">${seller?t.role_seller:t.role_buyer}</span></span><span class="pill ${ordCls(o.status)}">${t.ord_st[o.status]||o.status}</span></div>${body}`;
@@ -718,6 +735,46 @@ function chatView(){
   return subBar(esc(other))+`<div class="scroll" id="chatscroll"><div class="ordcard" id="ordcard">${ordCard(o)}</div><div class="msgs" id="msglist">${msgList(o)}</div></div>
     <form class="chatbar" id="chatForm"><input id="chat-input" placeholder="${t.chat_ph}" value="${esc(S.chatDraft||'')}" autocomplete="off" enterkeyhint="send" aria-label="${t.chat_ph}"><button type="submit">${t.send}</button></form>`;
 }
+const _scripts={};
+function loadScript(src){return _scripts[src]||(_scripts[src]=new Promise((ok,bad)=>{const el=document.createElement('script');el.src=src;el.onload=ok;el.onerror=()=>{delete _scripts[src];bad(new Error('load '+src));};document.head.appendChild(el);}));}
+function qrSvg(text){try{const q=window.qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return '';}}
+function loadSellerCode(o){
+  if(!o||!S.user||o.sellerUid!==S.user.uid||o.status!=='confirmed'||!window.DL_ORD)return;
+  loadScript('js/vendor/qrcode-generator.js?v=1').then(()=>refreshChat()).catch(()=>{});
+  if(!S.codes[o.id])window.DL_ORD.getCode(o.id).then(c=>{if(c){S.codes[o.id]=c;refreshChat();}}).catch(()=>{});
+}
+/* ---------- 掃描 QR Code ---------- */
+let scanStream=null,scanTimer=null;const scanVid=document.createElement('video');
+scanVid.autoplay=true;scanVid.muted=true;scanVid.playsInline=true;scanVid.setAttribute('playsinline','');
+const scanCanvas=document.createElement('canvas');
+function scanOverlay(){const t=T();return `<div class="scanov" role="dialog" aria-label="${t.scan_title}"><div class="sbar"><b>${t.scan_title}</b><button data-act="scanclose">${t.scan_close}</button></div><div class="sview"><span id="scanslot"></span><span class="frame"></span></div><p>${t.code_buyer_note}</p></div>`;}
+async function startScan(orderId){
+  S.scan=orderId;render();
+  try{
+    await loadScript('js/vendor/jsQR.js?v=1');
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    if(!S.scan){stopScan();return;}
+    scanVid.srcObject=scanStream;syncScan();
+    scanTimer=setInterval(scanTick,250);
+  }catch(e){console.warn('[DormLoop] scan',e);stopScan();render();toast(T().scan_err);}
+}
+function syncScan(){const slot=document.getElementById('scanslot');if(S.scan&&slot&&scanStream){slot.replaceWith(scanVid);scanVid.play().catch(()=>{});}}
+function stopScan(){if(scanTimer){clearInterval(scanTimer);scanTimer=null;}if(scanStream){scanStream.getTracks().forEach(tr=>tr.stop());scanStream=null;}scanVid.srcObject=null;S.scan=null;}
+let scanBusy=false;
+function scanTick(){
+  if(!S.scan||scanBusy||!scanVid.videoWidth||!window.jsQR)return;
+  const k=Math.min(1,640/Math.max(scanVid.videoWidth,scanVid.videoHeight));const w=Math.round(scanVid.videoWidth*k),h=Math.round(scanVid.videoHeight*k);
+  scanCanvas.width=w;scanCanvas.height=h;const g=scanCanvas.getContext('2d',{willReadFrequently:true});g.drawImage(scanVid,0,0,w,h);
+  const r=window.jsQR(g.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
+  if(!r||!r.data)return;
+  const m=/^DL:([^:]+):([0-9a-f]+)$/.exec(r.data.trim());
+  if(!m||m[1]!==S.scan){toast(T().scan_wrong);return;}
+  const o=S.cloudOrders.find(x=>x.id===m[1]);if(!o)return;
+  scanBusy=true;
+  window.DL_ORD.complete(o,m[2]).then(()=>{stopScan();render();toast(T().t_done);})
+    .catch(err=>{toast(err&&err.code==='dl/wrong-code'?T().t_wrong_code:T().ord_err+dbErr(err));})
+    .finally(()=>{scanBusy=false;});
+}
 function scrollChat(){const sc=document.getElementById('chatscroll');if(sc)sc.scrollTop=sc.scrollHeight;}
 function refreshChat(){
   if(S.view!=='chat')return;const o=curOrder();const c=document.getElementById('ordcard');const m=document.getElementById('msglist');
@@ -730,7 +787,7 @@ function openChat(id){
   S.view='chat';S.orderId=id;S.chat={id,list:[]};S.codeInput='';S.chatDraft='';
   if(window.DL_ORD)window.DL_ORD.openChat(id);
   const o=S.cloudOrders.find(x=>x.id===id);
-  if(o&&S.user&&o.buyerUid===S.user.uid&&window.DL_ORD)window.DL_ORD.getCode(id).then(c=>{S.codes[id]=c;refreshChat();}).catch(()=>{});
+  loadSellerCode(o);
   render();scrollChat();
 }
 function stLabel(m,it){const t=T();
@@ -930,8 +987,10 @@ window.addEventListener('dl-orders',e=>{
   if(S.user&&window.DL_ORD)items.filter(it=>it.cloud&&it.sellerUid===S.user.uid&&it.status==='reserved').forEach(it=>{
     const os=S.cloudOrders.filter(o=>o.itemId===it.id);
     if(os.length&&os.every(o=>o.status==='cancelled'||o.status==='requested')&&os.some(o=>o.status==='cancelled'))window.DL_ORD.reopen(it.id).catch(()=>{});});
+  if(S.user&&window.DL_ORD)S.cloudOrders.filter(o=>o.status==='done'&&o.sellerUid===S.user.uid).forEach(o=>{
+    const it=byId(o.itemId);if(it&&it.cloud&&it.status!=='sold')window.DL_ORD.markSold(o.itemId).catch(()=>{});});
   if(S.pendingOpen&&S.cloudOrders.some(o=>o.id===S.pendingOpen)){const id=S.pendingOpen;S.pendingOpen=null;openChat(id);return;}
-  if(S.view==='chat'){const o=curOrder();if(o&&S.user&&o.buyerUid===S.user.uid&&o.status==='confirmed'&&!S.codes[o.id]&&window.DL_ORD)window.DL_ORD.getCode(o.id).then(c=>{S.codes[o.id]=c;refreshChat();}).catch(()=>{});refreshChat();return;}
+  if(S.view==='chat'){loadSellerCode(curOrder());refreshChat();return;}
   if(S.view!=='review'&&S.view!=='sell')render();
 });
 window.addEventListener('dl-msgs',e=>{
@@ -1004,10 +1063,11 @@ function render(){
     const body={home:home,saved:saved,msg:msgs,me:me}[S.tab]();
     html=topBar(title)+`<div class="scroll">${body}</div>`+navBar();
   }
-  app.innerHTML=html+(S.sheet==='member'?memberSheet():'')+'<div class="toast" role="status" hidden></div>';
+  app.innerHTML=html+(S.sheet==='member'?memberSheet():'')+(S.scan?scanOverlay():'')+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
   lastKey=key;
   syncCam();
+  syncScan();
 }
 
 app.addEventListener('click',e=>{
@@ -1036,9 +1096,11 @@ app.addEventListener('click',e=>{
     case 'unlist': {if(!window.DL_DB||!confirm(t.unlist_q))return;window.DL_DB.remove(id).then(()=>toast(T().t_unlisted)).catch(err=>toast(T().t_pub_fail+dbErr(err)));return;}
     case 'method': S.method=id;S.slot=0;break;
     case 'save': {const n=pid(id);const on=isSaved(n);S.saved=on?S.saved.filter(x=>x!==n):S.saved.concat(n);render();toast(on?t.t_unsaved:t.t_saved);return;}
-    case 'back': if(S.view==='chat'){if(window.DL_ORD)window.DL_ORD.closeChat();S.view=null;S.tab='msg';break;}
+    case 'back': if(S.view==='chat'){stopScan();if(window.DL_ORD)window.DL_ORD.closeChat();S.view=null;S.tab='msg';break;}
       S.view=(S.view==='review')?'sell':null;break;
     case 'chat': openChat(id);return;
+    case 'oscan': {if(!window.DL_ORD)return;S.codeInput='';startScan(id);return;}
+    case 'scanclose': stopScan();break;
     case 'oconfirm': {const o=S.cloudOrders.find(x=>x.id===id);if(!o)return;window.DL_ORD.confirm(o).then(()=>toast(T().t_confirmed)).catch(err=>toast(T().ord_err+dbErr(err)));return;}
     case 'odecline': case 'ocancel': {const o=S.cloudOrders.find(x=>x.id===id);if(!o)return;window.DL_ORD.cancel(o).then(()=>toast(T().t_cancelled)).catch(err=>toast(T().ord_err+dbErr(err)));return;}
     case 'ocomplete': {const o=S.cloudOrders.find(x=>x.id===id);if(!o)return;const el=document.getElementById('code-input');const code=(el?el.value:S.codeInput||'').trim();
@@ -1081,7 +1143,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   if(e.target.id==='chat-input'){S.chatDraft=e.target.value;return;}
-  if(e.target.id==='code-input'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);S.codeInput=e.target.value;return;}
+  if(e.target.id==='code-input'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);S.codeInput=e.target.value;return;}
   if(e.target.id==='q'){S.query=e.target.value;const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();}
   if(e.target.id==='login-email'){S.email=e.target.value;if(S.emailErr){S.emailErr=false;const er=document.getElementById('login-err');if(er)er.remove();e.target.setAttribute('aria-invalid','false');}}
   if(S.draft){ if(e.target.id==='f-name')S.draft.name=e.target.value; if(e.target.id==='f-price')S.draft.price=e.target.value; if(e.target.id==='f-desc')S.draft.desc=e.target.value; }
@@ -1152,6 +1214,6 @@ render();
 <script type="module" src="js/firebase-auth.js?v=6"></script>
 <script type="module" src="js/ai.js?v=6"></script>
 <script type="module" src="js/db.js?v=8"></script>
-<script type="module" src="js/orders.js?v=9"></script>
+<script type="module" src="js/orders.js?v=10"></script>
 </body>
 </html>
