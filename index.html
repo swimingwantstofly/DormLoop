@@ -609,10 +609,10 @@ zh:{
   intro_li:['拍照上架，AI 幫你填好資訊','依宿舍與樓層找好物','4 位數取貨碼確認交貨'],
   intro_small:'示範原型：商品、價格與人名皆為範例資料。',
   early_h:'會員搶先看',early_sub:'新品上架後 1 小時，只有會員看得到',early_lock:m=>`${m} 分鐘後公開`,early_tag:'搶先',
-  pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 49',pass_per:' / 學期',
+  pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 99',pass_per:' / 學期',pass_early:(d)=>`早鳥價（${d} 前）`,pass_orig:'原價',
   pass_li:[['AI 無限次＋多件連拍','免費用戶每月 3 次 AI 估價；會員無限次，退宿週一次拍完整間宿舍'],['首頁推薦位','把你的商品放上首頁最顯眼的三個位置'],['免買家手續費','每筆省 NT$ 10，買越多越划算'],['搬家週優先配對寄放','找儲物空間時優先安排']],
   pass_join:'加入通行證（示範）',pass_later:'先不用',t_joined:'已加入搬家週通行證',
-  mem_off:'加入搬家週通行證',mem_off_sub:'NT$ 49 / 學期：AI 無限次、首頁推薦、免手續費',mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：AI 無限次、首頁推薦、免手續費',
+  mem_off:'加入搬家週通行證',mem_off_sub:m=>`${m} / 學期：AI 無限次、首頁推薦、免手續費`,mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：AI 無限次、首頁推薦、免手續費',
   fee_item:'商品',fee_buyer:'買家手續費',fee_member:'會員免收',fee_total:'合計',fee_note:'賣家不收手續費；免費贈送的物品也不收。',fee_freeitem:'免費物品不收',
   def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
   lv1:'輕微',lv2:'明顯',
@@ -676,10 +676,10 @@ en:{
   intro_li:['Snap photos, AI fills in the listing','Browse by dorm and floor','4-digit code confirms each handoff'],
   intro_small:'Demo prototype: items, prices and names are examples.',
   early_h:'Members first',early_sub:'New listings are members-only for the first hour',early_lock:m=>`Public in ${m} min`,early_tag:'Early',
-  pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 49',pass_per:' / semester',
+  pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 99',pass_per:' / semester',pass_early:(d)=>`Early bird (until ${d})`,pass_orig:'Regular',
   pass_li:[['Unlimited AI + batch shoot','Free users get 3 AI estimates a month; members get unlimited, and can shoot a whole room at once'],['Home page spotlight','Put your items in the three spots at the top of the home page'],['No buyer fee','Save NT$ 10 on every order'],['Priority storage matching','Get first pick when you need storage']],
   pass_join:'Join the pass (demo)',pass_later:'Not now',t_joined:'You joined the Move-out Pass',
-  mem_off:'Join the Move-out Pass',mem_off_sub:'NT$ 49 / semester: unlimited AI, home spotlight, no fees',mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: unlimited AI, home spotlight, no fees',
+  mem_off:'Join the Move-out Pass',mem_off_sub:m=>`${m} / semester: unlimited AI, home spotlight, no fees`,mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: unlimited AI, home spotlight, no fees',
   fee_item:'Item',fee_buyer:'Buyer fee',fee_member:'Free for members',fee_total:'Total',fee_note:'Sellers pay no fee. Free items have no fee either.',fee_freeitem:'No fee on free items',
   def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
   lv1:'Minor',lv2:'Visible',
@@ -797,10 +797,15 @@ function earlyStrip(){
     ?`<button class="ecard" data-act="open" data-id="${it.id}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="mtag">${svg(I.crown,11,2.2)}${t.early_tag}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`
     :`<button class="ecard locked" data-act="member" aria-label="${t.early_h}: ${t.early_lock(it.early)}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="lk"><i>${svg(I.lock,16,2.2)}</i>${t.early_lock(it.early)}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`).join('')}</div></section>`;
 }
+/* 通行證價格：早鳥價到 PASS.earlyUntil 那天為止（含當天），之後原價。改日期或價格只要改這裡 */
+const PASS={regular:99,early:69,earlyUntil:'2027-01-10'};
+function passPrice(){const end=new Date(PASS.earlyUntil+'T23:59:59+08:00');const early=Date.now()<=end.getTime();
+  const [y,m,d]=PASS.earlyUntil.split('-').map(Number);
+  return {early,price:early?PASS.early:PASS.regular,label:'NT$ '+(early?PASS.early:PASS.regular),until:S.lang==='zh'?`${m}/${d}`:`${m}/${d}`};}
 function memberSheet(){
   const t=T();const ic=[I.cam,I.spark,I.check,I.box];
   return `<div class="backdrop" data-act="closesheet"><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.pass_kicker}" data-act="noop">
-    <div class="pass"><small>${t.pass_kicker}</small><h3>${t.pass_h}</h3><div class="pr">${t.pass_price}<span>${t.pass_per}</span></div>
+    <div class="pass"><small>${t.pass_kicker}</small><h3>${t.pass_h}</h3>${(()=>{const p=passPrice();return p.early?`<div style="font-size:12px;font-weight:800;color:var(--yellow);margin-top:2px">${t.pass_early(p.until)}</div><div class="pr">${p.label}<span>${t.pass_per}</span><s style="font-size:14px;color:#BFD8D5;margin-left:8px;font-weight:700">${t.pass_orig} NT$ ${PASS.regular}</s></div>`:`<div class="pr">${p.label}<span>${t.pass_per}</span></div>`;})()}
     <svg style="position:absolute;right:-8px;bottom:-10px;opacity:.18" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${I.crown}"/></svg></div>
     <ul>${t.pass_li.map((x,i)=>`<li><i>${svg(ic[i],15,2.2)}</i><span><b>${x[0]}</b><span>${x[1]}</span></span></li>`).join('')}</ul>
     <button class="btn btn-main" data-act="join" style="height:52px;font-size:16px">${t.pass_join}</button>
@@ -841,7 +846,7 @@ function feeBox(it){
   return `<div class="feebox"><div class="fr"><span>${t.fee_item}</span><span>NT$ ${pr}</span></div>
   <div class="fr"><span>${t.fee_buyer}${S.member?`<span class="free">${t.fee_member}</span>`:''}</span><span>${(S.member&&!free)?'<s>NT$ 10</s> NT$ 0':(free?t.fee_freeitem:'NT$ 10')}</span></div>
   <div class="fr tot"><span>${t.fee_total}</span><span>NT$ ${pr+fee}</span></div>
-  <small>${t.fee_note}</small>${S.member?'':`<button class="memcard" data-act="member" style="margin-top:4px"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub}</span></span></button>`}</div>`;
+  <small>${t.fee_note}</small>${S.member?'':`<button class="memcard" data-act="member" style="margin-top:4px"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}</div>`;
 }
 function home(){
   const t=T();
@@ -1010,7 +1015,7 @@ function me(){
     ${t.storage_spots.map((sp,i)=>`<div class="spot"><span class="col"><span class="name">${sp[0]}</span><span class="sub">${sp[1]}</span></span><button data-act="storebook" data-id="${i}">${t.storage_btn}</button></div>`).join('')}</div>`:'';
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${S.user?`${esc(myDorm()||t.dorm_unset)} · ${t.verified}<button class="nickbtn" data-act="dormedit">${t.dorm_edit}</button>`:t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
-    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}</span></span></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub}</span></span></button>`}
+    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}</span></span></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}
     <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${(cur&&S.deal!=='storage')?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
       ${S.deal===null&&!S.dealOpen?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
