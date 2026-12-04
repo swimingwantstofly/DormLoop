@@ -22,7 +22,7 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText','views'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText','views','kw'])
         // 觀看次數
         && (!('views' in d) || (d.views is int && d.views >= 0))
         // 宿舍棟別和樓層（不會有房號）
@@ -42,6 +42,8 @@ service cloud.firestore {
                      'basket']  // basket（生活雜貨）已停用，留著讓舊商品還能改價、下架
         // 分類選「其他」時，使用者自己打的分類名稱（最多 20 字）
         && (!('catText' in d) || (d.catText is string && d.catText.size() <= 20))
+        // AI 產生的搜尋關鍵字
+        && (!('kw' in d) || (d.kw is string && d.kw.size() <= 200))
         && d.b is int
         && d.defects is list && d.defects.size() <= 10
         && d.thumb is string && d.thumb.size() < 200000

@@ -45,6 +45,8 @@ async function publish(item, photos) {
     desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
     price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))), cond: item.cond, cat: item.cat,
     ...(item.cat === "other" && String(item.catText || "").trim().slice(0, 20) ? { catText: String(item.catText || "").trim().slice(0, 20) } : {}),
+    // AI 產生的搜尋關鍵字（同義詞、俗稱），讓搜「髮圈」也找得到「髮繩」
+    ...(String(item.kw || "").slice(0, 200) ? { kw: String(item.kw || "").slice(0, 200) } : {}),
     b: Math.round(Number(item.b) || 0),
     bldg: String(item.bldg || "").slice(0, 20), dorm: String(item.dorm || "").slice(0, 30),
     defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,

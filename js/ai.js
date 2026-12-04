@@ -19,6 +19,7 @@ const schema = Schema.object({
     price: Schema.integer({ description: "建議二手售價，新台幣整數" }),
     desc_zh: Schema.string({ description: "繁體中文商品描述，1-2 句，寫尺寸、材質、狀況" }),
     desc_en: Schema.string({ description: "English description, 1-2 sentences" }),
+    keywords: Schema.array({ items: Schema.string(), description: "5～10 個買家可能會用來搜尋這件物品的詞：同義詞、俗稱、品牌、英文名。例如髮繩 → 髮圈、髮束、頭繩、scrunchie" }),
     defects: Schema.array({
       items: Schema.object({
         properties: {
@@ -81,6 +82,7 @@ async function analyze(dataUrls) {
   const result = await model.generateContent(parts);
   const out = JSON.parse(result.response.text());
   if (!CATS.includes(out.category)) out.category = "other";
+  out.keywords = (Array.isArray(out.keywords) ? out.keywords : []).map(k => String(k || "").trim()).filter(Boolean).slice(0, 10);
   out.cat_other = out.category === "other" ? String(out.cat_other || "").trim().slice(0, 20) : "";
   // 用「新品價 × 使用狀況折數」算建議價，比直接猜一個數字準
   out.new_price = Math.max(0, Math.round(Number(out.new_price) || 0));
