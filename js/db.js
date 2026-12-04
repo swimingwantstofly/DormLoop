@@ -134,18 +134,18 @@ async function setMember(on) {
   if (!u) return;
   await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
 }
-/* ---------- 我的宿舍（只存棟別和樓層，不存房號）---------- */
-async function setDorm(bld, floor) {
+/* ---------- 我的宿舍（只存棟別，不存樓層和房號）---------- */
+async function setDorm(bld) {
   const u = auth.currentUser;
   if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
-  const b = String(bld || "").trim().slice(0, 20), f = Math.max(1, Math.min(30, Math.round(Number(floor) || 1)));
-  await setDoc(doc(db, "users", u.uid), { dormBld: b, dormFloor: f, updatedAt: serverTimestamp() }, { merge: true });
+  const b = String(bld || "").trim().slice(0, 20);
+  await setDoc(doc(db, "users", u.uid), { dormBld: b, dormFloor: deleteField(), updatedAt: serverTimestamp() }, { merge: true });
   // 還沒賣掉的商品，宿舍也一起換
   const mine = await getDocs(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(200)));
   const act = mine.docs.filter(d => (d.data().status || "active") !== "sold");
   if (act.length) {
     const batch = writeBatch(db);
-    act.forEach(d => batch.update(d.ref, { bldg: b, dorm: b + " " + f + "F" }));
+    act.forEach(d => batch.update(d.ref, { bldg: b, dorm: b }));
     await batch.commit();
   }
 }
