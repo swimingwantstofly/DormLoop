@@ -575,7 +575,7 @@ zh:{
   promo:['AI 快速<br>上架','同棟面交<br>下樓就成交','學生會<br>退宿清倉'],
   cats_aria:'分類',cats:{all:'全部',tech:'3C 電子',fan:'小家電',books:'書籍文具',clothes:'衣物配件',cabinet:'收納櫃',bed:'寢具',beauty:'美妝保養',kitchen:'廚具餐具',lamp:'燈具',chair:'椅子',desk:'書桌',bath:'衛浴清潔',sports:'運動休閒',other:'其他'},
   f_cat_other:'自訂分類',f_cat_other_ph:'例如：樂器、植栽、寵物用品',
-  list_title:b=>`${b}的好物`,search_title:q=>`「${q}」的搜尋結果`,search_back:'回首頁',search_fuzzy:'沒有完全符合的商品，你可能在找：',search_none:'找不到符合的商品。換個關鍵字，或把分類切回「全部」試試。',total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
+  list_title:b=>`${b}的好物`,search_title:q=>`「${q}」的搜尋結果`,search_back:'回首頁',search_fuzzy:'沒有完全符合的商品，你可能在找：',search_none:'找不到符合的商品，換個關鍵字試試。',total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
   same_floor:' · 同樓層',save_add:'加入收藏',save_rm:'取消收藏',t_saved:'已加入收藏',t_unsaved:'已取消收藏',
   empty_saved:'還沒有收藏。<br>在首頁點商品右上角的愛心就能收藏。',
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
@@ -642,7 +642,7 @@ en:{
   promo:['AI quick<br>listing','Same-floor<br>pickup','Council<br>clearance'],
   cats_aria:'Categories',cats:{all:'All',tech:'Electronics',fan:'Appliances',books:'Books & Stationery',clothes:'Clothing',cabinet:'Storage',bed:'Bedding',beauty:'Beauty',kitchen:'Kitchen',lamp:'Lamps',chair:'Chairs',desk:'Desks',bath:'Bath & Cleaning',sports:'Sports',other:'Other'},
   f_cat_other:'Custom category',f_cat_other_ph:'e.g. instruments, plants, pet supplies',
-  list_title:b=>`Finds in ${b}`,search_title:q=>`Results for “${q}”`,search_back:'Back to home',search_fuzzy:'No exact matches. You might be looking for:',search_none:'No matching items. Try another keyword, or switch the category back to All.',total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
+  list_title:b=>`Finds in ${b}`,search_title:q=>`Results for “${q}”`,search_back:'Back to home',search_fuzzy:'No exact matches. You might be looking for:',search_none:'No matching items. Try another keyword.',total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
   same_floor:' · your floor',save_add:'Save',save_rm:'Unsave',t_saved:'Saved',t_unsaved:'Removed from saved',
   empty_saved:'Nothing saved yet.<br>Tap the heart on any item to save it.',
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
@@ -1591,7 +1591,11 @@ app.addEventListener('input',e=>{
   if(e.target.id==='chat-input'){S.chatDraft=e.target.value;return;}
   if(e.target.id==='rate-comment'){const oid=S.orderId;if(S.rateDraft.orderId!==oid)S.rateDraft={orderId:oid,stars:0,comment:''};S.rateDraft.comment=e.target.value;return;}
   if(e.target.id==='code-input'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);S.codeInput=e.target.value;return;}
-  if(e.target.id==='q'){S.query=e.target.value;const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();}
+  if(e.target.id==='q'){S.query=e.target.value;
+    // 開始搜尋時分類切回「全部」、分頁切回「最新上架」，免得停在別的地方而找不到
+    if(S.query.trim()&&S.cat!=='all'){S.cat='all';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==='all'));}
+    if(S.query.trim()&&S.homeTab!==0){S.homeTab=0;document.querySelectorAll('[data-act=htab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==='0'));}
+    const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();}
   if(e.target.id==='login-email'){S.email=e.target.value;if(S.emailErr){S.emailErr=false;const er=document.getElementById('login-err');if(er)er.remove();e.target.setAttribute('aria-invalid','false');}}
   if(S.draft){ if(e.target.id==='f-catx')S.draft.catText=e.target.value; if(e.target.id==='f-name')S.draft.name=e.target.value; if(e.target.id==='f-price')S.draft.price=e.target.value; if(e.target.id==='f-desc')S.draft.desc=e.target.value; }
 });
