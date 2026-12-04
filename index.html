@@ -535,7 +535,7 @@ const I = {
   desk:'M3 9h18M5 9v11M19 9v11M5 14h7v6', chair:'M7 3v9h10V3M6 12h12M7 12v9M17 12v9',
   cabinet:'M5 3h14v18H5zM5 12h14M10 7.5h4M10 16.5h4', bed:'M3 19V7M3 13h18v6M7 13v-2a2 2 0 0 1 2-2h3v4',
   lamp:'M9 3h6l3 7H6zM12 10v9M8 21h8', fan:'M12 4a6 6 0 1 1 0 12a6 6 0 1 1 0-12M12 16v4M8 20h8M12 10l3-3',
-  books:'M4 5h5v15H4zM9 5h5v15H9zM15 6l4-1 3 14-4 1z', basket:'M4 9h16l-2 11H6zM9 9l3-5 3 5',
+  books:'M4 5h5v15H4zM9 5h5v15H9zM15 6l4-1 3 14-4 1z', beauty:'M9 21h6V11H9zM10 11V6l4-3v8M8 15h8',
   tech:'M5 5h14v10H5zM2 19h20M10 15v4M14 15v4', clothes:'M9 4L4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 0 1-6 0z',
   kitchen:'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2', bath:'M8 10h8v11H8zM10 10V6h4v4M14 6h3l1-2M10 15h4',
   sports:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12', other:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M8 12h.01M12 12h.01M16 12h.01',
@@ -563,7 +563,7 @@ zh:{
   tabs:['最新上架','熱門好物','退宿特賣'],
   hero_aria:'活動',hero_tag:'退宿季開跑',hero_h:'好家具，不必丟進回收場',hero_p:'同棟上架，下樓就能取貨',hero_btn:'我也要賣 ›',
   promo:['AI 快速<br>上架','同棟面交<br>下樓就成交','學生會<br>退宿清倉'],
-  cats_aria:'分類',cats:{all:'全部',desk:'書桌',chair:'椅子',cabinet:'收納櫃',bed:'寢具',lamp:'燈具',fan:'小家電',tech:'3C 電子',books:'書籍文具',clothes:'衣物配件',kitchen:'廚具餐具',bath:'衛浴清潔',sports:'運動休閒',basket:'生活雜貨',other:'其他'},
+  cats_aria:'分類',cats:{all:'全部',tech:'3C 電子',fan:'小家電',books:'書籍文具',clothes:'衣物配件',cabinet:'收納櫃',bed:'寢具',beauty:'美妝保養',kitchen:'廚具餐具',lamp:'燈具',chair:'椅子',desk:'書桌',bath:'衛浴清潔',sports:'運動休閒',other:'其他'},
   f_cat_other:'自訂分類',f_cat_other_ph:'例如：樂器、植栽、寵物用品',
   list_title:b=>`${b}的好物`,total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
   same_floor:' · 同樓層',save_add:'加入收藏',save_rm:'取消收藏',t_saved:'已加入收藏',t_unsaved:'已取消收藏',
@@ -630,7 +630,7 @@ en:{
   tabs:['New','Popular','Move-out sale'],
   hero_aria:'Promotion',hero_tag:'Move-out season',hero_h:'Good furniture shouldn’t end up in the trash',hero_p:'List it in your building, pick it up downstairs',hero_btn:'Sell yours ›',
   promo:['AI quick<br>listing','Same-floor<br>pickup','Council<br>clearance'],
-  cats_aria:'Categories',cats:{all:'All',desk:'Desks',chair:'Chairs',cabinet:'Storage',bed:'Bedding',lamp:'Lamps',fan:'Appliances',tech:'Electronics',books:'Books & Stationery',clothes:'Clothing',kitchen:'Kitchen',bath:'Bath & Cleaning',sports:'Sports',basket:'Household',other:'Other'},
+  cats_aria:'Categories',cats:{all:'All',tech:'Electronics',fan:'Appliances',books:'Books & Stationery',clothes:'Clothing',cabinet:'Storage',bed:'Bedding',beauty:'Beauty',kitchen:'Kitchen',lamp:'Lamps',chair:'Chairs',desk:'Desks',bath:'Bath & Cleaning',sports:'Sports',other:'Other'},
   f_cat_other:'Custom category',f_cat_other_ph:'e.g. instruments, plants, pet supplies',
   list_title:b=>`Finds in ${b}`,total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
   same_floor:' · your floor',save_add:'Save',save_rm:'Unsave',t_saved:'Saved',t_unsaved:'Removed from saved',
@@ -696,7 +696,8 @@ const TINT=['#FCEEF3','#EAF3FB','#FEF5E1','#E6F4F2'];
 /* 商品全部來自雲端（同學真的上架的東西），不再放示範商品 */
 const items=[];
 const tint=it=>TINT[it.id%4];
-const CATKEYS=['all','desk','chair','cabinet','bed','lamp','fan','tech','books','clothes','kitchen','bath','sports','basket','other'];
+// 依使用頻率排序，常用的放前面
+const CATKEYS=['all','tech','fan','books','clothes','cabinet','bed','beauty','kitchen','lamp','chair','desk','bath','sports','other'];
 // 分類下拉選單；選「其他」時，下面多一行讓使用者自己打分類名稱
 const catOpts=c=>CATKEYS.slice(1).map(k=>`<option value="${k}" ${c===k?'selected':''}>${T().cats[k]}</option>`).join('');
 const catOther=(id,v,cat,extra='')=>`<input id="${id}" class="catx" ${extra} value="${esc(v||'')}" maxlength="20" placeholder="${T().f_cat_other_ph}" aria-label="${T().f_cat_other}" ${cat==='other'?'':'hidden'}>`;
@@ -1169,7 +1170,7 @@ const aiUsed=()=>S.aiUse.month===curMonth()?S.aiUse.count:0;
 const aiLeft=()=>S.member?Infinity:Math.max(0,FREE_AI-aiUsed());
 function countAI(n){if(S.member)return;const m=curMonth();S.aiUse={month:m,count:aiUsed()+(n||1)};
   if(window.DL_DB&&window.DL_DB.saveAIUsage)window.DL_DB.saveAIUsage(m,S.aiUse.count).catch(()=>{});}
-function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=9').catch(e=>{window.__aiP=null;throw e;}));}
+function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=10').catch(e=>{window.__aiP=null;throw e;}));}
 async function runAI(){
   const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;S.aiErrText='';render();
   try{
@@ -1289,7 +1290,7 @@ window.addEventListener('dl-items',e=>{
   if(error){S.itemsErr=true;toast(dbErr(error));render();return;}
   S.itemsLoaded=!!(e.detail&&e.detail.live);S.itemsErr=false;
   for(let i=items.length-1;i>=0;i--)if(items[i].cloud)items.splice(i,1);
-  const conv=(list||[]).filter(x=>x.status!=='removed').map(x=>({id:x.id,cloud:true,name:x.name||{zh:'',en:''},price:x.price||0,cond:x.cond||'used',b:x.b??1,cat:I[x.cat]?x.cat:'other',catText:x.catText||'',hot:0,sale:0,
+  const conv=(list||[]).filter(x=>x.status!=='removed').map(x=>({id:x.id,cloud:true,name:x.name||{zh:'',en:''},price:x.price||0,cond:x.cond||'used',b:x.b??1,cat:CATKEYS.includes(x.cat)?x.cat:'other',catText:x.catText||'',hot:0,sale:0,
     seller:{zh:x.sellerName||'',en:x.sellerName||''},sellerUid:x.sellerUid,status:x.status||'active',views:(typeof x.views==='number')?x.views:0,bldg:x.bldg||'',dorm:x.dorm||'',promo:(typeof x.promo==='number')?x.promo:null,off:(typeof x.off==='number')?x.off:null,desc:x.desc||{zh:'',en:''},defects:x.defects||[],thumb:x.thumb||'',photos:photoCache[x.id]||null}));
   items.unshift(...conv);
   S.mine=S.mine.filter(m=>typeof m.id!=='string');
