@@ -1,0 +1,81 @@
+// DormLoop — 商品存到雲端（Cloud Firestore）
+// 照片先壓縮，直接存在 Firestore（不用 Cloud Storage，所以不用升級付費方案）
+import { app } from "./firebase-app.js?v=6";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot,
+  query, orderBy, limit, serverTimestamp, writeBatch
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* ---------- 照片壓縮 ---------- */
+function loadImg(src) {
+  return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+}
+async function shrink(dataUrl, max, q) {
+  const img = await loadImg(dataUrl);
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", q);
+}
+// 全部照片加起來控制在約 800 KB 以內（Firestore 一筆資料上限 1 MB）
+async function packPhotos(list) {
+  for (const [max, q] of [[960, 0.72], [800, 0.65], [640, 0.6], [480, 0.55]]) {
+    const out = [];
+    for (const p of list) out.push(await shrink(p, max, q));
+    if (out.reduce((a, b) => a + b.length, 0) < 800000) return out;
+  }
+  return [await shrink(list[0], 480, 0.55)];
+}
+
+/* ---------- 上架 ---------- */
+async function publish(item, photos) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  const ref = doc(collection(db, "items"));
+  const thumb = photos.length ? await shrink(photos[0], 360, 0.7) : "";
+  const packed = photos.length ? await packPhotos(photos) : [];
+  const batch = writeBatch(db);
+  batch.set(ref, {
+    name: item.name, desc: item.desc, price: item.price, cond: item.cond, cat: item.cat,
+    b: item.b, defects: item.defects || [], thumb, photoCount: packed.length,
+    sellerUid: u.uid, sellerName: u.displayName || u.email.split("@")[0],
+    status: "active", createdAt: serverTimestamp()
+  });
+  batch.set(doc(db, "itemPhotos", ref.id), { photos: packed, sellerUid: u.uid });
+  await batch.commit();
+  return ref.id;
+}
+
+async function getPhotos(id) {
+  const s = await getDoc(doc(db, "itemPhotos", id));
+  return s.exists() ? (s.data().photos || []) : [];
+}
+
+async function remove(id) {
+  const batch = writeBatch(db);
+  batch.delete(doc(db, "items", id));
+  batch.delete(doc(db, "itemPhotos", id));
+  await batch.commit();
+}
+
+/* ---------- 即時同步商品清單 ---------- */
+let stop = null;
+function emit(list, error) {
+  window.dispatchEvent(new CustomEvent("dl-items", { detail: { list, error } }));
+}
+onAuthStateChanged(auth, (u) => {
+  if (stop) { stop(); stop = null; }
+  if (!u) { emit([], null); return; }
+  const q = query(collection(db, "items"), orderBy("createdAt", "desc"), limit(200));
+  stop = onSnapshot(q, (snap) => {
+    emit(snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })), null);
+  }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
+});
+
+window.DL_DB = { publish, getPhotos, remove };
+window.dispatchEvent(new Event("dl-db-ready"));

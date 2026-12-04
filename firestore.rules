@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 只有用政大 Google 帳號登入的人
+    function isNccu() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@(g[.])?nccu[.]edu[.]tw$');
+    }
+    function isOwner() {
+      return isNccu() && resource.data.sellerUid == request.auth.uid;
+    }
+
+    // 商品：政大學生都看得到；只能用自己的身分上架；只能改、刪自己的
+    match /items/{itemId} {
+      allow read: if isNccu();
+      allow create: if isNccu()
+        && request.resource.data.sellerUid == request.auth.uid
+        && request.resource.data.price is int
+        && request.resource.data.price >= 0;
+      allow update: if isOwner() && request.resource.data.sellerUid == request.auth.uid;
+      allow delete: if isOwner();
+    }
+
+    // 商品照片（另外存，首頁比較快）
+    match /itemPhotos/{itemId} {
+      allow read: if isNccu();
+      allow create: if isNccu() && request.resource.data.sellerUid == request.auth.uid;
+      allow update: if isOwner() && request.resource.data.sellerUid == request.auth.uid;
+      allow delete: if isOwner();
+    }
+  }
+}
