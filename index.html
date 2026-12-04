@@ -564,13 +564,13 @@ zh:{
   nav_home:'首頁',nav_saved:'收藏',nav_sell:'拍照賣',nav_msg:'訊息',nav_me:'我的',main_menu:'主選單',
   title_saved:'我的收藏',title_msg:'訊息',title_me:'我的',
   verified:'政大校內認證',choose_dorm:'選擇宿舍',count:n=>`${n} 件`,
-  search_sr:'搜尋商品',search_ph:'搜尋書桌、檯燈、收納櫃…',
+  search_sr:'搜尋商品',search_ph:'搜尋品名、描述或分類…',
   tabs:['最新上架','熱門好物','退宿特賣'],
   hero_aria:'活動',hero_tag:'退宿季開跑',hero_h:'好家具，不必丟進回收場',hero_p:'同棟上架，下樓就能取貨',hero_btn:'我也要賣 ›',
   promo:['AI 快速<br>上架','同棟面交<br>下樓就成交','學生會<br>退宿清倉'],
   cats_aria:'分類',cats:{all:'全部',tech:'3C 電子',fan:'小家電',books:'書籍文具',clothes:'衣物配件',cabinet:'收納櫃',bed:'寢具',beauty:'美妝保養',kitchen:'廚具餐具',lamp:'燈具',chair:'椅子',desk:'書桌',bath:'衛浴清潔',sports:'運動休閒',other:'其他'},
   f_cat_other:'自訂分類',f_cat_other_ph:'例如：樂器、植栽、寵物用品',
-  list_title:b=>`${b}的好物`,total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
+  list_title:b=>`${b}的好物`,search_title:q=>`「${q}」的搜尋結果`,search_none:'找不到符合的商品。換個關鍵字，或把分類切回「全部」試試。',total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
   same_floor:' · 同樓層',save_add:'加入收藏',save_rm:'取消收藏',t_saved:'已加入收藏',t_unsaved:'已取消收藏',
   empty_saved:'還沒有收藏。<br>在首頁點商品右上角的愛心就能收藏。',
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
@@ -631,13 +631,13 @@ en:{
   nav_home:'Home',nav_saved:'Saved',nav_sell:'Sell',nav_msg:'Messages',nav_me:'Me',main_menu:'Main menu',
   title_saved:'Saved items',title_msg:'Messages',title_me:'My page',
   verified:'NCCU verified',choose_dorm:'Choose a dorm',count:n=>`${n} items`,
-  search_sr:'Search items',search_ph:'Search desks, lamps, shelves…',
+  search_sr:'Search items',search_ph:'Search names, descriptions, categories…',
   tabs:['New','Popular','Move-out sale'],
   hero_aria:'Promotion',hero_tag:'Move-out season',hero_h:'Good furniture shouldn’t end up in the trash',hero_p:'List it in your building, pick it up downstairs',hero_btn:'Sell yours ›',
   promo:['AI quick<br>listing','Same-floor<br>pickup','Council<br>clearance'],
   cats_aria:'Categories',cats:{all:'All',tech:'Electronics',fan:'Appliances',books:'Books & Stationery',clothes:'Clothing',cabinet:'Storage',bed:'Bedding',beauty:'Beauty',kitchen:'Kitchen',lamp:'Lamps',chair:'Chairs',desk:'Desks',bath:'Bath & Cleaning',sports:'Sports',other:'Other'},
   f_cat_other:'Custom category',f_cat_other_ph:'e.g. instruments, plants, pet supplies',
-  list_title:b=>`Finds in ${b}`,total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
+  list_title:b=>`Finds in ${b}`,search_title:q=>`Results for “${q}”`,search_none:'No matching items. Try another keyword, or switch the category back to All.',total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
   same_floor:' · your floor',save_add:'Save',save_rm:'Unsave',t_saved:'Saved',t_unsaved:'Removed from saved',
   empty_saved:'Nothing saved yet.<br>Tap the heart on any item to save it.',
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
@@ -768,13 +768,20 @@ function subBar(title,dark){
   return `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${T().back}">${svg(dark?I.close:I.back,22,2.2)}</button><h2 style="flex:1">${title}</h2><span style="width:44px"></span></header>`;
 }
 
+// 搜尋：品名、描述、分類（中英文都比對），空白分開的每個關鍵字都要符合
+function matchQ(it,q){
+  if(!q)return true;
+  const n=it.name||{},d=it.desc||{};
+  const hay=[n.zh,n.en,d.zh,d.en,it.catText,L.zh.cats[it.cat],L.en.cats[it.cat]].filter(Boolean).join(' ').toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
 function homeList(){
   const t=T();const q=S.query.trim().toLowerCase();
-  const list=items.filter(it=>it.status!=='sold'&&(!curBldg()||it.bldg===curBldg())&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?(it.views||0)>0:(it.sale||hasOff(it))))&&(!q||tx(it.name).toLowerCase().includes(q)||(it.catText||'').toLowerCase().includes(q)));
+  const list=items.filter(it=>it.status!=='sold'&&(!curBldg()||it.bldg===curBldg())&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?(it.views||0)>0:(it.sale||hasOff(it))))&&matchQ(it,q));
   if(S.homeTab===1)list.sort((a,b)=>(b.views||0)-(a.views||0));
   if(!S.itemsLoaded&&S.user)return `<div class="sechead"><h3>${t.list_title(bldgLabel(curBldg()))}</h3><span></span></div><p class="empty">${S.itemsErr?t.items_err:t.loading_items}</p>`;
-  const head=`<div class="sechead"><h3>${t.list_title(bldgLabel(curBldg()))}</h3><span>${t.total(list.length)}</span></div>`;
-  if(!list.length) return head+`<p class="empty">${S.homeTab===1?t.hot_empty:t.empty_home}</p>`;
+  const head=`<div class="sechead"><h3>${q?esc(t.search_title(S.query.trim())):t.list_title(bldgLabel(curBldg()))}</h3><span>${t.total(list.length)}</span></div>`;
+  if(!list.length) return head+`<p class="empty">${q?t.search_none:S.homeTab===1?t.hot_empty:t.empty_home}</p>`;
   return head+`<div class="grid">${list.map((it,ri)=>`<article class="card">
     <button class="open" data-act="open" data-id="${it.id}">
       <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span>${hasOff(it)?`<span class="offtag">${t.off_tag(it.off)}</span>`:""}${it.status==="reserved"?`<span class="mtag" style="top:auto;bottom:8px;background:var(--blue)">${t.reserved_tag}</span>`:(S.homeTab===1&&ri<3?`<span class="hotrank">${t.hot_rank(ri+1)}</span>`:"")}</span>
@@ -1370,6 +1377,8 @@ function render(){
   document.documentElement.lang=t.html;
   const key=S.view||S.tab;
   const prev=app.querySelector('.scroll');const keep=(key===lastKey&&prev)?prev.scrollTop:0;
+  // 分類列是橫向捲動的，重畫後留在原本的位置，不要跳回第一個
+  const pc=app.querySelector('.chips');const keepX=(key===lastKey&&pc)?pc.scrollLeft:0;
   let html;
   if(S.view==='login') html=login();
   else if(S.view==='detail'&&!byId(S.itemId)){S.view=null;S.tab='home';return render();}
@@ -1388,6 +1397,7 @@ function render(){
   }
   app.innerHTML=html+(S.sheet==='member'?memberSheet():'')+(S.scan?scanOverlay():'')+(S.viewer&&S.view==='detail'?viewerOverlay():'')+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
+  const ch=app.querySelector('.chips');if(ch)ch.scrollLeft=keepX;
   lastKey=key;
   syncCam();
   syncScan();
@@ -1518,6 +1528,12 @@ app.addEventListener('input',e=>{
   if(e.target.id==='q'){S.query=e.target.value;const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();}
   if(e.target.id==='login-email'){S.email=e.target.value;if(S.emailErr){S.emailErr=false;const er=document.getElementById('login-err');if(er)er.remove();e.target.setAttribute('aria-invalid','false');}}
   if(S.draft){ if(e.target.id==='f-catx')S.draft.catText=e.target.value; if(e.target.id==='f-name')S.draft.name=e.target.value; if(e.target.id==='f-price')S.draft.price=e.target.value; if(e.target.id==='f-desc')S.draft.desc=e.target.value; }
+});
+// 搜尋按 Enter（手機鍵盤的「搜尋」）：收起鍵盤，捲到搜尋結果
+app.addEventListener('keydown',e=>{
+  if(e.target.id!=='q'||e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();e.target.blur();
+  const box=document.getElementById('homeList');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});
 });
 app.addEventListener('change',e=>{
   if(e.target.id==='f-cat'||e.target.id==='e-cat'||e.target.dataset.bf==='cat'){
