@@ -576,7 +576,7 @@ zh:{
   same_floor:' · 同樓層',save_add:'加入收藏',save_rm:'取消收藏',t_saved:'已加入收藏',t_unsaved:'已取消收藏',
   empty_saved:'還沒有收藏。<br>在首頁點商品右上角的愛心就能收藏。',
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
-  cd_label:'距離退宿還有',cd_time:'2 天 14 小時',cd_bundled:'打包 8 折進行中，已推播給同棟同學',cd_unsold:n=>`還有 ${n} 件未售出`,
+  cd_label:'距離退宿還有',cd_time:'2 天 14 小時',mo_unset_l:'你的退宿時間',mo_unset:'還沒設定',mo_set:'設定退宿時間',mo_edit:'改時間',mo_save:'儲存',mo_clear:'清除',mo_cancel:'取消',mo_past:'已經過了退宿時間',mo_dhm:(d,h)=>`${d} 天 ${h} 小時`,mo_hm:(h,m)=>`${h} 小時 ${m} 分`,mo_need:'請先選日期和時間',t_mo:'已儲存退宿時間',mo_when:s=>`退宿：${s}`,cd_bundled:'打包 8 折進行中，已推播給同棟同學',cd_unsold:n=>`還有 ${n} 件未售出`,
   bundle_on:'打包 8 折進行中 ✓（點擊取消）',bundle_off:'一鍵打包 8 折出清',
   my_listings:'我的上架',promo_h:'會員推薦',promo_sub:'會員可以把商品推薦 24 小時',promo_tag:'推薦',promo_empty:'放上你的<br>商品',promo_swipe:n=>`共 ${n} 件，左右滑看更多`,promo_btn_left:h=>`推薦中 ${h}h`,promo_empty_sub:'會員專屬',promo_btn:'推薦',promo_btn_on:'推薦中',t_promo_on:'已放上首頁推薦 24 小時',t_promo_off:'已取消推薦',t_promo_how:'到「我的上架」按「推薦」，就能把商品放上首頁',nick_edit:'改暱稱',nick_ph:'輸入暱稱（最多 20 字）',nick_save:'儲存',nick_cancel:'取消',t_nick:'已更新暱稱',nick_empty:'暱稱不能空白',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
   deal_none:'選擇退宿出清方式',deal_opts:[['0.8','8 折出清'],['0.5','5 折出清'],['0','免費送出']],suggest:'剩不到 3 天，建議全部 5 折',suggest_btn:'套用',tag_suggest:'建議',deal_cancel:'取消優惠',
@@ -642,7 +642,7 @@ en:{
   same_floor:' · your floor',save_add:'Save',save_rm:'Unsave',t_saved:'Saved',t_unsaved:'Removed from saved',
   empty_saved:'Nothing saved yet.<br>Tap the heart on any item to save it.',
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
-  cd_label:'Move-out in',cd_time:'2 days 14 hrs',cd_bundled:'Bundle deal is live and sent to your building',cd_unsold:n=>`${n} items still unsold`,
+  cd_label:'Move-out in',cd_time:'2 days 14 hrs',mo_unset_l:'Your move-out time',mo_unset:'Not set',mo_set:'Set move-out time',mo_edit:'Change',mo_save:'Save',mo_clear:'Clear',mo_cancel:'Cancel',mo_past:'Move-out time has passed',mo_dhm:(d,h)=>`${d} day${d===1?'':'s'} ${h} hr${h===1?'':'s'}`,mo_hm:(h,m)=>`${h} hr ${m} min`,mo_need:'Pick a date and time first',t_mo:'Move-out time saved',mo_when:s=>`Move-out: ${s}`,cd_bundled:'Bundle deal is live and sent to your building',cd_unsold:n=>`${n} items still unsold`,
   bundle_on:'Bundle 20% off is on ✓ (tap to cancel)',bundle_off:'Bundle everything at 20% off',
   my_listings:'My listings',promo_h:'Member picks',promo_sub:'Members can feature an item for 24 hours',promo_tag:'Pick',promo_empty:'Feature<br>yours',promo_swipe:n=>`${n} featured, swipe for more`,promo_btn_left:h=>`Featured ${h}h`,promo_empty_sub:'Members only',promo_btn:'Feature',promo_btn_on:'Featured',t_promo_on:'Featured on the home page for 24 hours',t_promo_off:'Removed from featured',t_promo_how:'Go to My listings and tap “Feature” to put an item on the home page',nick_edit:'Edit name',nick_ph:'Nickname (up to 20 characters)',nick_save:'Save',nick_cancel:'Cancel',t_nick:'Nickname updated',nick_empty:'Nickname can’t be empty',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
   deal_none:'Choose a move-out deal',deal_opts:[['0.8','20% off'],['0.5','50% off'],['0','Give away free']],suggest:'Under 3 days left: we suggest 50% off',suggest_btn:'Apply',tag_suggest:'Suggested',deal_cancel:'Cancel deal',
@@ -696,6 +696,15 @@ en:{
 
 /* days left 2.6 → under 3 days → suggest 50% off */
 const SUGGEST='0.5';
+/* ---------- 退宿時間（每個人自己設定）---------- */
+function moLeft(){if(!S.moveOut)return null;const t=new Date(S.moveOut).getTime();return isNaN(t)?null:t-Date.now();}
+function moText(){const t=T(),ms=moLeft();if(ms===null)return t.mo_unset;if(ms<=0)return t.mo_past;
+  const h=Math.floor(ms/3600000);return h>=24?t.mo_dhm(Math.floor(h/24),h%24):t.mo_hm(h,Math.floor(ms%3600000/60000));}
+function moWhen(){const d=new Date(S.moveOut);if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');
+  return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function setMoveOut(v){S.moveOut=v||'';try{if(v)localStorage.setItem('dl-moveout',v);else localStorage.removeItem('dl-moveout');}catch(e){}
+  if(S.user&&window.DL_DB&&window.DL_DB.setMoveOut)window.DL_DB.setMoveOut(v||'').catch(err=>console.warn('[DormLoop] moveOut',err));}
+setInterval(()=>{const el=document.getElementById('cdTime');if(el)el.textContent=moText();},30000);
 const CONDCLS={new:'c-new',used:'c-used',worn:'c-worn'};
 const TINT=['#FCEEF3','#EAF3FB','#FEF5E1','#E6F4F2'];
 /* 商品全部來自雲端（同學真的上架的東西），不再放示範商品 */
@@ -721,7 +730,7 @@ let savedLang='zh';
 try{const v=localStorage.getItem('dormloop-lang');if(v==='en'||v==='zh')savedLang=v;}catch(e){}
 
 const S={lang:savedLang,tab:'home',view:null,itemId:null,slot:0,building:1,drop:false,homeTab:0,cat:'all',query:'',
-  saved:(()=>{try{return (JSON.parse(localStorage.getItem('dl-saved')||'[]')||[]).map(String);}catch(e){return [];}})(),deal:null,dealOpen:false,method:'dorm',orders:[],
+  saved:(()=>{try{return (JSON.parse(localStorage.getItem('dl-saved')||'[]')||[]).map(String);}catch(e){return [];}})(),deal:null,dealOpen:false,moveOut:(()=>{try{return localStorage.getItem('dl-moveout')||'';}catch(e){return '';}})(),moEdit:false,method:'dorm',orders:[],
   mine:[],
   shot:0,shots:[0,0,0,0,0],flash:false,draft:null,dorm:{bld:'',floor:0},bldg:null,batch:false,batchShots:[],batchItems:[],aiUse:{month:'',count:0},myRev:{},rateDraft:{stars:0,comment:''},userStats:{},zoom:1,cloudOrders:[],orderId:null,chat:null,codes:{},codeInput:'',chatDraft:'',pendingOpen:null,member:false,sheet:null,defOk:[1,1]};
 
@@ -1073,9 +1082,10 @@ function me(){
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${S.user?`${esc(myDorm()||t.dorm_unset)} · ${t.verified}<button class="nickbtn" data-act="dormedit">${t.dorm_edit}</button>`:t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
     ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}${(()=>{const r=payRec();return r?`<br><small style="opacity:.8">${t.paid_rec(r.amount,r.no)}</small>`:'';})()}</span></span><button class="unlist" data-act="unjoin" style="margin-left:auto;flex-shrink:0;align-self:center">${t.mem_cancel}</button></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}
-    <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${cur?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
+    <div class="countdown">${S.moEdit?`<span>${t.mo_unset_l}</span><input id="moInput" type="datetime-local" value="${esc(S.moveOut||'')}" style="height:46px;border:0;border-radius:12px;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;width:100%;box-sizing:border-box"><div style="display:flex;gap:8px"><button class="btn btn-main" data-act="mosave" style="flex:1;height:42px;background:#fff;color:var(--teal-deep)">${t.mo_save}</button>${S.moveOut?`<button type="button" data-act="moclear" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_clear}</button>`:''}<button type="button" data-act="mocancel" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_cancel}</button></div>`
+      :`<span style="display:flex;justify-content:space-between;align-items:center">${S.moveOut?t.cd_label:t.mo_unset_l}<button class="unlist" data-act="moedit" style="background:rgba(255,255,255,.16);color:#fff;border-color:transparent">${S.moveOut?t.mo_edit:t.mo_set}</button></span><strong id="cdTime">${moText()}</strong>${S.moveOut?`<span>${t.mo_when(moWhen())}</span>`:''}`}<span>${cur?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
-      ${S.deal===null&&!S.dealOpen?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
+      ${S.deal===null&&!S.dealOpen&&moLeft()!==null&&moLeft()>0&&moLeft()<3*86400000?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
       ${menu}</div>
     <h4>${t.my_listings}</h4>${rows?'':`<p class="empty" style="margin:0">${t.no_listings}</p>`}${rate!==null?`<p class="dealhint">${t.deal_hint(nSel)}</p>`:''}${rows}
     <button class="linkrow" data-act="orders">${t.my_orders}<small>${t.orders_n(S.user?S.cloudOrders.length:S.orders.length)}</small></button>
@@ -1327,6 +1337,7 @@ window.addEventListener('dl-myreviews',e=>{const m={};((e.detail&&e.detail.list)
 /* ---------- 宿舍：第一次登入要先設定 ---------- */
 window.addEventListener('dl-profile',e=>{const d=e.detail||{};if(d.error)return;
   S.dorm={bld:d.bld||'',floor:d.floor||0};S.profileLoaded=true;
+  if(d.moveOut){S.moveOut=d.moveOut;try{localStorage.setItem('dl-moveout',d.moveOut);}catch(e){}}else if(S.moveOut&&S.user)setMoveOut(S.moveOut);
   if(!S.dorm.bld&&S.user&&S.view!=='login'){S.view='dorm';S.dormDraft=null;}
   if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat')render();});
 /* ---------- 收藏：登入後用雲端的（本機有、雲端沒有的也合併進去）---------- */
@@ -1504,6 +1515,10 @@ app.addEventListener('click',e=>{
     case 'open': {S.view='detail';S.galIdx=0;S.viewer=false;S.itemId=pid(id);S.slot=0;S.method='dorm';lastKey='';const it=byId(S.itemId);countView(it);
       if(it&&it.cloud&&!it.photos&&window.DL_DB){window.DL_DB.getPhotos(it.id).then(p=>{it.photos=p;photoCache[it.id]=p;if(S.view==='detail'&&S.itemId===it.id)render();}).catch(err=>console.warn('[DormLoop] photos',err));}
       break;}
+    case 'moedit': S.moEdit=true;render();setTimeout(()=>{const el=document.getElementById('moInput');if(el)el.focus();},50);return;
+    case 'mocancel': S.moEdit=false;render();return;
+    case 'moclear': S.moEdit=false;setMoveOut('');render();return;
+    case 'mosave': {const el=document.getElementById('moInput');const v=el&&el.value;if(!v||isNaN(new Date(v))){toast(t.mo_need);return;}S.moEdit=false;setMoveOut(v.slice(0,16));render();toast(t.t_mo);return;}
     case 'unjoin': {if(!confirm(t.mem_cancel_q))return;S.member=false;try{localStorage.removeItem('dl-pass-receipt');}catch(e){}
       if(S.user&&window.DL_DB&&window.DL_DB.setMember)window.DL_DB.setMember(false).catch(err=>toast(T().t_pub_fail+dbErr(err)));render();toast(t.t_mem_cancelled);return;}
     case 'unlist': {if(!window.DL_DB||!confirm(t.unlist_q))return;window.DL_DB.remove(id).then(()=>toast(T().t_unlisted)).catch(err=>toast(T().t_pub_fail+dbErr(err)));return;}

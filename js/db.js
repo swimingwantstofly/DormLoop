@@ -103,7 +103,7 @@ async function loadNick(u) {
     const data = s.exists() ? s.data() : {};
     window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
     window.dispatchEvent(new CustomEvent("dl-saved", { detail: { ids: Array.isArray(data.saved) ? data.saved : null } }));
-    window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: data.dormBld || "", floor: data.dormFloor || 0 } }));
+    window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: data.dormBld || "", floor: data.dormFloor || 0, moveOut: data.moveOut || "" } }));
     window.dispatchEvent(new CustomEvent("dl-ai-usage", { detail: { month: data.aiMonth || "", count: data.aiCount || 0 } }));
     const nick = data.nickname || "";
     if (!nick) return;
@@ -140,6 +140,13 @@ async function setMember(on) {
   await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
 }
 /* ---------- 我的宿舍（只存棟別，不存樓層和房號）---------- */
+// 退宿時間：格式 2027-01-15T12:00（台灣時間），空字串代表清除
+async function setMoveOut(v) {
+  const u = auth.currentUser;
+  if (!u) return;
+  const s = String(v || "").slice(0, 16);
+  await setDoc(doc(db, "users", u.uid), { moveOut: s ? s : deleteField(), updatedAt: serverTimestamp() }, { merge: true });
+}
 async function setDorm(bld) {
   const u = auth.currentUser;
   if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
@@ -187,5 +194,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView, setMoveOut };
 window.dispatchEvent(new Event("dl-db-ready"));
