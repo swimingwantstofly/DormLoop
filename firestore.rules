@@ -10,6 +10,11 @@ service cloud.firestore {
         && request.auth.token.email.matches('.*@(g[.])?nccu[.]edu[.]tw$');
     }
     // 這筆資料是不是登入者自己的
+    // 是不是搬家週通行證會員
+    function isMember() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('member', false) == true;
+    }
     function isOwner() {
       return isNccu() && resource.data.sellerUid == request.auth.uid;
     }
@@ -17,7 +22,9 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo'])
+        // 首頁推薦位（會員專屬）：放上去的時間
+        && (!('promo' in d) || d.promo is int)
         // 退宿出清折扣：0～1 之間（0.8 = 8 折、0 = 免費）
         && (!('off' in d) || (d.off is number && d.off >= 0 && d.off <= 1))
         && d.name is map && d.name.zh is string
@@ -41,12 +48,17 @@ service cloud.firestore {
       allow create: if isNccu()
         && request.resource.data.sellerUid == request.auth.uid
         && request.resource.data.createdAt == request.time
+        && !('promo' in request.resource.data)
         && validItem(request.resource.data);
       // 只能改自己的商品，而且不能改賣家、不能改上架時間
       allow update: if isOwner()
         && validItem(request.resource.data)
         && request.resource.data.sellerUid == resource.data.sellerUid
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == resource.data.createdAt
+        // 放上（或改）推薦位只有會員可以；取消推薦或推薦沒變就不限
+        && (request.resource.data.get('promo', null) == resource.data.get('promo', null)
+            || !('promo' in request.resource.data)
+            || isMember());
       // 只能下架（刪除）自己的商品
       allow delete: if isOwner();
     }
@@ -171,13 +183,14 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // ---------- 使用者暱稱：只有自己能讀寫 ----------
+    // ---------- 使用者資料（暱稱、是否為會員）：只有自己能讀寫 ----------
     match /users/{uid} {
       allow read: if isNccu() && request.auth.uid == uid;
       allow create, update: if isNccu() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nickname', 'updatedAt'])
-        && request.resource.data.nickname is string
-        && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 20
+        && request.resource.data.keys().hasOnly(['nickname', 'member', 'updatedAt'])
+        && (!('nickname' in request.resource.data) || (request.resource.data.nickname is string
+            && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 20))
+        && (!('member' in request.resource.data) || request.resource.data.member is bool)
         && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }

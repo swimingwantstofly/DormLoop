@@ -93,7 +93,9 @@ function emitNick(name) { window.dispatchEvent(new CustomEvent("dl-nick", { deta
 async function loadNick(u) {
   try {
     const s = await getDoc(doc(db, "users", u.uid));
-    const nick = s.exists() ? s.data().nickname : "";
+    const data = s.exists() ? s.data() : {};
+    window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
+    const nick = data.nickname || "";
     if (!nick) return;
     // 讓上架、預約時用的名字（帳號顯示名稱）也是暱稱
     if (u.displayName !== nick) await updateProfile(u, { displayName: nick });
@@ -105,7 +107,7 @@ async function setNick(name) {
   if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
   const nick = String(name || "").trim().slice(0, 20);
   if (!nick) { const e = new Error("empty"); e.code = "dl/empty"; throw e; }
-  await setDoc(doc(db, "users", u.uid), { nickname: nick, updatedAt: serverTimestamp() });
+  await setDoc(doc(db, "users", u.uid), { nickname: nick, updatedAt: serverTimestamp() }, { merge: true });
   await updateProfile(u, { displayName: nick });
   // 已經上架的商品，賣家名字也一起換
   const mine = await getDocs(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(200)));
@@ -118,6 +120,18 @@ async function setNick(name) {
   return nick;
 }
 
+/* ---------- 搬家週通行證（示範：按了就加入，還沒有真的付款）---------- */
+async function setMember(on) {
+  const u = auth.currentUser;
+  if (!u) return;
+  await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
+}
+/* ---------- 會員專屬：把商品放上首頁推薦位 ---------- */
+async function setPromo(id, on) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { promo: on ? Date.now() : deleteField() });
+}
+
 onAuthStateChanged(auth, (u) => {
   if (stop) { stop(); stop = null; }
   if (!u) { emit([], null); return; }
@@ -128,5 +142,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo };
 window.dispatchEvent(new Event("dl-db-ready"));
