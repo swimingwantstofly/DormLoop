@@ -612,7 +612,7 @@ zh:{
   early_h:'會員搶先看',early_sub:'新品上架後 1 小時，只有會員看得到',early_lock:m=>`${m} 分鐘後公開`,early_tag:'搶先',
   pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 99',pass_per:' / 學期',pass_early:(d)=>`早鳥價（${d} 前）`,pass_orig:'原價',
   pass_li:[['AI 無限次＋多件連拍','免費用戶每月 3 次 AI 估價；會員無限次，退宿週一次拍完整間宿舍'],['首頁推薦位','把商品放上首頁推薦 24 小時，次數不限'],['免買家手續費','每筆省 NT$ 10，買越多越划算']],
-  pass_join:p=>`前往付款 ${p}`,pass_test:'綠界 ECPay 測試環境・示範用，不會真的扣款',pass_card:'測試卡號 4311-9522-2222-2222　安全碼 222　有效期限填未來的月份',t_paying:'正在前往綠界付款頁…',t_paid:'付款成功！已開通搬家週通行證（測試）',mem_cancel:'取消會員',mem_cancel_q:'確定要取消搬家週通行證嗎？取消後 AI 會回到每月 3 次、推薦位也不能用。（測試環境不會退款）',t_mem_cancelled:'已取消會員',pay_fail:'無法前往付款頁：',pay_login:'請先登入再付款',paid_rec:(a,n)=>`已付款 NT$ ${a}・訂單 ${n}`,pass_later:'先不用',t_joined:'已加入搬家週通行證',
+  pass_join:p=>`模擬付款 ${p}（測試）`,pay_q:'接下來會開啟綠界的「測試」付款頁，不會真的扣款。\n\n請不要輸入你真正的信用卡，請用測試卡號：\n4311-9522-2222-2222　安全碼 222',pass_test:'測試模式：不會真的扣款，請勿輸入真的信用卡',pass_card:'測試卡號 4311-9522-2222-2222　安全碼 222　有效期限填未來的月份',t_paying:'正在前往綠界付款頁…',t_paid:'付款成功！已開通搬家週通行證（測試）',mem_cancel:'取消會員',mem_cancel_q:'確定要取消搬家週通行證嗎？取消後 AI 會回到每月 3 次、推薦位也不能用。（測試環境不會退款）',t_mem_cancelled:'已取消會員',pay_fail:'無法前往付款頁：',pay_login:'請先登入再付款',paid_rec:(a,n)=>`已付款 NT$ ${a}・訂單 ${n}`,pass_later:'先不用',t_joined:'已加入搬家週通行證',
   mem_off:'加入搬家週通行證',mem_off_sub:m=>`${m} / 學期：AI 無限次、首頁推薦、免手續費`,mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：AI 無限次、首頁推薦、免手續費',
   fee_item:'商品',fee_buyer:'買家手續費',fee_member:'會員免收',fee_total:'合計',fee_note:'賣家不收手續費；免費贈送的物品也不收。',fee_freeitem:'免費物品不收',
   def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
@@ -678,7 +678,7 @@ en:{
   early_h:'Members first',early_sub:'New listings are members-only for the first hour',early_lock:m=>`Public in ${m} min`,early_tag:'Early',
   pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 99',pass_per:' / semester',pass_early:(d)=>`Early bird (until ${d})`,pass_orig:'Regular',
   pass_li:[['Unlimited AI + batch shoot','Free users get 3 AI estimates a month; members get unlimited, and can shoot a whole room at once'],['Home page spotlight','Feature items at the top of the home page for 24 hours, as often as you like'],['No buyer fee','Save NT$ 10 on every order']],
-  pass_join:p=>`Pay ${p}`,pass_test:'ECPay test mode · demo only, no real charge',pass_card:'Test card 4311-9522-2222-2222 · CVV 222 · any future expiry',t_paying:'Opening the ECPay checkout…',t_paid:'Payment done! Your Move-out Pass is active (test)',mem_cancel:'Cancel membership',mem_cancel_q:'Cancel your Move-out Pass? AI goes back to 3 uses a month and spotlight is turned off. (Test mode: no refund)',t_mem_cancelled:'Membership cancelled',pay_fail:'Couldn’t open checkout: ',pay_login:'Please sign in before paying',paid_rec:(a,n)=>`Paid NT$ ${a} · order ${n}`,pass_later:'Not now',t_joined:'You joined the Move-out Pass',
+  pass_join:p=>`Test payment ${p}`,pay_q:'Next is ECPay’s TEST checkout. No real money is charged.\n\nDo not enter your real card. Use the test card:\n4311-9522-2222-2222 · CVV 222',pass_test:'Test mode: no real charge. Don’t enter a real card.',pass_card:'Test card 4311-9522-2222-2222 · CVV 222 · any future expiry',t_paying:'Opening the ECPay checkout…',t_paid:'Payment done! Your Move-out Pass is active (test)',mem_cancel:'Cancel membership',mem_cancel_q:'Cancel your Move-out Pass? AI goes back to 3 uses a month and spotlight is turned off. (Test mode: no refund)',t_mem_cancelled:'Membership cancelled',pay_fail:'Couldn’t open checkout: ',pay_login:'Please sign in before paying',paid_rec:(a,n)=>`Paid NT$ ${a} · order ${n}`,pass_later:'Not now',t_joined:'You joined the Move-out Pass',
   mem_off:'Join the Move-out Pass',mem_off_sub:m=>`${m} / semester: unlimited AI, home spotlight, no fees`,mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: unlimited AI, home spotlight, no fees',
   fee_item:'Item',fee_buyer:'Buyer fee',fee_member:'Free for members',fee_total:'Total',fee_note:'Sellers pay no fee. Free items have no fee either.',fee_freeitem:'No fee on free items',
   def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
@@ -876,7 +876,7 @@ function memberSheet(){
     <svg style="position:absolute;right:-8px;bottom:-10px;opacity:.18" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${I.crown}"/></svg></div>
     <ul>${t.pass_li.map((x,i)=>`<li><i>${svg(ic[i],15,2.2)}</i><span><b>${x[0]}</b><span>${x[1]}</span></span></li>`).join('')}</ul>
     <button class="btn btn-main" data-act="join" style="height:52px;font-size:16px">${t.pass_join(passPrice().label)}</button>
-    <p style="margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--sub,#5b6b6a);text-align:center"><b>${t.pass_test}</b><br>${t.pass_card}</p>
+    <div style="margin:4px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4D6;border:1.5px dashed #E0A800;font-size:12.5px;line-height:1.55;color:#5A4500;text-align:center"><b style="display:block;font-size:13.5px">⚠️ ${t.pass_test}</b>${t.pass_card}</div>
     <button class="later" data-act="closesheet">${t.pass_later}</button>
   </div></div>`;
 }
@@ -1491,7 +1491,7 @@ app.addEventListener('click',e=>{
     case 'noop': return;
     case 'member': S.sheet='member';break;
     case 'closesheet': S.sheet=null;break;
-    case 'join': {if(!S.user){toast(t.pay_login);return;}if(S.paying)return;S.paying=true;toast(t.t_paying);const pp=passPrice();
+    case 'join': {if(!S.user){toast(t.pay_login);return;}if(S.paying)return;if(!confirm(t.pay_q))return;S.paying=true;toast(t.t_paying);const pp=passPrice();
       import('./js/pay.js?v=1').then(m=>m.start({amount:pp.price,itemName:`DormLoop 搬家週通行證${pp.early?'（早鳥）':''}`,uid:S.user.uid}))
         .catch(err=>{S.paying=false;toast(t.pay_fail+((err&&err.message)||err));});return;}
     case 'promoadd': if(!S.member){S.sheet='member';break;}S.tab='me';S.view=null;render();toast(t.t_promo_how);return;
