@@ -76,6 +76,9 @@ button{cursor:pointer}
 .drop button[aria-selected="true"]{background:var(--mint);font-weight:700}
 .drop small{font-size:12px;color:var(--muted)}
 .search{height:42px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:var(--soft);color:var(--muted)}
+.searchback{display:inline-flex;align-items:center;gap:4px;margin:14px 16px 0;min-height:36px;padding:0 12px 0 8px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:700}
+.fuzzynote{margin:0 16px 10px;font-size:13px;color:var(--muted)}
+#homeList{scroll-margin-top:0}
 .search input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;outline:none;color:var(--ink)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-bottom:1px solid var(--line)}
 .tabs button{height:44px;border:0;background:transparent;font-size:15px;color:var(--muted)}
@@ -572,7 +575,7 @@ zh:{
   promo:['AI 快速<br>上架','同棟面交<br>下樓就成交','學生會<br>退宿清倉'],
   cats_aria:'分類',cats:{all:'全部',tech:'3C 電子',fan:'小家電',books:'書籍文具',clothes:'衣物配件',cabinet:'收納櫃',bed:'寢具',beauty:'美妝保養',kitchen:'廚具餐具',lamp:'燈具',chair:'椅子',desk:'書桌',bath:'衛浴清潔',sports:'運動休閒',other:'其他'},
   f_cat_other:'自訂分類',f_cat_other_ph:'例如：樂器、植栽、寵物用品',
-  list_title:b=>`${b}的好物`,search_title:q=>`「${q}」的搜尋結果`,search_none:'找不到符合的商品。換個關鍵字，或把分類切回「全部」試試。',total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
+  list_title:b=>`${b}的好物`,search_title:q=>`「${q}」的搜尋結果`,search_back:'回首頁',search_fuzzy:'沒有完全符合的商品，你可能在找：',search_none:'找不到符合的商品。換個關鍵字，或把分類切回「全部」試試。',total:n=>`共 ${n} 件`,empty_home:'這裡還沒有商品。換個宿舍或分類看看，或成為第一個上架的人！',
   same_floor:' · 同樓層',save_add:'加入收藏',save_rm:'取消收藏',t_saved:'已加入收藏',t_unsaved:'已取消收藏',
   empty_saved:'還沒有收藏。<br>在首頁點商品右上角的愛心就能收藏。',
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
@@ -639,7 +642,7 @@ en:{
   promo:['AI quick<br>listing','Same-floor<br>pickup','Council<br>clearance'],
   cats_aria:'Categories',cats:{all:'All',tech:'Electronics',fan:'Appliances',books:'Books & Stationery',clothes:'Clothing',cabinet:'Storage',bed:'Bedding',beauty:'Beauty',kitchen:'Kitchen',lamp:'Lamps',chair:'Chairs',desk:'Desks',bath:'Bath & Cleaning',sports:'Sports',other:'Other'},
   f_cat_other:'Custom category',f_cat_other_ph:'e.g. instruments, plants, pet supplies',
-  list_title:b=>`Finds in ${b}`,search_title:q=>`Results for “${q}”`,search_none:'No matching items. Try another keyword, or switch the category back to All.',total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
+  list_title:b=>`Finds in ${b}`,search_title:q=>`Results for “${q}”`,search_back:'Back to home',search_fuzzy:'No exact matches. You might be looking for:',search_none:'No matching items. Try another keyword, or switch the category back to All.',total:n=>`${n} items`,empty_home:'Nothing here yet. Try another dorm or category.',
   same_floor:' · your floor',save_add:'Save',save_rm:'Unsave',t_saved:'Saved',t_unsaved:'Removed from saved',
   empty_saved:'Nothing saved yet.<br>Tap the heart on any item to save it.',
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
@@ -770,21 +773,67 @@ function subBar(title,dark){
   return `<header class="bar"><button class="icon-btn" data-act="back" aria-label="${T().back}">${svg(dark?I.close:I.back,22,2.2)}</button><h2 style="flex:1">${title}</h2><span style="width:44px"></span></header>`;
 }
 
-// 搜尋：品名、描述、分類（中英文都比對），空白分開的每個關鍵字都要符合
+/* ---------- 搜尋 ----------
+   比對品名、描述、分類、AI 關鍵字（中英文）；空白分開的每個關鍵字都要符合。
+   每個關鍵字會用同義詞表擴充，例如搜「髮圈」也找得到「髮繩」。 */
+const SYN=[
+  ['髮圈','髮繩','髮束','頭繩','髮帶','scrunchie','hair tie'],['髮夾','鯊魚夾','抓夾','髮飾','hair clip'],
+  ['離子夾','直髮夾','電棒','捲髮棒','整髮器'],['吹風機','風筒','hair dryer'],
+  ['電風扇','風扇','電扇','循環扇','立扇','桌扇','fan'],['電鍋','電子鍋','飯鍋','rice cooker'],
+  ['快煮壺','電熱水壺','熱水壺','煮水壺','kettle'],['小冰箱','冰箱','fridge'],['除濕機','除濕器','dehumidifier'],
+  ['電暖器','暖氣','暖爐','heater'],['微波爐','microwave'],['檯燈','台燈','桌燈','落地燈','床頭燈','lamp'],
+  ['延長線','插座','排插','power strip'],['充電器','充電頭','變壓器','快充','charger'],['行動電源','充電寶','power bank'],
+  ['筆電','筆記型電腦','電腦','laptop'],['平板','ipad','tablet'],['手機','iphone','phone'],
+  ['耳機','藍牙耳機','airpods','headphone','earphone'],['喇叭','音響','藍牙喇叭','speaker'],
+  ['螢幕','顯示器','monitor'],['滑鼠','mouse'],['鍵盤','keyboard'],
+  ['課本','教科書','原文書','參考書','textbook'],['筆記本','筆記','活頁','notebook'],
+  ['書桌','桌子','電腦桌','折疊桌','和室桌','床上桌','desk','table'],['椅子','辦公椅','電腦椅','凳子','chair','stool'],
+  ['懶骨頭','沙發','和室椅','bean bag','sofa'],['衣櫃','衣櫥','wardrobe'],['置物架','層架','架子','收納架','shelf'],
+  ['收納箱','收納盒','整理箱','置物箱','收納籃','storage box'],['衣架','曬衣架','掛勾','hanger'],
+  ['洗衣籃','髒衣籃','洗衣袋','laundry basket'],['床墊','睡墊','mattress'],['枕頭','pillow'],
+  ['棉被','被子','涼被','毯子','comforter','blanket'],['床包','床單','被套','sheet'],['床簾','床幔','遮光簾','窗簾','curtain'],
+  ['鍋子','平底鍋','湯鍋','pot','pan'],['碗','碗盤','盤子','餐具','bowl','plate'],['杯子','馬克杯','水杯','cup','mug'],
+  ['水壺','保溫瓶','保溫杯','水瓶','bottle'],['化妝品','彩妝','makeup','cosmetics'],['口紅','唇膏','唇釉','lipstick'],
+  ['保養品','乳液','化妝水','精華液','面霜','skincare'],['香水','perfume'],['鏡子','化妝鏡','mirror'],
+  ['外套','夾克','大衣','jacket','coat'],['衣服','上衣','t恤','襯衫','shirt'],['褲子','長褲','短褲','牛仔褲','pants','jeans'],
+  ['鞋子','球鞋','布鞋','運動鞋','靴子','shoes','sneakers'],['拖鞋','室內拖','slippers'],
+  ['包包','背包','書包','側背包','bag','backpack'],['雨傘','陽傘','折疊傘','umbrella'],
+  ['瑜珈墊','瑜伽墊','yoga mat'],['啞鈴','dumbbell'],['腳踏車','自行車','單車','bike','bicycle'],['安全帽','helmet'],
+  ['垃圾桶','垃圾筒','trash can'],['牙刷','電動牙刷','toothbrush']
+];
+const norm=x=>String(x||'').toLowerCase().replace(/臺/g,'台').replace(/\s+/g,' ');
+function expandWord(w){
+  const out=new Set([w]);
+  for(const g of SYN)if(g.some(x=>x===w||(w.length>=2&&x.includes(w))||(x.length>=2&&w.includes(x))))g.forEach(x=>out.add(x));
+  return [...out];
+}
+const hayOf=it=>{const n=it.name||{},d=it.desc||{};
+  return norm([n.zh,n.en,d.zh,d.en,it.catText,it.kw,L.zh.cats[it.cat],L.en.cats[it.cat]].filter(Boolean).join(' '));};
 function matchQ(it,q){
   if(!q)return true;
-  const n=it.name||{},d=it.desc||{};
-  const hay=[n.zh,n.en,d.zh,d.en,it.catText,L.zh.cats[it.cat],L.en.cats[it.cat]].filter(Boolean).join(' ').toLowerCase();
-  return q.split(/\s+/).every(w=>hay.includes(w));
+  const hay=hayOf(it);
+  return norm(q).split(' ').filter(Boolean).every(w=>expandWord(w).some(x=>hay.includes(x)));
+}
+// 完全找不到時用：每個關鍵字都有一半以上的字出現在商品裡，就算相似
+function fuzzyQ(it,q){
+  const hay=hayOf(it);let sum=0;const ws=norm(q).split(' ').filter(Boolean);if(!ws.length)return 0;
+  for(const w of ws){const cs=[...new Set(w.replace(/\p{P}/gu,''))];if(!cs.length)continue;
+    const hit=cs.filter(c=>hay.includes(c)).length/cs.length;if(hit<0.5)return 0;sum+=hit;}
+  return sum/ws.length;
 }
 function homeList(){
   const t=T();const q=S.query.trim().toLowerCase();
-  const list=items.filter(it=>it.status!=='sold'&&(!curBldg()||it.bldg===curBldg())&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?(it.views||0)>0:(it.sale||hasOff(it))))&&matchQ(it,q));
+  const base=items.filter(it=>it.status!=='sold'&&(!curBldg()||it.bldg===curBldg())&&(S.cat==='all'||it.cat===S.cat)&&(S.homeTab===0||(S.homeTab===1?(it.views||0)>0:(it.sale||hasOff(it)))));
+  let list=base.filter(it=>matchQ(it,q));
+  // 沒有完全符合的，就列出相似的商品
+  const fuzzy=!!q&&!list.length;
+  if(fuzzy)list=base.map(it=>[it,fuzzyQ(it,q)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   if(S.homeTab===1)list.sort((a,b)=>(b.views||0)-(a.views||0));
   if(!S.itemsLoaded&&S.user)return `<div class="sechead"><h3>${t.list_title(bldgLabel(curBldg()))}</h3><span></span></div><p class="empty">${S.itemsErr?t.items_err:t.loading_items}</p>`;
-  const head=`<div class="sechead"><h3>${q?esc(t.search_title(S.query.trim())):t.list_title(bldgLabel(curBldg()))}</h3><span>${t.total(list.length)}</span></div>`;
+  const back=q?`<button class="searchback" data-act="clearq">${svg(I.back,16,2.2)}${t.search_back}</button>`:'';
+  const head=back+`<div class="sechead"><h3>${q?esc(t.search_title(S.query.trim())):t.list_title(bldgLabel(curBldg()))}</h3><span>${t.total(list.length)}</span></div>`;
   if(!list.length) return head+`<p class="empty">${q?t.search_none:S.homeTab===1?t.hot_empty:t.empty_home}</p>`;
-  return head+`<div class="grid">${list.map((it,ri)=>`<article class="card">
+  return head+(fuzzy?`<p class="fuzzynote">${t.search_fuzzy}</p>`:'')+`<div class="grid">${list.map((it,ri)=>`<article class="card">
     <button class="open" data-act="open" data-id="${it.id}">
       <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span>${hasOff(it)?`<span class="offtag">${t.off_tag(it.off)}</span>`:""}${it.status==="reserved"?`<span class="mtag" style="top:auto;bottom:8px;background:var(--blue)">${t.reserved_tag}</span>`:(S.homeTab===1&&ri<3?`<span class="hotrank">${t.hot_rank(ri+1)}</span>`:"")}</span>
       <span class="meta"><span class="name">${esc(tx(it.name))}</span><span class="sub"><span>${loc(it)}</span>${it.cloud?`<span class="views">${svg(I.eye,13,2)}${it.views||0}</span>`:''}</span><span class="price">${priceHtml(it)}</span></span>
@@ -1119,7 +1168,7 @@ async function runBatchAI(){
     try{
       if(!window.DL_AI)throw new Error('not-loaded');
       const r=await window.DL_AI.analyze([b.photo]);const zh=S.lang==='zh';
-      Object.assign(b,{status:'ok',name:b.name||(zh?r.name_zh:r.name_en),nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',cond:r.condition||'used',price:b.price===''||b.price==null?r.price:b.price,descZh:r.desc_zh,descEn:r.desc_en,defects:(r.defects||[]).map(x=>({photo:0,x:x.x,y:x.y,zh:x.title_zh,en:x.title_en||x.title_zh,dz:x.detail_zh||'',de:x.detail_en||x.detail_zh||'',lv:x.level}))});
+      Object.assign(b,{status:'ok',name:b.name||(zh?r.name_zh:r.name_en),nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',kw:(r.keywords||[]).join(' '),cond:r.condition||'used',price:b.price===''||b.price==null?r.price:b.price,descZh:r.desc_zh,descEn:r.desc_en,defects:(r.defects||[]).map(x=>({photo:0,x:x.x,y:x.y,zh:x.title_zh,en:x.title_en||x.title_zh,dz:x.detail_zh||'',de:x.detail_en||x.detail_zh||'',lv:x.level}))});
       b.aiName=b.name;
     }catch(e){console.warn('[DormLoop] batch AI',e);b.status='fail';}
     if(S.view==='batch')refreshBatch();
@@ -1199,7 +1248,7 @@ const aiUsed=()=>S.aiUse.month===curMonth()?S.aiUse.count:0;
 const aiLeft=()=>S.member?Infinity:Math.max(0,FREE_AI-aiUsed());
 function countAI(n){if(S.member)return;const m=curMonth();S.aiUse={month:m,count:aiUsed()+(n||1)};
   if(window.DL_DB&&window.DL_DB.saveAIUsage)window.DL_DB.saveAIUsage(m,S.aiUse.count).catch(()=>{});}
-function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=10').catch(e=>{window.__aiP=null;throw e;}));}
+function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=11').catch(e=>{window.__aiP=null;throw e;}));}
 async function runAI(){
   const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;S.aiErrText='';render();
   try{
@@ -1208,7 +1257,7 @@ async function runAI(){
     const r=await window.DL_AI.analyze(pics);
     if(S.view!=='review'||!S.draft)return;
     const zh=S.lang==='zh';
-    S.draft={name:zh?r.name_zh:r.name_en,nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',cond:r.condition||'used',price:r.price,aiPrice:r.price,newPrice:r.new_price||0,brand:r.brand||'',desc:zh?r.desc_zh:r.desc_en,descZh:r.desc_zh,descEn:r.desc_en};
+    S.draft={name:zh?r.name_zh:r.name_en,nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',kw:(r.keywords||[]).join(' '),cond:r.condition||'used',price:r.price,aiPrice:r.price,newPrice:r.new_price||0,brand:r.brand||'',desc:zh?r.desc_zh:r.desc_en,descZh:r.desc_zh,descEn:r.desc_en};
     S.draft.aiName=S.draft.name;S.draft.aiDesc=S.draft.desc;
     S.aiDefs=r.defects||[];S.defOk=S.aiDefs.map(()=>1);countAI(1);
   }catch(e){console.warn('[DormLoop] AI error',e);S.aiFail=true;S.aiErrText=String((e&&(e.message||e.code))||'').replace(/^AI:\s*/,'').slice(0,140);toast(e&&e.message==='not-loaded'?T().ai_unavail:aiErrMsg(e));}
@@ -1319,7 +1368,7 @@ window.addEventListener('dl-items',e=>{
   if(error){S.itemsErr=true;toast(dbErr(error));render();return;}
   S.itemsLoaded=!!(e.detail&&e.detail.live);S.itemsErr=false;
   for(let i=items.length-1;i>=0;i--)if(items[i].cloud)items.splice(i,1);
-  const conv=(list||[]).filter(x=>x.status!=='removed').map(x=>({id:x.id,cloud:true,name:x.name||{zh:'',en:''},price:x.price||0,cond:x.cond||'used',b:x.b??1,cat:CATKEYS.includes(x.cat)?x.cat:'other',catText:x.catText||'',hot:0,sale:0,
+  const conv=(list||[]).filter(x=>x.status!=='removed').map(x=>({id:x.id,cloud:true,name:x.name||{zh:'',en:''},price:x.price||0,cond:x.cond||'used',b:x.b??1,cat:CATKEYS.includes(x.cat)?x.cat:'other',catText:x.catText||'',kw:x.kw||'',hot:0,sale:0,
     seller:{zh:x.sellerName||'',en:x.sellerName||''},sellerUid:x.sellerUid,status:x.status||'active',views:(typeof x.views==='number')?x.views:0,bldg:x.bldg||'',dorm:x.dorm||'',promo:(typeof x.promo==='number')?x.promo:null,off:(typeof x.off==='number')?x.off:null,desc:x.desc||{zh:'',en:''},defects:x.defects||[],thumb:x.thumb||'',photos:photoCache[x.id]||null}));
   items.unshift(...conv);
   S.mine=S.mine.filter(m=>typeof m.id!=='string');
@@ -1389,8 +1438,6 @@ function render(){
   document.documentElement.lang=t.html;
   const key=S.view||S.tab;
   const prev=app.querySelector('.scroll');const keep=(key===lastKey&&prev)?prev.scrollTop:0;
-  // 分類列是橫向捲動的，重畫後留在原本的位置，不要跳回第一個
-  const pc=app.querySelector('.chips');const keepX=(key===lastKey&&pc)?pc.scrollLeft:0;
   let html;
   if(S.view==='login') html=login();
   else if(S.view==='detail'&&!byId(S.itemId)){S.view=null;S.tab='home';return render();}
@@ -1409,7 +1456,8 @@ function render(){
   }
   app.innerHTML=html+(S.sheet==='member'?memberSheet():'')+(S.scan?scanOverlay():'')+(S.viewer&&S.view==='detail'?viewerOverlay():'')+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
-  const ch=app.querySelector('.chips');if(ch)ch.scrollLeft=keepX;
+  // 分類列是橫向捲動的，重畫或從商品頁回來都留在原本的位置，不要跳回第一個
+  const ch=app.querySelector('.chips');if(ch)ch.scrollLeft=S.chipsX||0;
   lastKey=key;
   syncCam();
   syncScan();
@@ -1438,7 +1486,13 @@ app.addEventListener('click',e=>{
     case 'drop': S.drop=!S.drop;break;
     case 'bld': S.bldg=id||'';break;
     case 'htab': S.homeTab=+id;break;
-    case 'cat': S.cat=id;break;
+    case 'cat': {S.cat=id;
+      // 只更新按鈕和商品列表，不重畫整頁，分類列就不會跳回最前面
+      if(!S.view&&S.tab==='home'&&!document.querySelector('.drop')){
+        document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+        const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();return;}
+      break;}
+    case 'clearq': if(history.state&&history.state.dlSearch)history.back();else clearSearch();return;
     case 'samefloor': S.bldg=S.dorm.bld||'';S.cat='all';S.homeTab=0;render();toast(t.t_same);return;
     case 'salepromo': S.bldg='';S.cat='all';S.homeTab=2;render();toast(t.t_sale);return;
     case 'open': {S.view='detail';S.galIdx=0;S.viewer=false;S.itemId=pid(id);S.slot=0;S.method='dorm';lastKey='';const it=byId(S.itemId);countView(it);
@@ -1461,7 +1515,7 @@ app.addEventListener('click',e=>{
       (async()=>{const list=S.batchItems.slice();let ok=0;
         for(let i=0;i<list.length;i++){const b=list[i];S.batchBusy=T().batch_pubbing(i+1,list.length);render();
           const nm=(b.name||'').trim()||T().untitled;const same=b.aiName&&nm===b.aiName&&b.nameZh;
-          try{await window.DL_DB.publish({name:same?{zh:b.nameZh,en:b.nameEn||b.nameZh}:{zh:nm,en:nm},desc:{zh:b.descZh||'',en:b.descEn||''},price:parseInt(b.price,10)||0,cond:b.cond,cat:b.cat,catText:b.cat==='other'?(b.catText||'').trim():'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:b.defects||[]},[b.photo]);ok++;}
+          try{await window.DL_DB.publish({name:same?{zh:b.nameZh,en:b.nameEn||b.nameZh}:{zh:nm,en:nm},desc:{zh:b.descZh||'',en:b.descEn||''},price:parseInt(b.price,10)||0,cond:b.cond,cat:b.cat,catText:b.cat==='other'?(b.catText||'').trim():'',kw:b.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:b.defects||[]},[b.photo]);ok++;}
           catch(err){console.warn('[DormLoop] batch publish',err);toast(T().t_pub_fail+dbErr(err));break;}}
         S.batchBusy='';S.batchItems=S.batchItems.slice(ok);
         if(!S.batchItems.length){S.view=null;S.tab='me';S.batch=false;}
@@ -1541,10 +1595,21 @@ app.addEventListener('input',e=>{
   if(e.target.id==='login-email'){S.email=e.target.value;if(S.emailErr){S.emailErr=false;const er=document.getElementById('login-err');if(er)er.remove();e.target.setAttribute('aria-invalid','false');}}
   if(S.draft){ if(e.target.id==='f-catx')S.draft.catText=e.target.value; if(e.target.id==='f-name')S.draft.name=e.target.value; if(e.target.id==='f-price')S.draft.price=e.target.value; if(e.target.id==='f-desc')S.draft.desc=e.target.value; }
 });
+app.addEventListener('scroll',e=>{const c=e.target;if(c.classList&&c.classList.contains('chips'))S.chipsX=c.scrollLeft;},true);
+// 搜尋結果「回首頁」：清掉關鍵字，回到首頁最上面
+function clearSearch(){
+  S.query='';const q=document.getElementById('q');if(q)q.value='';
+  const box=document.getElementById('homeList');if(box)box.innerHTML=homeList();
+  const sc=app.querySelector('.scroll');if(sc)sc.scrollTo({top:0,behavior:'smooth'});
+}
+// 手機的返回鍵／返回手勢也能離開搜尋結果
+window.addEventListener('popstate',()=>{if(S.query&&!S.view&&S.tab==='home')clearSearch();});
 // 搜尋按 Enter（手機鍵盤的「搜尋」）：收起鍵盤，捲到搜尋結果
 app.addEventListener('keydown',e=>{
   if(e.target.id!=='q'||e.key!=='Enter'||e.isComposing)return;
   e.preventDefault();e.target.blur();
+  if(!S.query.trim())return;
+  if(!(history.state&&history.state.dlSearch))history.pushState({dlSearch:1},'');
   const box=document.getElementById('homeList');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});
 });
 app.addEventListener('change',e=>{
@@ -1590,7 +1655,7 @@ app.addEventListener('submit',e=>{
   const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:nm,price,cond:d.cond,b:1,cat:d.cat,catText:d.cat==='other'?(d.catText||'').trim():'',hot:0,sale:0,seller:S.user?{zh:S.user.name,en:S.user.name}:{zh:'申惟旻',en:'Wei-Min'},defects:curDefs().filter((x,i)=>S.defOk[i]),desc:ds};
   if(S.user&&window.DL_DB){
     S.draft=null;S.view=null;S.tab='me';render();toast(t.t_uploading);
-    window.DL_DB.publish({name:it.name,desc:it.desc,price:it.price,cond:it.cond,cat:it.cat,catText:it.catText,b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:it.defects||[]},it.photos)
+    window.DL_DB.publish({name:it.name,desc:it.desc,price:it.price,cond:it.cond,cat:it.cat,catText:it.catText,kw:d.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:it.defects||[]},it.photos)
       .then(()=>toast(T().t_published)).catch(err=>{console.warn('[DormLoop] publish',err);toast(T().t_pub_fail+dbErr(err));});
     return;
   }
@@ -1634,7 +1699,7 @@ render();
 })();
 </script>
 <script type="module" src="js/firebase-auth.js?v=7"></script>
-<script type="module" src="js/db.js?v=17"></script>
+<script type="module" src="js/db.js?v=18"></script>
 <script type="module" src="js/orders.js?v=12"></script>
 </body>
 </html>
