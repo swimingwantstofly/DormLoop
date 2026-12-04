@@ -187,7 +187,9 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if isNccu() && request.auth.uid == uid;
       allow create, update: if isNccu() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nickname', 'member', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'updatedAt'])
+        && (!('aiMonth' in request.resource.data) || (request.resource.data.aiMonth is string && request.resource.data.aiMonth.size() <= 7))
+        && (!('aiCount' in request.resource.data) || (request.resource.data.aiCount is int && request.resource.data.aiCount >= 0))
         && (!('nickname' in request.resource.data) || (request.resource.data.nickname is string
             && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 20))
         && (!('member' in request.resource.data) || request.resource.data.member is bool)

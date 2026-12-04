@@ -95,6 +95,7 @@ async function loadNick(u) {
     const s = await getDoc(doc(db, "users", u.uid));
     const data = s.exists() ? s.data() : {};
     window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
+    window.dispatchEvent(new CustomEvent("dl-ai-usage", { detail: { month: data.aiMonth || "", count: data.aiCount || 0 } }));
     const nick = data.nickname || "";
     if (!nick) return;
     // 讓上架、預約時用的名字（帳號顯示名稱）也是暱稱
@@ -126,6 +127,12 @@ async function setMember(on) {
   if (!u) return;
   await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
 }
+/* ---------- 免費用戶每月 AI 次數 ---------- */
+async function saveAIUsage(month, count) {
+  const u = auth.currentUser;
+  if (!u) return;
+  await setDoc(doc(db, "users", u.uid), { aiMonth: month, aiCount: count, updatedAt: serverTimestamp() }, { merge: true });
+}
 /* ---------- 會員專屬：把商品放上首頁推薦位 ---------- */
 async function setPromo(id, on) {
   if (!auth.currentUser) return;
@@ -142,5 +149,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage };
 window.dispatchEvent(new Event("dl-db-ready"));
