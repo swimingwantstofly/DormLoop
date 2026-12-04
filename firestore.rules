@@ -22,7 +22,9 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText','views'])
+        // 觀看次數
+        && (!('views' in d) || (d.views is int && d.views >= 0))
         // 宿舍棟別和樓層（不會有房號）
         && (!('bldg' in d) || (d.bldg is string && d.bldg.size() <= 20))
         && (!('dorm' in d) || (d.dorm is string && d.dorm.size() <= 30))
@@ -64,7 +66,14 @@ service cloud.firestore {
         // 放上（或改）推薦位只有會員可以；取消推薦或推薦沒變就不限
         && (request.resource.data.get('promo', null) == resource.data.get('promo', null)
             || !('promo' in request.resource.data)
-            || isMember());
+            || isMember())
+        // 賣家不能自己灌觀看次數
+        && request.resource.data.get('views', 0) == resource.data.get('views', 0);
+      // 其他政大學生看商品：只能把觀看次數 +1，其他欄位都不能動
+      allow update: if isNccu()
+        && resource.data.sellerUid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+        && request.resource.data.views == resource.data.get('views', 0) + 1;
       // 只能下架（刪除）自己的商品
       allow delete: if isOwner();
     }

@@ -4,7 +4,7 @@ import { app } from "./firebase-app.js?v=7";
 import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc, deleteField,
-  query, orderBy, limit, serverTimestamp, writeBatch, where, getDocs
+  query, orderBy, limit, serverTimestamp, writeBatch, where, getDocs, increment
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const db = getFirestore(app);
@@ -152,6 +152,11 @@ async function setDorm(bld) {
     await batch.commit();
   }
 }
+/* ---------- 觀看次數：別人點進商品頁就 +1 ---------- */
+async function addView(id) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { views: increment(1) });
+}
 /* ---------- 收藏（存在雲端，換手機也在）---------- */
 async function setSaved(ids) {
   const u = auth.currentUser;
@@ -180,5 +185,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView };
 window.dispatchEvent(new Event("dl-db-ready"));
