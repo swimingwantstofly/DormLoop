@@ -22,7 +22,10 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm'])
+        // 宿舍棟別和樓層（不會有房號）
+        && (!('bldg' in d) || (d.bldg is string && d.bldg.size() <= 20))
+        && (!('dorm' in d) || (d.dorm is string && d.dorm.size() <= 30))
         // 首頁推薦位（會員專屬）：放上去的時間
         && (!('promo' in d) || d.promo is int)
         // 退宿出清折扣：0～1 之間（0.8 = 8 折、0 = 免費）
@@ -183,11 +186,13 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // ---------- 使用者資料（暱稱、是否為會員）：只有自己能讀寫 ----------
+    // ---------- 使用者資料（暱稱、宿舍、會員、AI 次數）：只有自己能讀寫 ----------
     match /users/{uid} {
       allow read: if isNccu() && request.auth.uid == uid;
       allow create, update: if isNccu() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'dormBld', 'dormFloor', 'updatedAt'])
+        && (!('dormBld' in request.resource.data) || (request.resource.data.dormBld is string && request.resource.data.dormBld.size() <= 20))
+        && (!('dormFloor' in request.resource.data) || (request.resource.data.dormFloor is int && request.resource.data.dormFloor >= 1 && request.resource.data.dormFloor <= 30))
         && (!('aiMonth' in request.resource.data) || (request.resource.data.aiMonth is string && request.resource.data.aiMonth.size() <= 7))
         && (!('aiCount' in request.resource.data) || (request.resource.data.aiCount is int && request.resource.data.aiCount >= 0))
         && (!('nickname' in request.resource.data) || (request.resource.data.nickname is string

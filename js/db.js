@@ -44,7 +44,9 @@ async function publish(item, photos) {
     name: { zh: String(item.name.zh || "").slice(0, 60), en: String(item.name.en || item.name.zh || "").slice(0, 60) },
     desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
     price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))), cond: item.cond, cat: item.cat,
-    b: Math.round(Number(item.b) || 0), defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,
+    b: Math.round(Number(item.b) || 0),
+    bldg: String(item.bldg || "").slice(0, 20), dorm: String(item.dorm || "").slice(0, 30),
+    defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,
     sellerUid: u.uid, sellerName: String(u.displayName || u.email.split("@")[0]).slice(0, 60),
     status: "active", createdAt: serverTimestamp()
   });
@@ -95,13 +97,17 @@ async function loadNick(u) {
     const s = await getDoc(doc(db, "users", u.uid));
     const data = s.exists() ? s.data() : {};
     window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
+    window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: data.dormBld || "", floor: data.dormFloor || 0 } }));
     window.dispatchEvent(new CustomEvent("dl-ai-usage", { detail: { month: data.aiMonth || "", count: data.aiCount || 0 } }));
     const nick = data.nickname || "";
     if (!nick) return;
     // 讓上架、預約時用的名字（帳號顯示名稱）也是暱稱
     if (u.displayName !== nick) await updateProfile(u, { displayName: nick });
     emitNick(nick);
-  } catch (err) { console.warn("[DormLoop] nickname", err); }
+  } catch (err) {
+    console.warn("[DormLoop] nickname", err);
+    window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: "", floor: 0, error: true } }));
+  }
 }
 async function setNick(name) {
   const u = auth.currentUser;
@@ -127,6 +133,21 @@ async function setMember(on) {
   if (!u) return;
   await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
 }
+/* ---------- 我的宿舍（只存棟別和樓層，不存房號）---------- */
+async function setDorm(bld, floor) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  const b = String(bld || "").trim().slice(0, 20), f = Math.max(1, Math.min(30, Math.round(Number(floor) || 1)));
+  await setDoc(doc(db, "users", u.uid), { dormBld: b, dormFloor: f, updatedAt: serverTimestamp() }, { merge: true });
+  // 還沒賣掉的商品，宿舍也一起換
+  const mine = await getDocs(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(200)));
+  const act = mine.docs.filter(d => (d.data().status || "active") !== "sold");
+  if (act.length) {
+    const batch = writeBatch(db);
+    act.forEach(d => batch.update(d.ref, { bldg: b, dorm: b + " " + f + "F" }));
+    await batch.commit();
+  }
+}
 /* ---------- 免費用戶每月 AI 次數 ---------- */
 async function saveAIUsage(month, count) {
   const u = auth.currentUser;
@@ -149,5 +170,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm };
 window.dispatchEvent(new Event("dl-db-ready"));
