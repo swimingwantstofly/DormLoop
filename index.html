@@ -1068,9 +1068,6 @@ function login(){
       <h2>${t.login_h}</h2>
       <p class="lead">${t.login_sub}</p>
       <button type="button" class="gbtn" data-act="glogin">${svg(cap,22,2)}${t.g_btn}</button>
-      <div class="or">${t.or}</div>
-      <div class="emailrow"><label for="login-email" class="sr">${t.email_label}</label><input id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="${t.email_ph}" value="${esc(S.email||'')}" aria-invalid="${!!S.emailErr}" aria-describedby="login-err"><button type="submit">${t.email_btn}</button></div>
-      ${S.emailErr?`<p class="lerr" id="login-err" role="alert">${t.email_err}</p>`:''}
       ${IN_APP?`<div class="inapp" role="alert"><b>${t.inapp_h}</b>${t.inapp_p}<br><button type="button" data-act="copylink">${t.inapp_copy}</button></div>`:''}
       ${S.loginErr?`<p class="lerr2" role="alert">${esc(S.loginErr)}</p>`:''}
       <p class="fine">${t.fine}</p>
