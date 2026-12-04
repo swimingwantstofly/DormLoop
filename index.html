@@ -457,6 +457,12 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ndot{position:absolute;top:8px;left:calc(50% + 6px);width:9px;height:9px;border-radius:50%;background:#E0475F;box-shadow:0 0 0 2px var(--card)}
 .tdot{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:#E0475F}
 .thread.unread .top>span{font-weight:900}
+.nickbtn{border:0;background:var(--soft);color:var(--ink-2);border-radius:999px;font-size:12px;font-weight:700;min-height:28px;padding:0 10px;margin-left:8px;vertical-align:2px}
+.nickrow{display:flex;gap:6px;align-items:center}
+.nickrow input{flex:1;min-width:0;height:38px;border:1.5px solid var(--chip);border-radius:10px;padding:0 10px;font:inherit;font-size:15px}
+.nickrow button{height:38px;border:0;border-radius:10px;font-weight:700;font-size:13px;padding:0 12px}
+.nickrow .ok{background:var(--teal-deep);color:#fff}
+.nickrow .no{background:var(--soft);color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -504,7 +510,7 @@ zh:{
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
   cd_label:'距離退宿還有',cd_time:'2 天 14 小時',cd_bundled:'打包 8 折進行中，已推播給同棟同學',cd_unsold:n=>`還有 ${n} 件未售出`,
   bundle_on:'打包 8 折進行中 ✓（點擊取消）',bundle_off:'一鍵打包 8 折出清',
-  my_listings:'我的上架',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
+  my_listings:'我的上架',nick_edit:'改暱稱',nick_ph:'輸入暱稱（最多 20 字）',nick_save:'儲存',nick_cancel:'取消',t_nick:'已更新暱稱',nick_empty:'暱稱不能空白',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
   deal_none:'選擇退宿出清方式',deal_opts:[['0.8','8 折出清'],['0.5','5 折出清'],['0','免費送出'],['storage','尋找寄放地點']],suggest:'剩不到 3 天，建議全部 5 折',suggest_btn:'套用',tag_suggest:'建議',deal_cancel:'取消優惠',
   deal_on:{'0.8':'8 折出清中','0.5':'5 折出清中','0':'免費送出中','storage':'尋找寄放地點'},deal_hint:n=>`點左邊的圓圈選擇要打折的商品（已選 ${n} 件）`,off_tag:r=>r===0?'免費':`${Math.round(r*10)} 折`,cd_deal:l=>`${l}，已推播給同棟同學`,
   t_deal:l=>`已推播「${l}」給男七舍的同學`,free:'免費',
@@ -570,7 +576,7 @@ en:{
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
   cd_label:'Move-out in',cd_time:'2 days 14 hrs',cd_bundled:'Bundle deal is live and sent to your building',cd_unsold:n=>`${n} items still unsold`,
   bundle_on:'Bundle 20% off is on ✓ (tap to cancel)',bundle_off:'Bundle everything at 20% off',
-  my_listings:'My listings',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
+  my_listings:'My listings',nick_edit:'Edit name',nick_ph:'Nickname (up to 20 characters)',nick_save:'Save',nick_cancel:'Cancel',t_nick:'Nickname updated',nick_empty:'Nickname can’t be empty',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
   deal_none:'Choose a move-out deal',deal_opts:[['0.8','20% off'],['0.5','50% off'],['0','Give away free'],['storage','Find a storage spot']],suggest:'Under 3 days left: we suggest 50% off',suggest_btn:'Apply',tag_suggest:'Suggested',deal_cancel:'Cancel deal',
   deal_on:{'0.8':'20% off','0.5':'50% off','0':'Giving away free','storage':'Find a storage spot'},deal_hint:n=>`Tap the circles to choose which items get the deal (${n} selected)`,off_tag:r=>r===0?'Free':`${Math.round((1-r)*100)}% off`,cd_deal:l=>`${l}, sent to your building`,
   t_deal:l=>`“${l}” sent to Boys’ Dorm 7`,free:'Free',
@@ -908,7 +914,7 @@ function me(){
   const storage=S.deal==='storage'?`<div class="storage"><b style="font-size:14px">${t.storage_title}</b><span class="sub" style="font-size:13px">${t.storage_note}</span>
     ${t.storage_spots.map((sp,i)=>`<div class="spot"><span class="col"><span class="name">${sp[0]}</span><span class="sub">${sp[1]}</span></span><button data-act="storebook" data-id="${i}">${t.storage_btn}</button></div>`).join('')}</div>`:'';
   return `<div class="pad">
-    <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col"><b>${S.user?esc(S.user.name):t.me_name}</b><span class="sub" style="font-size:13px">${t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
+    <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
     ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}</span></span></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub}</span></span></button>`}
     <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${(cur&&S.deal!=='storage')?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
@@ -1099,6 +1105,8 @@ window.addEventListener('dl-auth',e=>{
 setTimeout(()=>{if(!S.authReady){S.authReady=true;render();}},5000);
 /* ---------- 我給過的評分 ---------- */
 window.addEventListener('dl-myreviews',e=>{const m={};((e.detail&&e.detail.list)||[]).forEach(r=>{m[r.orderId]={stars:r.stars,comment:r.comment||''};});S.myRev=m;if(S.view==='chat')refreshChat();});
+/* ---------- 暱稱 ---------- */
+window.addEventListener('dl-nick',e=>{const n=e.detail&&e.detail.name;if(!n||!S.user)return;S.user.name=n;if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat')render();});
 /* ---------- 預約與私訊同步 ---------- */
 window.addEventListener('dl-orders',e=>{
   const {list,error}=e.detail||{};
@@ -1250,6 +1258,8 @@ app.addEventListener('click',e=>{
       if(S.view==='chat'){stopScan();if(window.DL_ORD)window.DL_ORD.closeChat();S.view=null;S.tab='msg';break;}
       S.view=(S.view==='review')?'sell':null;break;
     case 'chat': openChat(id);return;
+    case 'nickedit': S.nickEdit=true;S.nickDraft=null;render();{const el=document.getElementById('nick-input');if(el){el.focus();el.select();}}return;
+    case 'nickcancel': S.nickEdit=false;break;
     case 'viewer': S.galIdx=+id;S.viewer=true;break;
     case 'viewerclose': S.viewer=false;break;
     case 'edit': {const it=byId(id);if(!it||!it.cloud)return;S.editId=it.id;S.editFrom=S.view==='detail'?'detail':'me';
@@ -1307,6 +1317,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   if(S.edit&&S.view==='edit'){if(e.target.id==='e-name'){S.edit.name=e.target.value;return;}if(e.target.id==='e-price'){S.edit.price=e.target.value;return;}if(e.target.id==='e-desc'){S.edit.desc=e.target.value;return;}}
+  if(e.target.id==='nick-input'){S.nickDraft=e.target.value;return;}
   if(e.target.id==='chat-input'){S.chatDraft=e.target.value;return;}
   if(e.target.id==='rate-comment'){const oid=S.orderId;if(S.rateDraft.orderId!==oid)S.rateDraft={orderId:oid,stars:0,comment:''};S.rateDraft.comment=e.target.value;return;}
   if(e.target.id==='code-input'){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);S.codeInput=e.target.value;return;}
@@ -1325,6 +1336,10 @@ app.addEventListener('change',e=>{
 });
 app.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='nickForm'){const el=document.getElementById('nick-input');const v=(el?el.value:'').trim();
+    if(!v){toast(T().nick_empty);return;}if(!window.DL_DB||!window.DL_DB.setNick)return;
+    const old=S.user.name;S.user.name=v;S.nickEdit=false;render();
+    window.DL_DB.setNick(v).then(()=>toast(T().t_nick)).catch(err=>{S.user.name=old;render();toast(T().ord_err+dbErr(err));});return;}
   if(e.target.id==='editForm'){const d=S.edit,it=byId(S.editId);if(!d||!it||!window.DL_DB)return;
     const nm=d.name.trim()||T().untitled,ds=(d.desc||'').trim();
     // 只改中文或英文其中一種時，另一種語言也一起換成新的內容
@@ -1386,7 +1401,7 @@ render();
 })();
 </script>
 <script type="module" src="js/firebase-auth.js?v=7"></script>
-<script type="module" src="js/db.js?v=11"></script>
+<script type="module" src="js/db.js?v=12"></script>
 <script type="module" src="js/orders.js?v=12"></script>
 </body>
 </html>

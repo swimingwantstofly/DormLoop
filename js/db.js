@@ -1,10 +1,10 @@
 // DormLoop — 商品存到雲端（Cloud Firestore）
 // 照片先壓縮，直接存在 Firestore（不用 Cloud Storage，所以不用升級付費方案）
 import { app } from "./firebase-app.js?v=7";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc, deleteField,
-  query, orderBy, limit, serverTimestamp, writeBatch
+  query, orderBy, limit, serverTimestamp, writeBatch, where, getDocs
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const db = getFirestore(app);
@@ -88,14 +88,45 @@ let stop = null;
 function emit(list, error) {
   window.dispatchEvent(new CustomEvent("dl-items", { detail: { list, error } }));
 }
+/* ---------- 暱稱 ---------- */
+function emitNick(name) { window.dispatchEvent(new CustomEvent("dl-nick", { detail: { name } })); }
+async function loadNick(u) {
+  try {
+    const s = await getDoc(doc(db, "users", u.uid));
+    const nick = s.exists() ? s.data().nickname : "";
+    if (!nick) return;
+    // 讓上架、預約時用的名字（帳號顯示名稱）也是暱稱
+    if (u.displayName !== nick) await updateProfile(u, { displayName: nick });
+    emitNick(nick);
+  } catch (err) { console.warn("[DormLoop] nickname", err); }
+}
+async function setNick(name) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  const nick = String(name || "").trim().slice(0, 20);
+  if (!nick) { const e = new Error("empty"); e.code = "dl/empty"; throw e; }
+  await setDoc(doc(db, "users", u.uid), { nickname: nick, updatedAt: serverTimestamp() });
+  await updateProfile(u, { displayName: nick });
+  // 已經上架的商品，賣家名字也一起換
+  const mine = await getDocs(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(200)));
+  if (!mine.empty) {
+    const batch = writeBatch(db);
+    mine.docs.forEach(d => batch.update(d.ref, { sellerName: nick }));
+    await batch.commit();
+  }
+  emitNick(nick);
+  return nick;
+}
+
 onAuthStateChanged(auth, (u) => {
   if (stop) { stop(); stop = null; }
   if (!u) { emit([], null); return; }
+  loadNick(u);
   const q = query(collection(db, "items"), orderBy("createdAt", "desc"), limit(200));
   stop = onSnapshot(q, (snap) => {
     emit(snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })), null);
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick };
 window.dispatchEvent(new Event("dl-db-ready"));

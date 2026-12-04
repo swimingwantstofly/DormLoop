@@ -171,6 +171,17 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---------- 使用者暱稱：只有自己能讀寫 ----------
+    match /users/{uid} {
+      allow read: if isNccu() && request.auth.uid == uid;
+      allow create, update: if isNccu() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'updatedAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 20
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     // 其他所有路徑：一律禁止
     match /{document=**} {
       allow read, write: if false;
