@@ -3,7 +3,7 @@
 import { app } from "./firebase-app.js?v=6";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc,
+  getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc, deleteField,
   query, orderBy, limit, serverTimestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
@@ -65,6 +65,12 @@ async function update(id, item) {
   });
 }
 
+/* 退宿出清折扣：off = 0.8（8 折）、0.5（5 折）、0（免費）；null = 取消折扣 */
+async function setOff(id, off) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { off: (typeof off === "number") ? off : deleteField() });
+}
+
 async function getPhotos(id) {
   const s = await getDoc(doc(db, "itemPhotos", id));
   return s.exists() ? (s.data().photos || []) : [];
@@ -91,5 +97,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, update, getPhotos, remove };
+window.DL_DB = { publish, update, setOff, getPhotos, remove };
 window.dispatchEvent(new Event("dl-db-ready"));

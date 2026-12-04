@@ -17,7 +17,9 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off'])
+        // 退宿出清折扣：0～1 之間（0.8 = 8 折、0 = 免費）
+        && (!('off' in d) || (d.off is number && d.off >= 0 && d.off <= 1))
         && d.name is map && d.name.zh is string
         && d.name.zh.size() > 0 && d.name.zh.size() <= 60
         && d.desc is map
