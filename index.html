@@ -1157,7 +1157,7 @@ const aiUsed=()=>S.aiUse.month===curMonth()?S.aiUse.count:0;
 const aiLeft=()=>S.member?Infinity:Math.max(0,FREE_AI-aiUsed());
 function countAI(n){if(S.member)return;const m=curMonth();S.aiUse={month:m,count:aiUsed()+(n||1)};
   if(window.DL_DB&&window.DL_DB.saveAIUsage)window.DL_DB.saveAIUsage(m,S.aiUse.count).catch(()=>{});}
-function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=8').catch(e=>{window.__aiP=null;throw e;}));}
+function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=9').catch(e=>{window.__aiP=null;throw e;}));}
 async function runAI(){
   const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;S.aiErrText='';render();
   try{
