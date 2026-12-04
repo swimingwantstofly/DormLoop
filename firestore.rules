@@ -36,7 +36,8 @@ service cloud.firestore {
         && d.price is int && d.price >= 0 && d.price <= 100000
         && d.cond in ['new', 'used', 'worn']
         && d.cat in ['desk', 'chair', 'cabinet', 'bed', 'lamp', 'fan', 'tech', 'books',
-                     'clothes', 'kitchen', 'bath', 'sports', 'basket', 'other']
+                     'clothes', 'kitchen', 'bath', 'sports', 'beauty', 'other',
+                     'basket']  // basket（生活雜貨）已停用，留著讓舊商品還能改價、下架
         // 分類選「其他」時，使用者自己打的分類名稱（最多 20 字）
         && (!('catText' in d) || (d.catText is string && d.catText.size() <= 20))
         && d.b is int

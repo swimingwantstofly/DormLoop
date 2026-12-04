@@ -5,13 +5,13 @@ import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from "https://www.
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
-const CATS = ["desk", "chair", "cabinet", "bed", "lamp", "fan", "tech", "books", "clothes", "kitchen", "bath", "sports", "basket", "other"];
+const CATS = ["tech", "fan", "books", "clothes", "cabinet", "bed", "beauty", "kitchen", "lamp", "chair", "desk", "bath", "sports", "other"];
 
 const schema = Schema.object({
   properties: {
     name_zh: Schema.string({ description: "繁體中文品名，簡短，例如「木製三層收納櫃」" }),
     name_en: Schema.string({ description: "English item name, short" }),
-    category: Schema.enumString({ enum: CATS, description: "desk=書桌/桌子, chair=椅子, cabinet=收納櫃/層架, bed=寢具/床墊/枕頭, lamp=燈具, fan=小家電（電風扇、吹風機、電鍋等）, tech=3C 電子（耳機、螢幕、鍵盤、充電器等）, books=書籍文具, clothes=衣物配件（衣服、鞋、包包）, kitchen=廚具餐具, bath=衛浴清潔（衣架、洗衣籃、清潔用品）, sports=運動休閒, basket=其他生活雜貨, other=以上都不適合" }),
+    category: Schema.enumString({ enum: CATS, description: "desk=書桌/桌子, chair=椅子, cabinet=收納櫃/層架, bed=寢具/床墊/枕頭, lamp=燈具, fan=小家電（電風扇、吹風機、電鍋等）, tech=3C 電子（耳機、螢幕、鍵盤、充電器等）, books=書籍文具, clothes=衣物配件（衣服、鞋、包包）, kitchen=廚具餐具, bath=衛浴清潔（衣架、洗衣籃、清潔用品）, sports=運動休閒, beauty=美妝保養（化妝品、保養品、香水、美髮美甲工具、鏡子）, other=以上都不適合" }),
     cat_other: Schema.string({ description: "只有 category 是 other 時才填：繁體中文 2～6 字的分類名稱，例如「樂器」；其他情況給空字串" }),
     condition: Schema.enumString({ enum: ["new", "used", "worn"], description: "new=近全新, used=輕微使用, worn=有小瑕疵" }),
     price: Schema.integer({ description: "建議售價，新台幣整數" }),
@@ -50,7 +50,7 @@ const PROMPT = `你是政大宿舍二手家具平台 DormLoop 的上架小幫手
 - 分類依「用途」判斷，對照下面清單：
   desk：書桌、桌子、折疊桌、和室桌、床上桌
   chair：椅子、辦公椅、凳子、懶骨頭
-  cabinet：收納櫃、衣櫃、書櫃、抽屜櫃、置物架、層架、鞋櫃
+  cabinet：收納櫃、衣櫃、書櫃、抽屜櫃、置物架、層架、鞋櫃、收納盒、收納籃
   bed：床墊、枕頭、棉被、床包、床架
   lamp：檯燈、落地燈、床頭燈
   fan：小家電，例如電風扇、電暖器、吹風機、電鍋、快煮壺、微波爐、小冰箱、除濕機
@@ -60,8 +60,8 @@ const PROMPT = `你是政大宿舍二手家具平台 DormLoop 的上架小幫手
   kitchen：鍋子、碗盤、餐具、水壺、保鮮盒
   bath：衣架、洗衣籃、曬衣架、清潔用品、衛浴用品
   sports：運動器材、球具、瑜珈墊、腳踏車配件、露營用品
-  basket：其他生活雜貨，例如收納盒、鏡子、垃圾桶、時鐘、裝飾
-  other：上面都不適合（例如樂器），並在 cat_other 寫一個簡短的分類名稱
+  beauty：美妝保養，例如化妝品、保養品、香水、美髮工具、美甲用品、化妝鏡
+  other：上面都不適合（例如樂器、垃圾桶、時鐘、裝飾品），並在 cat_other 寫一個簡短的分類名稱（例如「樂器」「居家裝飾」）
 - 不要因為東西放在桌上就選 desk，也不要把不確定的東西硬塞進 cabinet。`;
 
 async function analyze(dataUrls) {
