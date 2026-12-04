@@ -231,9 +231,6 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .countdown .suggest span{font-size:13px;color:#fff;font-weight:700}
 .countdown .suggest button{min-height:36px;border:0;border-radius:9px;background:#fff;color:var(--teal-deep);font-weight:700;font-size:13px;padding:0 14px;flex-shrink:0}
 .sugtag{font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--yellow);padding:2px 8px;border-radius:999px;margin-left:6px}
-.storage{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1.5px dashed var(--chip)}
-.storage .spot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
-.storage .spot button{min-height:40px;border:0;border-radius:10px;background:var(--teal-deep);color:#fff;font-weight:700;font-size:14px;padding:0 14px;flex-shrink:0}
 .methods{display:flex;flex-direction:column;gap:8px}
 .method{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--chip);border-radius:14px;padding:12px 14px;min-height:64px}
 .method[aria-pressed="true"]{border-color:var(--teal-deep);background:#F2FAF8}
@@ -582,11 +579,10 @@ zh:{
   cd_label:'距離退宿還有',cd_time:'2 天 14 小時',cd_bundled:'打包 8 折進行中，已推播給同棟同學',cd_unsold:n=>`還有 ${n} 件未售出`,
   bundle_on:'打包 8 折進行中 ✓（點擊取消）',bundle_off:'一鍵打包 8 折出清',
   my_listings:'我的上架',promo_h:'會員推薦',promo_sub:'會員可以把商品推薦 24 小時',promo_tag:'推薦',promo_empty:'放上你的<br>商品',promo_swipe:n=>`共 ${n} 件，左右滑看更多`,promo_btn_left:h=>`推薦中 ${h}h`,promo_empty_sub:'會員專屬',promo_btn:'推薦',promo_btn_on:'推薦中',t_promo_on:'已放上首頁推薦 24 小時',t_promo_off:'已取消推薦',t_promo_how:'到「我的上架」按「推薦」，就能把商品放上首頁',nick_edit:'改暱稱',nick_ph:'輸入暱稱（最多 20 字）',nick_save:'儲存',nick_cancel:'取消',t_nick:'已更新暱稱',nick_empty:'暱稱不能空白',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
-  deal_none:'選擇退宿出清方式',deal_opts:[['0.8','8 折出清'],['0.5','5 折出清'],['0','免費送出'],['storage','尋找寄放地點']],suggest:'剩不到 3 天，建議全部 5 折',suggest_btn:'套用',tag_suggest:'建議',deal_cancel:'取消優惠',
-  deal_on:{'0.8':'8 折出清中','0.5':'5 折出清中','0':'免費送出中','storage':'尋找寄放地點'},deal_hint:n=>`點左邊的圓圈選擇要打折的商品（已選 ${n} 件）`,off_tag:r=>r===0?'免費':`${Math.round(r*10)} 折`,cd_deal:l=>`${l}，已推播給同棟同學`,
+  deal_none:'選擇退宿出清方式',deal_opts:[['0.8','8 折出清'],['0.5','5 折出清'],['0','免費送出']],suggest:'剩不到 3 天，建議全部 5 折',suggest_btn:'套用',tag_suggest:'建議',deal_cancel:'取消優惠',
+  deal_on:{'0.8':'8 折出清中','0.5':'5 折出清中','0':'免費送出中'},deal_hint:n=>`點左邊的圓圈選擇要打折的商品（已選 ${n} 件）`,off_tag:r=>r===0?'免費':`${Math.round(r*10)} 折`,cd_deal:l=>`${l}，已推播給同棟同學`,
   t_deal:(l,d)=>`已推播「${l}」給${d||'同棟'}的同學`,free:'免費',
-  storage_title:'寄放地點（第二階段功能・示範）',storage_note:'來不及賣完？先寄放，買家之後再去取。',
-  storage_spots:[['男七舍服務台','每人最多 2 件・保管 7 天'],['學生會辦公室','大型家具・保管 14 天']],storage_btn:'預約',t_storage:'已送出寄放預約（示範）',
+
   pickup_method:'面交方式',m_room:'每週面交教室',m_room_sub:'公共空間・固定時段',m_dorm:'同棟面交',dorm_note:'App 不會顯示房號，面交地點請用私訊約。',m_dorm_sub:b=>`${b}・不顯示房號，用私訊約面交地點`,dorm_msg:'私訊約地點',default_tag:'預設',
   room_name:'[教室名稱]',room_slots:['本週三 18:00–20:00','下週三 18:00–20:00'],pick_session:'選擇面交場次',
   place_room:'同棟面交',place_note2:'只會顯示棟別，不會顯示樓層和房號，面交地點用私訊約。',
@@ -615,8 +611,8 @@ zh:{
   intro_small:'示範原型：商品、價格與人名皆為範例資料。',
   early_h:'會員搶先看',early_sub:'新品上架後 1 小時，只有會員看得到',early_lock:m=>`${m} 分鐘後公開`,early_tag:'搶先',
   pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 99',pass_per:' / 學期',pass_early:(d)=>`早鳥價（${d} 前）`,pass_orig:'原價',
-  pass_li:[['AI 無限次＋多件連拍','免費用戶每月 3 次 AI 估價；會員無限次，退宿週一次拍完整間宿舍'],['首頁推薦位','把商品放上首頁推薦 24 小時，次數不限'],['免買家手續費','每筆省 NT$ 10，買越多越划算'],['搬家週優先配對寄放','找儲物空間時優先安排']],
-  pass_join:p=>`前往付款 ${p}`,pass_test:'綠界 ECPay 測試環境・示範用，不會真的扣款',pass_card:'測試卡號 4311-9522-2222-2222　安全碼 222　有效期限填未來的月份',t_paying:'正在前往綠界付款頁…',t_paid:'付款成功！已開通搬家週通行證（測試）',pay_fail:'無法前往付款頁：',pay_login:'請先登入再付款',paid_rec:(a,n)=>`已付款 NT$ ${a}・訂單 ${n}`,pass_later:'先不用',t_joined:'已加入搬家週通行證',
+  pass_li:[['AI 無限次＋多件連拍','免費用戶每月 3 次 AI 估價；會員無限次，退宿週一次拍完整間宿舍'],['首頁推薦位','把商品放上首頁推薦 24 小時，次數不限'],['免買家手續費','每筆省 NT$ 10，買越多越划算']],
+  pass_join:p=>`前往付款 ${p}`,pass_test:'綠界 ECPay 測試環境・示範用，不會真的扣款',pass_card:'測試卡號 4311-9522-2222-2222　安全碼 222　有效期限填未來的月份',t_paying:'正在前往綠界付款頁…',t_paid:'付款成功！已開通搬家週通行證（測試）',mem_cancel:'取消會員',mem_cancel_q:'確定要取消搬家週通行證嗎？取消後 AI 會回到每月 3 次、推薦位也不能用。（測試環境不會退款）',t_mem_cancelled:'已取消會員',pay_fail:'無法前往付款頁：',pay_login:'請先登入再付款',paid_rec:(a,n)=>`已付款 NT$ ${a}・訂單 ${n}`,pass_later:'先不用',t_joined:'已加入搬家週通行證',
   mem_off:'加入搬家週通行證',mem_off_sub:m=>`${m} / 學期：AI 無限次、首頁推薦、免手續費`,mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：AI 無限次、首頁推薦、免手續費',
   fee_item:'商品',fee_buyer:'買家手續費',fee_member:'會員免收',fee_total:'合計',fee_note:'賣家不收手續費；免費贈送的物品也不收。',fee_freeitem:'免費物品不收',
   def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
@@ -649,11 +645,10 @@ en:{
   cd_label:'Move-out in',cd_time:'2 days 14 hrs',cd_bundled:'Bundle deal is live and sent to your building',cd_unsold:n=>`${n} items still unsold`,
   bundle_on:'Bundle 20% off is on ✓ (tap to cancel)',bundle_off:'Bundle everything at 20% off',
   my_listings:'My listings',promo_h:'Member picks',promo_sub:'Members can feature an item for 24 hours',promo_tag:'Pick',promo_empty:'Feature<br>yours',promo_swipe:n=>`${n} featured, swipe for more`,promo_btn_left:h=>`Featured ${h}h`,promo_empty_sub:'Members only',promo_btn:'Feature',promo_btn_on:'Featured',t_promo_on:'Featured on the home page for 24 hours',t_promo_off:'Removed from featured',t_promo_how:'Go to My listings and tap “Feature” to put an item on the home page',nick_edit:'Edit name',nick_ph:'Nickname (up to 20 characters)',nick_save:'Save',nick_cancel:'Cancel',t_nick:'Nickname updated',nick_empty:'Nickname can’t be empty',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
-  deal_none:'Choose a move-out deal',deal_opts:[['0.8','20% off'],['0.5','50% off'],['0','Give away free'],['storage','Find a storage spot']],suggest:'Under 3 days left: we suggest 50% off',suggest_btn:'Apply',tag_suggest:'Suggested',deal_cancel:'Cancel deal',
-  deal_on:{'0.8':'20% off','0.5':'50% off','0':'Giving away free','storage':'Find a storage spot'},deal_hint:n=>`Tap the circles to choose which items get the deal (${n} selected)`,off_tag:r=>r===0?'Free':`${Math.round((1-r)*100)}% off`,cd_deal:l=>`${l}, sent to your building`,
+  deal_none:'Choose a move-out deal',deal_opts:[['0.8','20% off'],['0.5','50% off'],['0','Give away free']],suggest:'Under 3 days left: we suggest 50% off',suggest_btn:'Apply',tag_suggest:'Suggested',deal_cancel:'Cancel deal',
+  deal_on:{'0.8':'20% off','0.5':'50% off','0':'Giving away free'},deal_hint:n=>`Tap the circles to choose which items get the deal (${n} selected)`,off_tag:r=>r===0?'Free':`${Math.round((1-r)*100)}% off`,cd_deal:l=>`${l}, sent to your building`,
   t_deal:(l,d)=>`“${l}” sent to ${d||'your building'}`,free:'Free',
-  storage_title:'Storage spots (Phase 2 · demo)',storage_note:'Can’t sell in time? Store it and buyers pick it up later.',
-  storage_spots:[['Boys’ Dorm 7 front desk','Up to 2 items · kept 7 days'],['Student council office','Large items · kept 14 days']],storage_btn:'Book',t_storage:'Storage request sent (demo)',
+
   pickup_method:'Pickup method',m_room:'Weekly pickup classroom',m_room_sub:'Public space, fixed time',m_dorm:'Meet in your building',dorm_note:'Room numbers are never shown. Agree on the exact spot by private message.',m_dorm_sub:b=>`${b} · no room number; agree on the spot by message`,dorm_msg:'spot set by message',default_tag:'Default',
   room_name:'[Classroom name]',room_slots:['This Wed 18:00–20:00','Next Wed 18:00–20:00'],pick_session:'Pick a session',
   place_room:'Meet in your building',place_note2:'Only the building and floor are shown, never your room number. Agree on the spot by private message.',
@@ -682,8 +677,8 @@ en:{
   intro_small:'Demo prototype: items, prices and names are examples.',
   early_h:'Members first',early_sub:'New listings are members-only for the first hour',early_lock:m=>`Public in ${m} min`,early_tag:'Early',
   pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 99',pass_per:' / semester',pass_early:(d)=>`Early bird (until ${d})`,pass_orig:'Regular',
-  pass_li:[['Unlimited AI + batch shoot','Free users get 3 AI estimates a month; members get unlimited, and can shoot a whole room at once'],['Home page spotlight','Feature items at the top of the home page for 24 hours, as often as you like'],['No buyer fee','Save NT$ 10 on every order'],['Priority storage matching','Get first pick when you need storage']],
-  pass_join:p=>`Pay ${p}`,pass_test:'ECPay test mode · demo only, no real charge',pass_card:'Test card 4311-9522-2222-2222 · CVV 222 · any future expiry',t_paying:'Opening the ECPay checkout…',t_paid:'Payment done! Your Move-out Pass is active (test)',pay_fail:'Couldn’t open checkout: ',pay_login:'Please sign in before paying',paid_rec:(a,n)=>`Paid NT$ ${a} · order ${n}`,pass_later:'Not now',t_joined:'You joined the Move-out Pass',
+  pass_li:[['Unlimited AI + batch shoot','Free users get 3 AI estimates a month; members get unlimited, and can shoot a whole room at once'],['Home page spotlight','Feature items at the top of the home page for 24 hours, as often as you like'],['No buyer fee','Save NT$ 10 on every order']],
+  pass_join:p=>`Pay ${p}`,pass_test:'ECPay test mode · demo only, no real charge',pass_card:'Test card 4311-9522-2222-2222 · CVV 222 · any future expiry',t_paying:'Opening the ECPay checkout…',t_paid:'Payment done! Your Move-out Pass is active (test)',mem_cancel:'Cancel membership',mem_cancel_q:'Cancel your Move-out Pass? AI goes back to 3 uses a month and spotlight is turned off. (Test mode: no refund)',t_mem_cancelled:'Membership cancelled',pay_fail:'Couldn’t open checkout: ',pay_login:'Please sign in before paying',paid_rec:(a,n)=>`Paid NT$ ${a} · order ${n}`,pass_later:'Not now',t_joined:'You joined the Move-out Pass',
   mem_off:'Join the Move-out Pass',mem_off_sub:m=>`${m} / semester: unlimited AI, home spotlight, no fees`,mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: unlimited AI, home spotlight, no fees',
   fee_item:'Item',fee_buyer:'Buyer fee',fee_member:'Free for members',fee_total:'Total',fee_note:'Sellers pay no fee. Free items have no fee either.',fee_freeitem:'No fee on free items',
   def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
@@ -1075,16 +1070,13 @@ function me(){
     return `<div class="row">${pick}<span class="sq" style="width:56px;height:56px;background:${tint(it)}">${svg(I[it.cat],28,1.4)}${ph(it)}</span><span class="col" style="flex:1"><span class="name">${esc(tx(it.name))}</span>${(()=>{const L2=stLabel(m,it);return `<span class="pill ${L2.cls}">${L2.txt}</span>`;})()}</span><span class="col" style="align-items:flex-end">${old}<span class="price">${priceTxt}</span>${it.cloud?`<span class="views">${svg(I.eye,13,2)}${t.views_n(it.views||0)}</span>`:''}${it.cloud?`<span class="rowbtns">${it.status!=='sold'?`<button class="unlist ${promoActive(it)?'on':''}" data-act="promo" data-id="${it.id}">${promoActive(it)?t.promo_btn_left(promoLeftH(it)):t.promo_btn}</button><button class="unlist" data-act="edit" data-id="${it.id}">${t.edit}</button>`:''}<button class="unlist" data-act="unlist" data-id="${it.id}">${t.unlist}</button></span>`:''}</span></div>`;}).join('');
   const cur=S.deal===null?null:t.deal_on[String(S.deal)];
   const menu=S.dealOpen?`<div class="dealmenu" role="menu" aria-label="${t.deal_none}">${t.deal_opts.map(o=>`<button role="menuitemradio" aria-checked="${String(S.deal)===o[0]}" data-act="deal" data-id="${o[0]}"><span>${o[1]}${o[0]===SUGGEST?` <em class="sugtag">${t.tag_suggest}</em>`:''}</span>${String(S.deal)===o[0]?svg(I.check,18,2.4):''}</button>`).join('')}${S.deal!==null?`<button class="cancel" role="menuitem" data-act="deal" data-id="cancel">${t.deal_cancel}</button>`:''}</div>`:'';
-  const storage=S.deal==='storage'?`<div class="storage"><b style="font-size:14px">${t.storage_title}</b><span class="sub" style="font-size:13px">${t.storage_note}</span>
-    ${t.storage_spots.map((sp,i)=>`<div class="spot"><span class="col"><span class="name">${sp[0]}</span><span class="sub">${sp[1]}</span></span><button data-act="storebook" data-id="${i}">${t.storage_btn}</button></div>`).join('')}</div>`:'';
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${S.user?`${esc(myDorm()||t.dorm_unset)} · ${t.verified}<button class="nickbtn" data-act="dormedit">${t.dorm_edit}</button>`:t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
-    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}${(()=>{const r=payRec();return r?`<br><small style="opacity:.8">${t.paid_rec(r.amount,r.no)}</small>`:'';})()}</span></span></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}
-    <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${(cur&&S.deal!=='storage')?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
+    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}${(()=>{const r=payRec();return r?`<br><small style="opacity:.8">${t.paid_rec(r.amount,r.no)}</small>`:'';})()}</span></span><button class="unlist" data-act="unjoin" style="margin-left:auto;flex-shrink:0;align-self:center">${t.mem_cancel}</button></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}
+    <div class="countdown"><span>${t.cd_label}</span><strong>${t.cd_time}</strong><span>${cur?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
       ${S.deal===null&&!S.dealOpen?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
       ${menu}</div>
-    ${storage}
     <h4>${t.my_listings}</h4>${rows?'':`<p class="empty" style="margin:0">${t.no_listings}</p>`}${rate!==null?`<p class="dealhint">${t.deal_hint(nSel)}</p>`:''}${rows}
     <button class="linkrow" data-act="orders">${t.my_orders}<small>${t.orders_n(S.user?S.cloudOrders.length:S.orders.length)}</small></button>
     <h4>${t.settings}</h4>
@@ -1512,6 +1504,8 @@ app.addEventListener('click',e=>{
     case 'open': {S.view='detail';S.galIdx=0;S.viewer=false;S.itemId=pid(id);S.slot=0;S.method='dorm';lastKey='';const it=byId(S.itemId);countView(it);
       if(it&&it.cloud&&!it.photos&&window.DL_DB){window.DL_DB.getPhotos(it.id).then(p=>{it.photos=p;photoCache[it.id]=p;if(S.view==='detail'&&S.itemId===it.id)render();}).catch(err=>console.warn('[DormLoop] photos',err));}
       break;}
+    case 'unjoin': {if(!confirm(t.mem_cancel_q))return;S.member=false;try{localStorage.removeItem('dl-pass-receipt');}catch(e){}
+      if(S.user&&window.DL_DB&&window.DL_DB.setMember)window.DL_DB.setMember(false).catch(err=>toast(T().t_pub_fail+dbErr(err)));render();toast(t.t_mem_cancelled);return;}
     case 'unlist': {if(!window.DL_DB||!confirm(t.unlist_q))return;window.DL_DB.remove(id).then(()=>toast(T().t_unlisted)).catch(err=>toast(T().t_pub_fail+dbErr(err)));return;}
     case 'method': S.method=id;S.slot=0;break;
     case 'save': {const n=String(id);const on=isSaved(n);S.saved=on?S.saved.filter(x=>x!==n):S.saved.concat(n);persistSaved();render();toast(on?t.t_unsaved:t.t_saved);return;}
@@ -1573,11 +1567,9 @@ app.addEventListener('click',e=>{
     case 'dealmenu': S.dealOpen=!S.dealOpen;break;
     case 'deal': {S.dealOpen=false;
       if(id==='cancel'){S.deal=null;myItems().forEach(it=>setOff(it,null));render();toast(t.t_bundle_off);return;}
-      if(id==='storage'){S.deal='storage';break;}
       S.deal=+id;myItems().filter(it=>it.status!=='sold').forEach(it=>setOff(it,S.deal));
       const lbl=t.deal_opts.find(o=>o[0]===id)[1];render();toast(t.t_deal(lbl,S.dorm.bld));return;}
     case 'dealpick': {const it=byId(id);if(!it||typeof S.deal!=='number')return;setOff(it,it.off===S.deal?null:S.deal);render();return;}
-    case 'storebook': toast(t.t_storage);return;
     case 'lang': {if(S.lang===id)return;S.lang=id;try{localStorage.setItem('dormloop-lang',id);}catch(err){}intro();render();toast(T().t_lang);return;}
     case 'sell': S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;S.batchShots=[];loadAI().catch(()=>{});break;
     case 'pickshot': S.shot=+id;break;
@@ -1701,7 +1693,6 @@ app.addEventListener('submit',e=>{
     case 'me': S.tab='me';break;
     case 'deal': S.tab='me';S.dealOpen=true;break;
     case 'deal-on': S.tab='me';S.deal=0.5;break;
-    case 'storage': S.tab='me';S.deal='storage';break;
     case 'sell': S.view='sell';break;
     case 'sell-3': S.view='sell';S.shot=3;S.shots=[1,1,1,0,0];break;
     case 'sell-done': S.view='sell';S.shot=5;S.shots=[1,1,1,1,0];break;
