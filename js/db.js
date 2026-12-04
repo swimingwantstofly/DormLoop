@@ -1,6 +1,6 @@
 // DormLoop — 商品存到雲端（Cloud Firestore）
 // 照片先壓縮，直接存在 Firestore（不用 Cloud Storage，所以不用升級付費方案）
-import { app } from "./firebase-app.js?v=6";
+import { app } from "./firebase-app.js?v=7";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc, deleteField,

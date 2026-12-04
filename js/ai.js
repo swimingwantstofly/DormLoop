@@ -1,5 +1,6 @@
 // DormLoop — AI 看照片，自動填好商品資訊（Firebase AI Logic + Gemini 3.5 Flash-Lite）
-import { app } from "./firebase-app.js?v=6";
+import { app } from "./firebase-app.js?v=7";
+import "./appcheck.js?v=1";   // AI 一定要先開 App Check
 import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-ai.js";
 
 const ai = getAI(app, { backend: new GoogleAIBackend() });

@@ -1,5 +1,5 @@
 // DormLoop — 預約、取貨碼、私訊（Cloud Firestore）
-import { app } from "./firebase-app.js?v=6";
+import { app } from "./firebase-app.js?v=7";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, getDoc, onSnapshot, query, where, orderBy, limit,
