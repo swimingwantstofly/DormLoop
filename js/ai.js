@@ -14,7 +14,9 @@ const schema = Schema.object({
     category: Schema.enumString({ enum: CATS, description: "desk=書桌/桌子, chair=椅子, cabinet=收納櫃/層架, bed=寢具/床墊/枕頭, lamp=燈具, fan=小家電（電風扇、吹風機、電鍋等）, tech=3C 電子（耳機、螢幕、鍵盤、充電器等）, books=書籍文具, clothes=衣物配件（衣服、鞋、包包）, kitchen=廚具餐具, bath=衛浴清潔（衣架、洗衣籃、清潔用品）, sports=運動休閒, beauty=美妝保養（化妝品、保養品、香水、美髮美甲工具、鏡子）, other=以上都不適合" }),
     cat_other: Schema.string({ description: "只有 category 是 other 時才填：繁體中文 2～6 字的分類名稱，例如「樂器」；其他情況給空字串" }),
     condition: Schema.enumString({ enum: ["new", "used", "worn"], description: "new=近全新, used=輕微使用, worn=有小瑕疵" }),
-    price: Schema.integer({ description: "建議售價，新台幣整數" }),
+    brand: Schema.string({ description: "看得出來的品牌或型號（例如 IKEA LINNMON、Panasonic F-L12），看不出來就給空字串" }),
+    new_price: Schema.integer({ description: "這件東西在台灣買全新大約多少錢（新台幣整數），依品牌、尺寸、材質估計" }),
+    price: Schema.integer({ description: "建議二手售價，新台幣整數" }),
     desc_zh: Schema.string({ description: "繁體中文商品描述，1-2 句，寫尺寸、材質、狀況" }),
     desc_en: Schema.string({ description: "English description, 1-2 sentences" }),
     defects: Schema.array({
@@ -43,7 +45,13 @@ const PROMPT = `你是政大宿舍二手家具平台 DormLoop 的上架小幫手
 以下是賣家用手機拍的同一件物品照片（依序可能是：正面、背面、側面、標籤、瑕疵特寫）。
 請判斷：品名、分類、使用狀況、建議售價、簡短描述，並找出看得到的瑕疵（刮痕、掉漆、污漬、裂痕、磨損等）。
 規則：
-- 售價用新台幣，參考學生二手行情（通常是新品價的 3～5 成），要合理、偏保守。
+- 估價分兩步：
+  1. 先判斷 new_price：這件東西在台灣買全新大約多少錢。請仔細看品牌、型號、尺寸、材質，依實際商品估，不要套用固定數字。
+     參考：IKEA 小邊桌約 300～600、一般書桌 1500～4000、電腦椅 1500～6000、塑膠收納櫃 400～1200、
+     單人床墊 3000～10000、檯燈 300～1500、電風扇 800～2500、吹風機 500～3000（戴森等名牌 1 萬以上）、
+     筆電 2 萬～5 萬、平板 1 萬～3 萬、課本 400～1000、衣架一包 50～150。
+  2. 再給 price：學生之間的二手價，大約是 new_price 的 2～6 成，越新、品牌越好越高，有瑕疵越低。
+- 不同東西價格差很多，請依每件物品各自估價。
 - 瑕疵只列照片中真的看得到的，看不到就回傳空陣列，不要猜。
 - 瑕疵位置 x、y 是該照片中的百分比座標（左上角是 0,0）。
 - 品名要寫出物品本身是什麼（例如「微軟 Surface 平板筆電」），不要寫成放著它的桌子或背景。
@@ -74,7 +82,21 @@ async function analyze(dataUrls) {
   const out = JSON.parse(result.response.text());
   if (!CATS.includes(out.category)) out.category = "other";
   out.cat_other = out.category === "other" ? String(out.cat_other || "").trim().slice(0, 20) : "";
-  out.price = Math.max(0, Math.round(Number(out.price) || 0));
+  // 用「新品價 × 使用狀況折數」算建議價，比直接猜一個數字準
+  out.new_price = Math.max(0, Math.round(Number(out.new_price) || 0));
+  out.brand = String(out.brand || "").trim().slice(0, 40);
+  const RATE = { new: 0.6, used: 0.45, worn: 0.3 };
+  const aiPrice = Math.max(0, Math.round(Number(out.price) || 0));
+  if (out.new_price > 0) {
+    const calc = out.new_price * (RATE[out.condition] || 0.45);
+    // AI 自己給的價格如果合理（落在新品價 2～6 成之間）就跟算出來的取平均
+    const ok = aiPrice >= out.new_price * 0.2 && aiPrice <= out.new_price * 0.6;
+    const p = ok ? (calc + aiPrice) / 2 : calc;
+    out.price = p >= 1000 ? Math.round(p / 50) * 50 : Math.max(10, Math.round(p / 10) * 10);
+    out.rate = RATE[out.condition] || 0.45;
+  } else {
+    out.price = aiPrice;
+  }
   out.defects = (out.defects || []).filter(d => d && d.photo >= 0 && d.photo < dataUrls.length)
     .map(d => ({ ...d, x: Math.min(95, Math.max(5, +d.x || 50)), y: Math.min(95, Math.max(5, +d.y || 50)), level: d.level === 2 ? 2 : 1 }));
   return out;
