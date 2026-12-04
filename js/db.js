@@ -3,7 +3,7 @@
 import { app } from "./firebase-app.js?v=6";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot,
+  getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc,
   query, orderBy, limit, serverTimestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
@@ -53,6 +53,18 @@ async function publish(item, photos) {
   return ref.id;
 }
 
+/* ---------- 編輯商品（照片不變）---------- */
+async function update(id, item) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  await updateDoc(doc(db, "items", id), {
+    name: { zh: String(item.name.zh || "").slice(0, 60), en: String(item.name.en || item.name.zh || "").slice(0, 60) },
+    desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
+    price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))),
+    cond: item.cond, cat: item.cat
+  });
+}
+
 async function getPhotos(id) {
   const s = await getDoc(doc(db, "itemPhotos", id));
   return s.exists() ? (s.data().photos || []) : [];
@@ -79,5 +91,5 @@ onAuthStateChanged(auth, (u) => {
   }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
 });
 
-window.DL_DB = { publish, getPhotos, remove };
+window.DL_DB = { publish, update, getPhotos, remove };
 window.dispatchEvent(new Event("dl-db-ready"));
