@@ -4,7 +4,7 @@ import { app } from "./firebase-app.js?v=7";
 import { getAuth, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, setDoc, getDoc, deleteDoc, onSnapshot, updateDoc, deleteField,
-  query, orderBy, limit, serverTimestamp, writeBatch, where, getDocs, increment
+  query, orderBy, limit, startAfter, serverTimestamp, writeBatch, where, getDocs, increment
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const db = getFirestore(app);
@@ -88,6 +88,7 @@ async function remove(id) {
   batch.delete(doc(db, "items", id));
   batch.delete(doc(db, "itemPhotos", id));
   await batch.commit();
+  known.delete(id); emitAll();
 }
 
 /* ---------- 即時同步商品清單 ---------- */
@@ -184,15 +185,70 @@ async function setPromo(id, on) {
   await updateDoc(doc(db, "items", id), { promo: on ? Date.now() : deleteField() });
 }
 
+/* ---------- 商品清單：分批載入（省資料庫讀取次數）----------
+   1. 最新 24 件即時同步
+   2. 往下滑再一次載入 24 件（loadMore）
+   3. 自己上架的、正在首頁推薦的商品另外即時同步，不會因為沒載入就看不到
+   4. 收藏、訂單用到但還沒載入的商品，用 ensure(ids) 補抓 */
+const PAGE = 24;
+let known = new Map();   // id -> 商品資料
+let unsubs = [];
+let cursor = null;       // 目前載入到最舊的那一筆（下一批從它後面開始）
+let more = true, loadingMore = false, firstLive = false;
+const ts = (x) => (x && typeof x.toMillis === "function") ? x.toMillis() : 0;
+function put(d) { known.set(d.id, { id: d.id, ...d.data({ serverTimestamps: "estimate" }) }); }
+function older(d) { if (!cursor || ts(d.get("createdAt")) < ts(cursor.get("createdAt"))) cursor = d; }
+function emitAll() {
+  const list = [...known.values()].sort((a, b) => ts(b.createdAt) - ts(a.createdAt));
+  window.dispatchEvent(new CustomEvent("dl-items", { detail: { list, error: null, live: firstLive, more } }));
+}
+function stopAll() { unsubs.forEach(f => f()); unsubs = []; known = new Map(); cursor = null; more = true; firstLive = false; }
+
+async function loadMore() {
+  if (!auth.currentUser || !more || loadingMore || !cursor) return;
+  loadingMore = true;
+  try {
+    const snap = await getDocs(query(collection(db, "items"), orderBy("createdAt", "desc"), startAfter(cursor), limit(PAGE)));
+    snap.docs.forEach(d => { put(d); older(d); });
+    if (snap.docs.length < PAGE) more = false;
+    emitAll();
+  } catch (err) { console.warn("[DormLoop] loadMore", err); }
+  finally { loadingMore = false; }
+}
+async function ensure(ids) {
+  if (!auth.currentUser) return;
+  const miss = [...new Set((ids || []).map(String))].filter(id => id && !known.has(id)).slice(0, 30);
+  if (!miss.length) return;
+  const docs = await Promise.all(miss.map(id => getDoc(doc(db, "items", id)).catch(() => null)));
+  let added = false;
+  docs.forEach(d => { if (d && d.exists()) { put(d); added = true; } });
+  if (added) emitAll();
+}
+
 onAuthStateChanged(auth, (u) => {
-  if (stop) { stop(); stop = null; }
+  stopAll();
   if (!u) { emit([], null); return; }
   loadNick(u);
-  const q = query(collection(db, "items"), orderBy("createdAt", "desc"), limit(200));
-  stop = onSnapshot(q, (snap) => {
-    emit(snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })), null, true);
-  }, (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); });
+  const onErr = (err) => { console.warn("[DormLoop] Firestore", err); emit(null, err.code || String(err)); };
+  // 最新 24 件（即時）。被新商品擠出前 24 名的舊商品留著，不會從畫面消失
+  unsubs.push(onSnapshot(query(collection(db, "items"), orderBy("createdAt", "desc"), limit(PAGE)), (snap) => {
+    snap.docChanges().forEach(c => { if (c.type !== "removed") put(c.doc); });
+    snap.docs.forEach(older);
+    if (!firstLive && snap.docs.length < PAGE) more = false;
+    firstLive = true;
+    emitAll();
+  }, onErr));
+  // 自己上架的商品（即時，給「我的」頁用）
+  unsubs.push(onSnapshot(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(100)), (snap) => {
+    snap.docChanges().forEach(c => { if (c.type === "removed") known.delete(c.doc.id); else put(c.doc); });
+    if (firstLive) emitAll();
+  }, (err) => console.warn("[DormLoop] mine", err)));
+  // 正在首頁推薦的商品（推薦 24 小時）
+  unsubs.push(onSnapshot(query(collection(db, "items"), where("promo", ">=", Date.now() - 24 * 3600 * 1000), limit(30)), (snap) => {
+    snap.docChanges().forEach(c => { if (c.type !== "removed") put(c.doc); });
+    if (firstLive) emitAll();
+  }, (err) => console.warn("[DormLoop] promo", err)));
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView, setMoveOut };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView, setMoveOut, loadMore, ensure };
 window.dispatchEvent(new Event("dl-db-ready"));
