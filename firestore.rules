@@ -10,11 +10,6 @@ service cloud.firestore {
         && request.auth.token.email.matches('.*@(g[.])?nccu[.]edu[.]tw$');
     }
     // 這筆資料是不是登入者自己的
-    // 是不是搬家週通行證會員
-    function isMember() {
-      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('member', false) == true;
-    }
     function isOwner() {
       return isNccu() && resource.data.sellerUid == request.auth.uid;
     }
@@ -22,14 +17,21 @@ service cloud.firestore {
     // ---------- 商品資料格式檢查（防止亂塞資料）----------
     function validItem(d) {
       return d.keys().hasOnly(['name','desc','price','cond','cat','b','defects','thumb',
-                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText','views','kw'])
+                               'photoCount','sellerUid','sellerName','status','createdAt','off','promo','bldg','dorm','catText','views','kw',
+                               'slots','bb'])
         // 觀看次數
         && (!('views' in d) || (d.views is int && d.views >= 0))
         // 宿舍棟別和樓層（不會有房號）
         && (!('bldg' in d) || (d.bldg is string && d.bldg.size() <= 20))
         && (!('dorm' in d) || (d.dorm is string && d.dorm.size() <= 30))
-        // 首頁推薦位（會員專屬）：放上去的時間
+        // 舊的首頁推薦位（已停用，留著讓舊商品還能改、能下架）
         && (!('promo' in d) || d.promo is int)
+        // 賣家設定的面交時段（最多 5 個）
+        && (!('slots' in d) || (d.slots is list && d.slots.size() <= 5))
+        // 平台收購：收購價是上架價的一半
+        && (!('bb' in d) || (d.bb is map && d.bb.keys().hasOnly(['price', 'st', 'at'])
+              && d.bb.price is int && d.bb.price >= 0 && d.bb.price * 2 <= d.price + 1
+              && d.bb.st in ['wait', 'in']))
         // 退宿出清折扣：0～1 之間（0.8 = 8 折、0 = 免費）
         && (!('off' in d) || (d.off is number && d.off >= 0 && d.off <= 1))
         && d.name is map && d.name.zh is string
@@ -60,16 +62,16 @@ service cloud.firestore {
         && request.resource.data.sellerUid == request.auth.uid
         && request.resource.data.createdAt == request.time
         && !('promo' in request.resource.data)
+        && !('bb' in request.resource.data)
         && validItem(request.resource.data);
       // 只能改自己的商品，而且不能改賣家、不能改上架時間
       allow update: if isOwner()
         && validItem(request.resource.data)
         && request.resource.data.sellerUid == resource.data.sellerUid
         && request.resource.data.createdAt == resource.data.createdAt
-        // 放上（或改）推薦位只有會員可以；取消推薦或推薦沒變就不限
+        // 推薦位已停用：只能維持原樣或拿掉
         && (request.resource.data.get('promo', null) == resource.data.get('promo', null)
-            || !('promo' in request.resource.data)
-            || isMember())
+            || !('promo' in request.resource.data))
         // 賣家不能自己灌觀看次數
         && request.resource.data.get('views', 0) == resource.data.get('views', 0);
       // 其他政大學生看商品：只能把觀看次數 +1，其他欄位都不能動
@@ -77,8 +79,34 @@ service cloud.firestore {
         && resource.data.sellerUid != request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
         && request.resource.data.views == resource.data.get('views', 0) + 1;
+      // 買平台收購的商品：付款建立 Loop 站取貨單時，把商品改成已預約（只能動 status）
+      allow update: if isNccu()
+        && resource.data.sellerUid != request.auth.uid
+        && ('bb' in resource.data)
+        && resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'reserved'
+        && getAfter(/databases/$(database)/documents/depotOrders/$(itemId)).data.buyerUid == request.auth.uid;
       // 只能下架（刪除）自己的商品
       allow delete: if isOwner();
+    }
+
+    // ---------- Loop 站取貨單（買平台收購的商品，一件商品一張）----------
+    match /depotOrders/{itemId} {
+      // 只有買家自己看得到（工作人員後台之後再做）
+      allow read: if isNccu() && resource.data.buyerUid == request.auth.uid;
+      allow create: if isNccu()
+        && request.resource.data.keys().hasOnly(['itemId','itemName','itemCat','price','buyerUid','buyerName','slot','code','payNo','createdAt'])
+        && request.resource.data.itemId == itemId
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.slot is string && request.resource.data.slot.size() <= 60
+        && request.resource.data.code is string && request.resource.data.code.size() == 4
+        && request.resource.data.createdAt == request.time
+        && ('bb' in get(/databases/$(database)/documents/items/$(itemId)).data)
+        && get(/databases/$(database)/documents/items/$(itemId)).data.sellerUid != request.auth.uid
+        && get(/databases/$(database)/documents/items/$(itemId)).data.status == 'active'
+        && getAfter(/databases/$(database)/documents/items/$(itemId)).data.status == 'reserved';
+      allow update, delete: if false;
     }
 
     // ---------- 商品照片（跟商品分開存，首頁比較快）----------
@@ -125,7 +153,9 @@ service cloud.firestore {
         && request.resource.data.slot is string && request.resource.data.slot.size() <= 40
         && request.resource.data.createdAt == request.time
         && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.sellerUid == request.resource.data.sellerUid
-        && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.status == 'active';
+        && get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data.status == 'active'
+        // 平台收購的商品不能找原賣家面交，要在平台付款、到 Loop 站取貨
+        && !('bb' in get(/databases/$(database)/documents/items/$(request.resource.data.itemId)).data);
 
       // 狀態只能照流程走：
       //   等待確認 → 已確認（賣家）
@@ -201,11 +231,14 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // ---------- 使用者資料（暱稱、宿舍、會員、AI 次數）：只有自己能讀寫 ----------
-    match /users/{uid} {
-      allow read: if isNccu() && request.auth.uid == uid;
-      allow create, update: if isNccu() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'dormBld', 'dormFloor', 'saved', 'moveOut', 'updatedAt'])
+    // ---------- 使用者資料（暱稱、宿舍、上架額度）：只有自己能讀寫 ----------
+    // member、aiMonth、aiCount 是舊的會員制欄位，已停用，留著讓舊帳號還能存資料
+    function validUser(uid) {
+      return isNccu() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'member', 'aiMonth', 'aiCount', 'dormBld', 'dormFloor', 'saved', 'moveOut',
+                                                 'listUsed', 'listBought', 'updatedAt'])
+        && (!('listUsed' in request.resource.data) || (request.resource.data.listUsed is int && request.resource.data.listUsed >= 0))
+        && (!('listBought' in request.resource.data) || (request.resource.data.listBought is int && request.resource.data.listBought >= 0))
         && (!('moveOut' in request.resource.data) || (request.resource.data.moveOut is string && request.resource.data.moveOut.size() <= 16))
         && (!('saved' in request.resource.data) || (request.resource.data.saved is list && request.resource.data.saved.size() <= 300))
         && (!('dormBld' in request.resource.data) || (request.resource.data.dormBld is string && request.resource.data.dormBld.size() <= 20))
@@ -216,6 +249,13 @@ service cloud.firestore {
             && request.resource.data.nickname.size() > 0 && request.resource.data.nickname.size() <= 20))
         && (!('member' in request.resource.data) || request.resource.data.member is bool)
         && request.resource.data.updatedAt == request.time;
+    }
+    match /users/{uid} {
+      allow read: if isNccu() && request.auth.uid == uid;
+      allow create: if validUser(uid);
+      // 已上架件數只能增加，不能改小
+      allow update: if validUser(uid)
+        && request.resource.data.get('listUsed', 0) >= resource.data.get('listUsed', 0);
       allow delete: if false;
     }
 

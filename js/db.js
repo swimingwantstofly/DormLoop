@@ -10,6 +10,13 @@ import {
 const db = getFirestore(app);
 const auth = getAuth(app);
 
+/* ---------- 面交時段：最多 5 個，格式 {d:"2026-12-20", s:"19:00", e:"21:00"} ---------- */
+function cleanSlots(list) {
+  const okD = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x), okT = (x) => /^\d{2}:\d{2}$/.test(x);
+  return (Array.isArray(list) ? list : []).filter(x => x && okD(x.d) && okT(x.s) && okT(x.e)).slice(0, 5)
+    .map(x => ({ d: x.d, s: x.s, e: x.e }));
+}
+
 /* ---------- 照片壓縮 ---------- */
 function loadImg(src) {
   return new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
@@ -50,10 +57,13 @@ async function publish(item, photos) {
     b: Math.round(Number(item.b) || 0),
     bldg: String(item.bldg || "").slice(0, 20), dorm: String(item.dorm || "").slice(0, 30),
     defects: (item.defects || []).slice(0, 10), thumb, photoCount: packed.length,
+    slots: cleanSlots(item.slots),
     sellerUid: u.uid, sellerName: String(u.displayName || u.email.split("@")[0]).slice(0, 60),
     status: "active", createdAt: serverTimestamp()
   });
   batch.set(doc(db, "itemPhotos", ref.id), { photos: packed, sellerUid: u.uid });
+  // 上架額度：成功上架就 +1（下架也不會退回）
+  batch.set(doc(db, "users", u.uid), { listUsed: increment(1), updatedAt: serverTimestamp() }, { merge: true });
   await batch.commit();
   return ref.id;
 }
@@ -67,6 +77,7 @@ async function update(id, item) {
     desc: { zh: String(item.desc.zh || "").slice(0, 500), en: String(item.desc.en || "").slice(0, 500) },
     price: Math.min(100000, Math.max(0, Math.round(Number(item.price) || 0))),
     cond: item.cond, cat: item.cat,
+    ...(Array.isArray(item.slots) ? { slots: cleanSlots(item.slots) } : {}),
     // 分類選「其他」才存自訂文字，換回一般分類就刪掉
     catText: item.cat === "other" && String(item.catText || "").trim().slice(0, 20) ? String(item.catText || "").trim().slice(0, 20) : deleteField()
   });
@@ -102,10 +113,16 @@ async function loadNick(u) {
   try {
     const s = await getDoc(doc(db, "users", u.uid));
     const data = s.exists() ? s.data() : {};
-    window.dispatchEvent(new CustomEvent("dl-member", { detail: { member: data.member === true } }));
     window.dispatchEvent(new CustomEvent("dl-saved", { detail: { ids: Array.isArray(data.saved) ? data.saved : null } }));
     window.dispatchEvent(new CustomEvent("dl-profile", { detail: { bld: data.dormBld || "", floor: data.dormFloor || 0, moveOut: data.moveOut || "" } }));
-    window.dispatchEvent(new CustomEvent("dl-ai-usage", { detail: { month: data.aiMonth || "", count: data.aiCount || 0 } }));
+    // 上架額度：舊帳號還沒有 listUsed，就用目前自己上架過的件數補上
+    let used = data.listUsed;
+    if (typeof used !== "number") {
+      const mine = await getDocs(query(collection(db, "items"), where("sellerUid", "==", u.uid), limit(200)));
+      used = mine.size;
+      if (used) await setDoc(doc(db, "users", u.uid), { listUsed: used, updatedAt: serverTimestamp() }, { merge: true });
+    }
+    window.dispatchEvent(new CustomEvent("dl-credits", { detail: { used, bought: data.listBought || 0 } }));
     const nick = data.nickname || "";
     if (!nick) return;
     // 讓上架、預約時用的名字（帳號顯示名稱）也是暱稱
@@ -134,11 +151,42 @@ async function setNick(name) {
   return nick;
 }
 
-/* ---------- 搬家週通行證（示範：按了就加入，還沒有真的付款）---------- */
-async function setMember(on) {
+/* ---------- 上架方案（示範付款：按了就加上額度，不會真的扣款）---------- */
+async function buyPlan(n) {
   const u = auth.currentUser;
-  if (!u) return;
-  await setDoc(doc(db, "users", u.uid), { member: !!on, updatedAt: serverTimestamp() }, { merge: true });
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  await setDoc(doc(db, "users", u.uid), { listBought: increment(Math.max(0, Math.round(n))), updatedAt: serverTimestamp() }, { merge: true });
+}
+
+/* ---------- 平台收購 ----------
+   bb = { price: 收購價, st: "wait"（待送到 Loop 站）| "in"（已送到，等工作人員點收）, at: 成立時間 } */
+async function setBuyback(id, { price }) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { bb: { price: Math.round(price), st: "wait", at: Date.now() }, off: deleteField() });
+}
+async function bbSent(id) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { "bb.st": "in" });
+}
+async function bbCancel(id) {
+  if (!auth.currentUser) return;
+  await updateDoc(doc(db, "items", id), { bb: deleteField() });
+}
+/* 買家買平台收購的商品：示範付款，建立 Loop 站取貨單（一件商品一張），商品改成已預約 */
+async function depotBuy(item, slot, payNo) {
+  const u = auth.currentUser;
+  if (!u) { const e = new Error("not signed in"); e.code = "dl/no-user"; throw e; }
+  const a = new Uint32Array(1); crypto.getRandomValues(a);
+  const code = String(1000 + (a[0] % 9000));
+  const batch = writeBatch(db);
+  batch.set(doc(db, "depotOrders", item.id), {
+    itemId: item.id, itemName: item.name, itemCat: item.cat, price: item.price,
+    buyerUid: u.uid, buyerName: String(u.displayName || u.email.split("@")[0]).slice(0, 60),
+    slot: String(slot || "").slice(0, 60), code, payNo: String(payNo || "").slice(0, 20), createdAt: serverTimestamp()
+  });
+  batch.update(doc(db, "items", item.id), { status: "reserved" });
+  await batch.commit();
+  return code;
 }
 /* ---------- 我的宿舍（只存棟別，不存樓層和房號）---------- */
 // 退宿時間：格式 2027-01-15T12:00（台灣時間），空字串代表清除
@@ -173,22 +221,11 @@ async function setSaved(ids) {
   if (!u) return;
   await setDoc(doc(db, "users", u.uid), { saved: ids.map(String).slice(0, 300), updatedAt: serverTimestamp() }, { merge: true });
 }
-/* ---------- 免費用戶每月 AI 次數 ---------- */
-async function saveAIUsage(month, count) {
-  const u = auth.currentUser;
-  if (!u) return;
-  await setDoc(doc(db, "users", u.uid), { aiMonth: month, aiCount: count, updatedAt: serverTimestamp() }, { merge: true });
-}
-/* ---------- 會員專屬：把商品放上首頁推薦位 ---------- */
-async function setPromo(id, on) {
-  if (!auth.currentUser) return;
-  await updateDoc(doc(db, "items", id), { promo: on ? Date.now() : deleteField() });
-}
 
 /* ---------- 商品清單：分批載入（省資料庫讀取次數）----------
    1. 最新 24 件即時同步
    2. 往下滑再一次載入 24 件（loadMore）
-   3. 自己上架的、正在首頁推薦的商品另外即時同步，不會因為沒載入就看不到
+   3. 自己上架的商品另外即時同步，不會因為沒載入就看不到
    4. 收藏、訂單用到但還沒載入的商品，用 ensure(ids) 補抓 */
 const PAGE = 24;
 let known = new Map();   // id -> 商品資料
@@ -243,12 +280,12 @@ onAuthStateChanged(auth, (u) => {
     snap.docChanges().forEach(c => { if (c.type === "removed") known.delete(c.doc.id); else put(c.doc); });
     if (firstLive) emitAll();
   }, (err) => console.warn("[DormLoop] mine", err)));
-  // 正在首頁推薦的商品（推薦 24 小時）
-  unsubs.push(onSnapshot(query(collection(db, "items"), where("promo", ">=", Date.now() - 24 * 3600 * 1000), limit(30)), (snap) => {
-    snap.docChanges().forEach(c => { if (c.type !== "removed") put(c.doc); });
-    if (firstLive) emitAll();
-  }, (err) => console.warn("[DormLoop] promo", err)));
+  // 我在 Loop 站買的東西（付款後的取貨碼）
+  unsubs.push(onSnapshot(query(collection(db, "depotOrders"), where("buyerUid", "==", u.uid), limit(50)), (snap) => {
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
+    window.dispatchEvent(new CustomEvent("dl-depot", { detail: { list } }));
+  }, (err) => console.warn("[DormLoop] depot", err)));
 });
 
-window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, setMember, setPromo, saveAIUsage, setDorm, setSaved, addView, setMoveOut, loadMore, ensure };
+window.DL_DB = { publish, update, setOff, getPhotos, remove, setNick, buyPlan, setBuyback, bbSent, bbCancel, depotBuy, setDorm, setSaved, addView, setMoveOut, loadMore, ensure };
 window.dispatchEvent(new Event("dl-db-ready"));

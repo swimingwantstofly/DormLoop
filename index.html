@@ -90,11 +90,6 @@ button{cursor:pointer}
 .hero p{margin:0;font-size:13px;color:var(--on-teal)}
 .hero button{margin-top:6px;align-self:flex-start;height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--teal-deep);font-size:14px;font-weight:700}
 .hero svg.art{position:absolute;right:6px;bottom:0}
-.promos{margin:16px 0 0;padding:0 16px 4px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
-.promos::-webkit-scrollbar{display:none}
-.promos>button{flex:0 0 calc((100% - 20px) / 3.2);scroll-snap-align:start}
-.promos button{height:108px;border:1px solid var(--line);background:var(--card);padding:12px;border-radius:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:900;line-height:1.3;color:var(--ink)}
-.promos i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
 .chips{margin-top:18px;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--chip);background:var(--card);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -275,28 +270,9 @@ h4{margin:4px 0 0;font-size:16px;font-weight:900}
 .toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(30,42,58,.3);z-index:20}
 
 /* ===== v2：會員搶先看、手續費、AI 瑕疵標記 ===== */
-.early{margin:18px 0 0;padding:14px 0 14px;background:linear-gradient(180deg,#FFF6E0,#FFFBF2);border-block:1px solid #F6E3B4}
-.early .eh{display:flex;align-items:center;justify-content:space-between;margin:0 16px 10px;gap:8px}
-.early .eh b{font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
-.early .eh small{font-size:12px;color:var(--muted)}
-.early .row2{display:flex;gap:10px;overflow-x:auto;padding:0 16px 2px;scrollbar-width:none}
-.ecard{flex:0 0 150px;border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;font:inherit;color:inherit}
-.ecard .th{height:96px;display:grid;place-items:center;color:var(--muted);position:relative}
-.ecard.locked .th>svg{filter:blur(5px);opacity:.6}
-.ecard .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);font-size:12px;font-weight:700}
-.ecard .lk i{width:34px;height:34px;border-radius:17px;background:var(--ink);color:#fff;display:grid;place-items:center}
-.ecard .mt{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
-.ecard .mt .name{font-size:13px;font-weight:700}
-.ecard.locked .mt .name{filter:blur(3.5px)}
-.ecard .mt .sub{font-size:12px;color:var(--muted)}
 .mtag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;background:var(--yellow);color:var(--ink);padding:2px 7px;border-radius:999px;position:absolute;top:8px;left:8px}
 .backdrop{position:absolute;inset:0;background:rgba(30,42,58,.45);z-index:40;display:flex;align-items:flex-end}
 .msheet{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
-.msheet .pass{border-radius:18px;background:var(--teal-deep);color:#fff;padding:18px;position:relative;overflow:hidden}
-.msheet .pass small{font-size:12px;color:var(--on-teal);font-weight:700;letter-spacing:.04em}
-.msheet .pass h3{margin:4px 0 2px;font-size:22px;font-weight:900}
-.msheet .pass .pr{font-size:28px;font-weight:900;color:var(--yellow)}
-.msheet .pass .pr span{font-size:14px;color:#fff;font-weight:700}
 .msheet ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .msheet li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .msheet li i{flex-shrink:0;width:26px;height:26px;border-radius:13px;background:var(--mint);color:var(--teal-deep);display:grid;place-items:center}
@@ -471,19 +447,57 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nickrow .ok{background:var(--teal-deep);color:#fff}
 .nickrow .no{background:var(--soft);color:var(--ink-2)}
 
-/* ===== 首頁推薦位（會員專屬）===== */
-.promos .pitem{padding:0;overflow:hidden;justify-content:flex-start;position:relative;gap:0}
-.promos .pitem .pimg{height:64px;width:100%;position:relative;display:grid;place-items:center;color:var(--muted)}
-.promos .pitem .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promos .pitem .pmeta{padding:6px 8px;display:flex;flex-direction:column;gap:1px;min-width:0;width:100%;box-sizing:border-box}
-.promos .pitem .pmeta b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.promos .pitem .pmeta span{font-size:12px;font-weight:800;color:var(--teal-deep)}
-.promos .ptag{position:absolute;top:5px;left:5px;z-index:1;font-size:10px;font-weight:800;background:var(--yellow);color:var(--ink);padding:1px 6px;border-radius:999px;display:flex;align-items:center;gap:2px}
-.promos .pempty{border:1.5px dashed #E6CF92;background:#FFFBEF}
-.promos .pempty small{font-size:11px;font-weight:500;color:var(--muted);display:block;margin-top:2px}
-.promohd{margin:16px 16px -6px;display:flex;align-items:baseline;justify-content:space-between}
-.promohd b{font-size:14px;display:flex;align-items:center;gap:4px}
-.promohd small{font-size:12px;color:var(--muted)}
+/* ===== 上架方案、面交時段、平台收購 ===== */
+.planbar{margin:16px 16px 0;width:calc(100% - 32px)}
+.memcard .go{margin-left:auto;flex-shrink:0;align-self:center}
+.plans{display:flex;flex-direction:column;gap:8px}
+.plan{display:flex;align-items:center;gap:12px;border:1.5px solid var(--chip);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;position:relative}
+.plan[aria-checked="true"]{border-color:var(--teal-deep);background:var(--mint)}
+.plan .rd{flex-shrink:0;width:20px;height:20px;border-radius:10px;border:2px solid var(--chip);display:grid;place-items:center}
+.plan[aria-checked="true"] .rd{border-color:var(--teal-deep)}
+.plan[aria-checked="true"] .rd::after{content:'';width:10px;height:10px;border-radius:5px;background:var(--teal-deep)}
+.plan .nm{flex:1;display:flex;flex-direction:column;gap:2px}
+.plan .nm b{font-size:15px}
+.plan .nm small{font-size:12px;color:var(--muted)}
+.plan .pr{font-size:18px;font-weight:900;color:var(--teal-deep)}
+.plan .best{position:absolute;top:-9px;right:12px;font-size:11px;font-weight:800;background:var(--yellow);color:var(--ink);padding:1px 8px;border-radius:999px}
+.msheet .lead{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.msheet .warn{margin:0;font-size:14px;font-weight:800;color:#A3324A}
+.slotrow{display:grid;grid-template-columns:1fr auto 1fr 36px;gap:6px;align-items:center;padding:8px;border-radius:12px;background:var(--card);border:1.5px solid var(--chip)}
+.slotrow input[data-sf="d"]{grid-column:1/4}
+.slotrow input[data-sf="s"]{grid-row:2;grid-column:1}
+.slotrow .dash{grid-row:2;grid-column:2}
+.slotrow input[data-sf="e"]{grid-row:2;grid-column:3}
+.slotrow button{grid-row:1;grid-column:4}
+.slotrow input{min-width:0;width:100%;box-sizing:border-box;height:42px;border-radius:10px;border:1.5px solid var(--chip);background:var(--card);padding:0 6px;font-size:14px;color:var(--ink)}
+.slotrow .dash{color:var(--muted);font-size:13px}
+.slotrow button{width:36px;height:36px;border-radius:18px;border:0;background:var(--soft);color:var(--muted);display:grid;place-items:center;padding:0}
+.slotadd{min-height:40px;border:1.5px dashed var(--chip);background:transparent;border-radius:12px;font-weight:700;font-size:14px;color:var(--teal-deep)}
+.slots .other{grid-column:1/-1}
+.bqbar{background:#FEF3D9;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.bqbar b{font-size:14px}
+.bqbar button{align-self:flex-start;border:0;background:var(--card);border-radius:999px;font-weight:700;font-size:13px;min-height:32px;padding:0 12px;color:var(--ink)}
+.bcard.off{opacity:.55}
+.bcard .bon{align-self:flex-start;min-height:30px;border-radius:999px;border:1.5px solid var(--chip);background:var(--card);font-size:12px;font-weight:700;padding:0 10px;display:flex;align-items:center;gap:4px}
+.bcard .bon[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.bbcard{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px;background:var(--mint);border:1.5px solid #BFE6E0;width:100%;text-align:left;font:inherit;color:inherit}
+.bbcard i{flex-shrink:0;width:38px;height:38px;border-radius:19px;background:var(--teal);color:#fff;display:grid;place-items:center}
+.bbcard b{display:block;font-size:15px}
+.bbcard span{font-size:12px;color:var(--muted)}
+.bbrules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.bbpick{display:flex;align-items:center;gap:12px;border:1.5px solid var(--chip);background:var(--card);border-radius:14px;padding:8px;text-align:left;font:inherit;color:inherit;width:100%}
+.bbpick[aria-pressed="true"]{border-color:var(--teal-deep)}
+.bbres{border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bbres.ok{background:var(--mint)}
+.bbres.no{background:#FDE7EC}
+.bbres.busy{background:var(--card);flex-direction:row;align-items:center;font-weight:700}
+.bbres .amt{font-size:28px;font-weight:900;color:var(--teal-deep)}
+.bbres small{font-size:12px;color:var(--muted)}
+.bbsteps{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dpcode{display:flex;gap:6px;justify-content:center}
+.dpcode span{width:44px;height:54px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px;font-weight:900}
+.bbtag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;background:var(--teal-deep);color:#fff;padding:2px 8px;border-radius:999px}
+
 .unlist.on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 
 /* ===== AI 次數、多件連拍 ===== */
@@ -578,7 +592,7 @@ zh:{
   me_name:'申惟旻',me_initial:'旻',me_sub:'男七舍 3F · 政大認證',
   cd_label:'距離退宿還有',cd_time:'2 天 14 小時',mo_unset_l:'你的退宿時間',mo_unset:'還沒設定',mo_set:'設定退宿時間',mo_edit:'改時間',mo_save:'儲存',mo_clear:'清除',mo_cancel:'取消',mo_past:'已經過了退宿時間',mo_dhm:(d,h)=>`${d} 天 ${h} 小時`,mo_hm:(h,m)=>`${h} 小時 ${m} 分`,mo_need:'請先選日期和時間',t_mo:'已儲存退宿時間',mo_when:s=>`退宿：${s}`,cd_bundled:'打包 8 折進行中，已推播給同棟同學',cd_unsold:n=>`還有 ${n} 件未售出`,
   bundle_on:'打包 8 折進行中 ✓（點擊取消）',bundle_off:'一鍵打包 8 折出清',
-  my_listings:'我的上架',promo_h:'會員推薦',promo_sub:'會員可以把商品推薦 24 小時',promo_tag:'推薦',promo_empty:'放上你的<br>商品',promo_swipe:n=>`共 ${n} 件，左右滑看更多`,promo_btn_left:h=>`推薦中 ${h}h`,promo_empty_sub:'會員專屬',promo_btn:'推薦',promo_btn_on:'推薦中',t_promo_on:'已放上首頁推薦 24 小時',t_promo_off:'已取消推薦',t_promo_how:'到「我的上架」按「推薦」，就能把商品放上首頁',nick_edit:'改暱稱',nick_ph:'輸入暱稱（最多 20 字）',nick_save:'儲存',nick_cancel:'取消',t_nick:'已更新暱稱',nick_empty:'暱稱不能空白',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
+  my_listings:'我的上架',nick_edit:'改暱稱',nick_ph:'輸入暱稱（最多 20 字）',nick_save:'儲存',nick_cancel:'取消',t_nick:'已更新暱稱',nick_empty:'暱稱不能空白',no_listings:'還沒有上架的商品，按下方的「拍照賣」開始吧！',my_orders:'我的訂單',orders_n:n=>`${n} 筆 ›`,
   deal_none:'選擇退宿出清方式',deal_opts:[['0.8','8 折出清'],['0.5','5 折出清'],['0','免費送出']],suggest:'剩不到 3 天，建議全部 5 折',suggest_btn:'套用',tag_suggest:'建議',deal_cancel:'取消優惠',
   deal_on:{'0.8':'8 折出清中','0.5':'5 折出清中','0':'免費送出中'},deal_hint:n=>`點左邊的圓圈選擇要打折的商品（已選 ${n} 件）`,off_tag:r=>r===0?'免費':`${Math.round(r*10)} 折`,cd_deal:l=>`${l}，已推播給同棟同學`,
   t_deal:(l,d)=>`已推播「${l}」給${d||'同棟'}的同學`,free:'免費',
@@ -599,7 +613,7 @@ zh:{
   back:'返回',sell_title:'拍照上架',cam_denied:'沒有相機權限。請在瀏覽器設定裡允許這個網站使用相機，或改從相簿選照片。',cam_fail:'相機開不起來（要用 https 網址，而且裝置要有鏡頭），可以改從相簿選照片。',cam_album:'相簿',shot_opt:'選填',shots_done:'完成拍攝 ›',need_req:'正面和背面一定要拍喔',cam_wait:'相機還在準備，稍等一下，或改從相簿選',shots_aria:'拍攝步驟',retake:'（已拍，點擊重拍）',
   done_h:n=>`拍好 ${n} 張照片了！`,done_p:'AI 已辨識品項、尺寸與使用狀況，<br>下一步幫你確認商品資訊。',
   to_review:'下一步：確認資訊',reshoot:'重新拍攝',shutter:'拍照',skip:'略過 ›',
-  review_title:'確認商品資訊',view_fail:'觀看次數沒有存到（Firebase 規則可能還沒發布）',price_basis:(n,b)=>`AI 估計${b?`「${b}」`:'這件東西'}全新約 NT$ ${n}，再依使用狀況打折。`,views_n:n=>`${n} 次觀看`,hot_empty:'還沒有人看過商品。多逛逛，熱門好物就會出現在這裡！',hot_rank:n=>`熱門 No.${n}`,loading_items:'商品載入中…',items_err:'商品載入失敗，請重新整理再試一次。',dorm_title:'設定你的宿舍',dorm_lead:'選你住的那一棟。你上架的商品會標上棟別，同棟的同學下樓就能面交。',dorm_area:{zq:'自強宿舍區（山上）',zj:'莊敬宿舍區（山下）'},dorm_name:b=>b,dorm_bld:'宿舍棟別',dorm_bld_ph:'例如：自強十舍',dorm_floor:'樓層',dorm_floor_opt:n=>`${n} 樓`,dorm_save:'儲存',dorm_privacy:'只會顯示棟別，不會顯示樓層和房號。之後可以在「我的」修改。',dorm_need:'請選擇宿舍',t_dorm:'已設定宿舍',dorm_edit:'改宿舍',dorm_unset:'還沒設定宿舍',same_bldg:' · 同棟',dorm_unknown:'未標示宿舍',all_dorms:'全部宿舍',mode_single:'單件・引導拍',mode_batch:'多件連拍',batch_label:'多件連拍：每件東西拍一張',batch_hint:'對準一件家具按快門，再換下一件',batch_n:n=>`已拍 ${n} 件`,batch_done:'交給 AI',batch_title:n=>`一次上架 ${n} 件`,batch_ai:'AI 分析中…',batch_ok:'AI 已填好，請確認',batch_fail:'AI 沒成功，請自己填',batch_pub:n=>`全部上架（${n} 件）`,batch_pubbing:(i,n)=>`上架中 ${i} / ${n}…`,t_batch_done:n=>`已上架 ${n} 件商品！`,batch_name_ph:'品名',batch_note:'會員專屬：一次拍完整間宿舍，AI 逐件幫你填好。',batch_album:'相簿多選',ai_left:n=>`本月還剩 ${n} 次免費 AI`,ai_quota_out:'本月 3 次免費 AI 估價用完了。加入搬家週通行證可以無限使用，或先自己填寫。',ai_quota_join:'加入通行證',edit:'編輯',edit_title:'編輯商品',edit_save:'儲存變更',edit_note:'照片不能修改；想換照片的話，請下架後重新上架。',t_saved_edit:'已更新商品資訊',edit_reserved:'這件商品已有人預約，改價格前建議先私訊買家說一聲。',rate_h:'幫這次交易評分',rate_sub_buyer:'賣家東西跟描述一樣嗎？面交準時嗎？',rate_sub_seller:'買家準時、好溝通嗎？',rate_ph:'想說點什麼嗎？（選填）',rate_send:'送出評分',rate_need:'請先點選星星',t_rated:'謝謝你的評分！',rated_you:'你的評分',no_rating:'尚無評分',zoom_lbl:'縮放',inapp_h:'請改用 Safari 或 Chrome 開啟',inapp_p:'你現在在 LINE／IG 等 App 裡面的瀏覽器，Google 不允許在這裡登入。請點右上或右下角的「⋯」，選「用瀏覽器開啟」。',inapp_copy:'複製網址',t_copied:'已複製網址，貼到 Safari 或 Chrome 打開',chat_ph:'輸入訊息…',send:'送出',ord_st:{requested:'等待賣家確認',confirmed:'已確認，等待面交',done:'交易完成',cancelled:'已取消'},ord_slot:'面交時間',act_confirm:'確認預約',act_decline:'婉拒',act_cancel:'取消預約',code_buyer:'你的取貨碼',code_buyer_note:'面交拿到東西時，把這 4 個數字給賣家看。賣家輸入後交易就完成。',code_seller:'輸入買家的取貨碼',code_seller_note:'東西交給買家時，請買家給你看 4 位數取貨碼，輸入後交易完成。',act_complete:'完成交易',t_wrong_code:'取貨碼不對，請再確認一次',t_done:'交易完成！',t_req_sent:'已送出預約，等賣家確認',t_confirmed:'已確認預約',t_cancelled:'已取消',own_item:'這是你上架的商品',see_order:'查看預約與私訊',no_threads:'還沒有對話。預約商品後，就能跟賣家私訊約面交地點。',first_msg:s=>`你好，我想預約 ${s} 面交，可以嗎？`,role_buyer:'你是買家',role_seller:'你是賣家',with_who:n=>`和 ${n}`,reserved_tag:'已預約',st_reqn:n=>`${n} 人預約`,st_reserved:'已預約',st_sold:'已售出',ord_err:'操作失敗：',need_login:'請先用政大帳號登入',ord_wait_buyer:'等賣家確認後，這裡會出現你的取貨碼。',ord_wait_seller:'確認後這件商品會顯示「已預約」，其他人就不能再預約。',done_note:'謝謝你讓家具繼續被使用 🌱',ord_wait_buyer:'賣家確認後，面交時掃賣家手機上的 QR Code，就能完成交易。',code_seller:'面交時讓買家掃這個 QR Code',code_seller_note:'買家拿到東西、掃了 QR Code，交易就會自動完成。掃不到的話，請買家輸入下面的 6 位數。',code_buyer:'拿到東西了嗎？',code_buyer_note:'檢查東西沒問題後，再掃賣家手機上的 QR Code，或輸入賣家的 6 位數。完成後就不能取消。',scan_btn:'掃描賣家的 QR Code',or_type:'或輸入賣家的 6 位數',act_received:'我收到了',t_wrong_code:'號碼不對，請再確認一次',scan_title:'對準賣家手機上的 QR Code',scan_close:'關閉',scan_wrong:'這不是這筆交易的 QR Code',scan_err:'相機開不起來，請改用輸入 6 位數',qr_loading:'QR Code 產生中…',t_uploading:'上架中，正在上傳照片…',t_pub_local:'還沒登入，商品只存在這台手機',t_pub_fail:'上架失敗：',db_err_rules:'雲端資料庫權限不足（安全規則還沒設定好）',db_err_nodb:'雲端資料庫還沒建立',db_err:'雲端連線有問題，請稍後再試',unlist:'下架',unlist_q:'確定要下架這件商品嗎？',t_unlisted:'已下架',ai_busy:'AI 正在看你的照片…',ai_busy_sub:'大約 5–15 秒，好了會自動幫你填好',ai_fail_banner:'AI 這次沒有成功，請自己填寫',ai_retry:'重新分析',ai_unavail:'AI 還在載入，這次請先自己填寫',ai_err:'AI 分析失敗，可以按「重新分析」或自己填寫',ai_err_setup:'AI 還沒在 Firebase 啟用（AI Logic）',ai_err_appcheck:'AI 被 App Check 擋下，需要設定 reCAPTCHA 金鑰',ai_err_quota:'AI 今天的免費額度用完了，請稍後再試',f_desc:'商品描述',ai_banner:'AI 已幫你填好，請確認後再上架',
+  review_title:'確認商品資訊',view_fail:'觀看次數沒有存到（Firebase 規則可能還沒發布）',price_basis:(n,b)=>`AI 估計${b?`「${b}」`:'這件東西'}全新約 NT$ ${n}，再依使用狀況打折。`,views_n:n=>`${n} 次觀看`,hot_empty:'還沒有人看過商品。多逛逛，熱門好物就會出現在這裡！',hot_rank:n=>`熱門 No.${n}`,loading_items:'商品載入中…',items_err:'商品載入失敗，請重新整理再試一次。',dorm_title:'設定你的宿舍',dorm_lead:'選你住的那一棟。你上架的商品會標上棟別，同棟的同學下樓就能面交。',dorm_area:{zq:'自強宿舍區（山上）',zj:'莊敬宿舍區（山下）'},dorm_name:b=>b,dorm_bld:'宿舍棟別',dorm_bld_ph:'例如：自強十舍',dorm_floor:'樓層',dorm_floor_opt:n=>`${n} 樓`,dorm_save:'儲存',dorm_privacy:'只會顯示棟別，不會顯示樓層和房號。之後可以在「我的」修改。',dorm_need:'請選擇宿舍',t_dorm:'已設定宿舍',dorm_edit:'改宿舍',dorm_unset:'還沒設定宿舍',same_bldg:' · 同棟',dorm_unknown:'未標示宿舍',all_dorms:'全部宿舍',mode_single:'單件・引導拍',mode_batch:'多件連拍',batch_label:'多件連拍：每件東西拍一張',batch_hint:'對準一件家具按快門，再換下一件',batch_n:n=>`已拍 ${n} 件`,batch_done:'交給 AI',batch_title:n=>`一次上架 ${n} 件`,batch_ai:'AI 分析中…',batch_ok:'AI 已填好，請確認',batch_fail:'AI 沒成功，請自己填',batch_pub:n=>`上架（${n} 件）`,batch_pubbing:(i,n)=>`上架中 ${i} / ${n}…`,t_batch_done:n=>`已上架 ${n} 件商品！`,batch_name_ph:'品名',batch_note:'一次拍完整間宿舍，AI 逐件幫你填好。每件會用掉 1 件上架額度。',batch_album:'相簿多選',edit:'編輯',edit_title:'編輯商品',edit_save:'儲存變更',edit_note:'照片不能修改；想換照片的話，請下架後重新上架。',t_saved_edit:'已更新商品資訊',edit_reserved:'這件商品已有人預約，改價格前建議先私訊買家說一聲。',rate_h:'幫這次交易評分',rate_sub_buyer:'賣家東西跟描述一樣嗎？面交準時嗎？',rate_sub_seller:'買家準時、好溝通嗎？',rate_ph:'想說點什麼嗎？（選填）',rate_send:'送出評分',rate_need:'請先點選星星',t_rated:'謝謝你的評分！',rated_you:'你的評分',no_rating:'尚無評分',zoom_lbl:'縮放',inapp_h:'請改用 Safari 或 Chrome 開啟',inapp_p:'你現在在 LINE／IG 等 App 裡面的瀏覽器，Google 不允許在這裡登入。請點右上或右下角的「⋯」，選「用瀏覽器開啟」。',inapp_copy:'複製網址',t_copied:'已複製網址，貼到 Safari 或 Chrome 打開',chat_ph:'輸入訊息…',send:'送出',ord_st:{requested:'等待賣家確認',confirmed:'已確認，等待面交',done:'交易完成',cancelled:'已取消'},ord_slot:'面交時間',act_confirm:'確認預約',act_decline:'婉拒',act_cancel:'取消預約',code_buyer:'你的取貨碼',code_buyer_note:'面交拿到東西時，把這 4 個數字給賣家看。賣家輸入後交易就完成。',code_seller:'輸入買家的取貨碼',code_seller_note:'東西交給買家時，請買家給你看 4 位數取貨碼，輸入後交易完成。',act_complete:'完成交易',t_wrong_code:'取貨碼不對，請再確認一次',t_done:'交易完成！',t_req_sent:'已送出預約，等賣家確認',t_confirmed:'已確認預約',t_cancelled:'已取消',own_item:'這是你上架的商品',see_order:'查看預約與私訊',no_threads:'還沒有對話。預約商品後，就能跟賣家私訊約面交地點。',first_msg:s=>`你好，我想預約 ${s} 面交，可以嗎？`,role_buyer:'你是買家',role_seller:'你是賣家',with_who:n=>`和 ${n}`,reserved_tag:'已預約',st_reqn:n=>`${n} 人預約`,st_reserved:'已預約',st_sold:'已售出',ord_err:'操作失敗：',need_login:'請先用政大帳號登入',ord_wait_buyer:'等賣家確認後，這裡會出現你的取貨碼。',ord_wait_seller:'確認後這件商品會顯示「已預約」，其他人就不能再預約。',done_note:'謝謝你讓家具繼續被使用 🌱',ord_wait_buyer:'賣家確認後，面交時掃賣家手機上的 QR Code，就能完成交易。',code_seller:'面交時讓買家掃這個 QR Code',code_seller_note:'買家拿到東西、掃了 QR Code，交易就會自動完成。掃不到的話，請買家輸入下面的 6 位數。',code_buyer:'拿到東西了嗎？',code_buyer_note:'檢查東西沒問題後，再掃賣家手機上的 QR Code，或輸入賣家的 6 位數。完成後就不能取消。',scan_btn:'掃描賣家的 QR Code',or_type:'或輸入賣家的 6 位數',act_received:'我收到了',t_wrong_code:'號碼不對，請再確認一次',scan_title:'對準賣家手機上的 QR Code',scan_close:'關閉',scan_wrong:'這不是這筆交易的 QR Code',scan_err:'相機開不起來，請改用輸入 6 位數',qr_loading:'QR Code 產生中…',t_uploading:'上架中，正在上傳照片…',t_pub_local:'還沒登入，商品只存在這台手機',t_pub_fail:'上架失敗：',db_err_rules:'雲端資料庫權限不足（安全規則還沒設定好）',db_err_nodb:'雲端資料庫還沒建立',db_err:'雲端連線有問題，請稍後再試',unlist:'下架',unlist_q:'確定要下架這件商品嗎？',t_unlisted:'已下架',ai_busy:'AI 正在看你的照片…',ai_busy_sub:'大約 5–15 秒，好了會自動幫你填好',ai_fail_banner:'AI 這次沒有成功，請自己填寫',ai_retry:'重新分析',ai_unavail:'AI 還在載入，這次請先自己填寫',ai_err:'AI 分析失敗，可以按「重新分析」或自己填寫',ai_err_setup:'AI 還沒在 Firebase 啟用（AI Logic）',ai_err_appcheck:'AI 被 App Check 擋下，需要設定 reCAPTCHA 金鑰',ai_err_quota:'AI 今天的免費額度用完了，請稍後再試',f_desc:'商品描述',ai_banner:'AI 已幫你填好，請確認後再上架',
   f_name:'品名',f_cat:'分類',f_cond:'使用狀況',f_price:'售價（NT$）',f_price_note:'這只是 AI 依品項和狀況估算的建議價格，不是定價。請依物品實際狀況自己決定，可以直接修改上面的金額。',ai_tag:'AI 建議',
   f_place:'面交地點',place_note:'只會顯示棟別和樓層，不會顯示房號',publish:'上架',
   t_published:'已上架！同棟同學現在看得到了',draft_name:'木製雙層書架',untitled:'未命名商品',new_desc:'剛上架的商品，照片由引導拍照產生。',
@@ -609,12 +623,27 @@ zh:{
   intro_p:'退宿不丟家具，留給同棟的下一位。拍照就能上架，下樓就能取貨。',
   intro_li:['拍照上架，AI 幫你填好資訊','依宿舍與樓層找好物','4 位數取貨碼確認交貨'],
   intro_small:'示範原型：商品、價格與人名皆為範例資料。',
-  early_h:'會員搶先看',early_sub:'新品上架後 1 小時，只有會員看得到',early_lock:m=>`${m} 分鐘後公開`,early_tag:'搶先',
-  pass_kicker:'DORMLOOP 搬家週通行證',pass_h:'退宿季，搶先一步',pass_price:'NT$ 99',pass_per:' / 學期',pass_early:(d)=>`早鳥價（${d} 前）`,pass_orig:'原價',
-  pass_li:[['AI 無限次＋多件連拍','免費用戶每月 3 次 AI 估價；會員無限次，退宿週一次拍完整間宿舍'],['首頁推薦位','把商品放上首頁推薦 24 小時，次數不限']],
-  pass_join:p=>`加入通行證 ${p}`,co_h:'確認付款',co_item:'商品',co_name:e=>`搬家週通行證${e?'（早鳥）':''}`,co_term:'使用期間',co_term_v:'本學期',co_method:'付款方式',co_method_v:'示範付款（不會真的扣款）',co_total:'應付金額',co_pay:p=>`確認付款 ${p}`,co_back:'返回',co_busy:'付款處理中…',co_ok:'付款成功',co_ok_sub:'搬家週通行證已開通，AI 無限次、首頁推薦都可以用了。',co_start:'開始使用',co_order:n=>`訂單編號 ${n}`,mem_cancel:'取消會員',mem_cancel_q:'確定要取消搬家週通行證嗎？取消後 AI 會回到每月 3 次、推薦位也不能用。（示範付款不會退款）',t_mem_cancelled:'已取消會員',pay_login:'請先登入再付款',paid_rec:(a,n)=>`已付款 NT$ ${a}・訂單 ${n}`,pass_later:'先不用',t_joined:'已加入搬家週通行證',
-  mem_off:'加入搬家週通行證',mem_off_sub:m=>`${m} / 學期：AI 無限次、多件連拍、首頁推薦`,mem_on:'搬家週通行證 · 有效中',mem_on_sub:'本學期有效：AI 無限次、多件連拍、首頁推薦',
-  fee_item:'商品',fee_buyer:'手續費',fee_none:'不收',fee_member:'會員免收',fee_total:'合計',fee_note:'DormLoop 買賣都不收手續費，面交時直接付給賣家。',fee_freeitem:'免費物品不收',
+  plan_h:'想上架更多？',plan_sub:n=>n>0?`前 3 件免費，你還可以上架 ${n} 件・看上架方案`:'前 3 件免費已用完，購買方案就能繼續上架',plan_sub2:n=>`你還可以上架 ${n} 件・看上架方案`,
+  plans_out:'你的上架額度用完了',plans_lead:'每個帳號前 3 件免費。之後購買上架方案，每件都包含 AI 拍照辨識、自動估價和瑕疵標記。',
+  plans:[['小試身手',5,49],['整理一下',10,90],['整間清空',15,130]],plan_n:n=>`${n} 件`,plan_per:p=>`每件約 NT$ ${p}`,plan_best:'最划算',plan_note:'方案不會過期，用完再買就好。',plan_buy:(nm,p)=>`購買「${nm}」NT$ ${p}`,plans_later:'先不用',
+  co_h:'確認付款',co_item:'商品',co_method:'付款方式',co_method_v:'示範付款（不會真的扣款）',co_total:'應付金額',co_pay:p=>`確認付款 ${p}`,co_back:'返回',co_busy:'付款處理中…',co_ok:'付款成功',co_order:n=>`訂單編號 ${n}`,pay_login:'請先登入再付款',
+  co_plan_name:(nm,n)=>`上架方案「${nm}」・${n} 件`,co_plan_ok:n=>`已加入 ${n} 件上架額度，不會過期。`,co_plan_start:'開始上架',co_close:'完成',t_out:'上架額度用完了，購買方案就能繼續上架',
+  cred_h:n=>`還可以上架 ${n} 件`,cred_sub:'前 3 件免費，之後購買上架方案（含 AI 拍照辨識，不會過期）',cred_buy:'購買方案',pub_left:n=>`上架後會用掉 1 件額度（目前還剩 ${n} 件）`,
+  bq_h:(n,free)=>free?`免費上架只有 3 件，你還剩 ${n} 件`:`你的上架額度還剩 ${n} 件`,bq_p:'請勾選這次要上架的商品。其他的想一起上架，可以購買上架方案。',bq_on:'要上架',bq_off:'先不上架',bq_over:n=>`最多只能選 ${n} 件`,bq_plans:'看方案',
+  f_slots:'面交時間',slots_note:'加 1～5 個你方便的時段，買家會從裡面選一個。',slot_add:'＋ 新增時段',slot_del:'刪除這個時段',slot_date:'日期',slot_from:'開始時間',slot_to:'結束時間',slot_need:'請至少填好一個完整的面交時段（日期、開始和結束時間）',slot_bad:'結束時間要晚於開始時間',slot_max:'最多 5 個時段',
+  slot_other:'其他時間（跟賣家聊聊）',slot_other_short:'其他時間，私訊討論',first_msg_other:'你好，我想買這件，上面的時段我都不方便，可以約其他時間面交嗎？',slots_past:'賣家設定的時段都過了，選「其他時間」跟賣家約吧。',wd:['日','一','二','三','四','五','六'],fmt_slot:(m,d,w,a,b)=>`${m}/${d}（${w}）${a}–${b}`,batch_slots:'這批商品的面交時間',
+  bb_card_h:'來不及賣完？試試賣給平台',bb_card_p:'AI 幫你評估，可以收購的話馬上告訴你收購價。',bb_title:'賣給 DormLoop',bb_rules_h:'收購規則',
+  bb_rules:['只收每年開學都有人要的東西：檯燈、電風扇、椅子、書桌、收納櫃','破損、有明顯瑕疵或冷門的品項不收','收購價：你的上架價打 5 折','成立後把商品送到 Loop 站，工作人員點收後付款給你'],
+  bb_pick:'選一件想賣給平台的商品',bb_none:'目前沒有可以評估的商品（要是上架中、還沒被預約的商品）。',bb_busy:'AI 評估中…',bb_ok:'可以收購！',bb_price:'收購價',
+  bb_calc:p=>`上架價 NT$ ${p} 打 5 折`,bb_no:'這件暫時不收',
+  bb_r_cat:'冷門品項：目前只收檯燈、電風扇、椅子、書桌、收納櫃',bb_r_cond:'有明顯瑕疵或磨損，開學比較難賣出',bb_r_free:'免費送出的商品不收購',bb_r_req:'有人正在預約這件，先處理完預約再來',
+  bb_go:p=>`確定以 NT$ ${p} 賣給平台`,bb_go_q:p=>`確定以 NT$ ${p} 把這件賣給 DormLoop 嗎？成立後商品會改由平台販售，你就不用再面交了。`,bb_mine:'我的收購',
+  bb_st:{wait:'待送到 Loop 站',in:'等待工作人員點收',sold:'平台已售出'},bb_todo:'接下來：把商品送到 Loop 站',bb_pay_note:p=>`工作人員點收、確認狀況後，收購款 NT$ ${p} 會撥給你（示範付款，不會真的匯款）。`,
+  bb_sent:'我已送到 Loop 站',bb_cancel:'取消收購',bb_cancel_q:'確定要取消收購嗎？商品會回到你自己販售。',t_bb_ok:'收購成立！記得把商品送到 Loop 站',t_bb_sent:'已通知工作人員點收',t_bb_cancel:'已取消收購',bb_tag:'平台收購',bb_locked:'這件已經賣給平台，不能再修改或下架',
+  depot:'DormLoop 寄物站「Loop 站」',depot_short:'Loop 站',depot_place:'[地點待定]',depot_hours:'開放時間 [待定]',depot_slots:['開學週・平日 12:00–14:00','開學週・平日 17:00–20:00','開學週・週末 13:00–17:00'],
+  dp_box_p:'這件是平台收購的商品：先在平台付款，再到 Loop 站，現場會有工作人員帶你取貨。',dp_pick:'選擇取貨時段',dp_seller:'賣家 DormLoop 平台・商品狀況已檢查',dp_buy:p=>`付款並預約取貨 ${p}`,dp_co_slot:'取貨時段',dp_co_place:'取貨地點',
+  dp_ok:'付款成功，已預約取貨',dp_ok_sub:'到 Loop 站時，把取貨碼給工作人員看。',dp_code:'取貨碼',dp_mine:'Loop 站取貨',dp_paid:'已付款・查看取貨碼',dp_sold:'已售出',dp_fee_note:'在平台付款（示範付款，不會真的扣款），到 Loop 站取貨。',
+  fee_item:'商品',fee_buyer:'手續費',fee_none:'不收',fee_total:'合計',fee_note:'DormLoop 買賣都不收手續費，面交時直接付給賣家。',fee_freeitem:'免費物品不收',
   def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
   lv1:'輕微',lv2:'明顯',
   rev_def_h:n=>`AI 找到 ${n} 處瑕疵，已標在照片上`,rev_def_sub:'請確認是否正確，確認後會顯示在商品頁，買家比較放心。',def_yes:'是瑕疵',def_no:'不是',
@@ -644,7 +673,7 @@ en:{
   me_name:'Wei-Min Shen',me_initial:'W',me_sub:'Boys’ Dorm 7, 3F · NCCU verified',
   cd_label:'Move-out in',cd_time:'2 days 14 hrs',mo_unset_l:'Your move-out time',mo_unset:'Not set',mo_set:'Set move-out time',mo_edit:'Change',mo_save:'Save',mo_clear:'Clear',mo_cancel:'Cancel',mo_past:'Move-out time has passed',mo_dhm:(d,h)=>`${d} day${d===1?'':'s'} ${h} hr${h===1?'':'s'}`,mo_hm:(h,m)=>`${h} hr ${m} min`,mo_need:'Pick a date and time first',t_mo:'Move-out time saved',mo_when:s=>`Move-out: ${s}`,cd_bundled:'Bundle deal is live and sent to your building',cd_unsold:n=>`${n} items still unsold`,
   bundle_on:'Bundle 20% off is on ✓ (tap to cancel)',bundle_off:'Bundle everything at 20% off',
-  my_listings:'My listings',promo_h:'Member picks',promo_sub:'Members can feature an item for 24 hours',promo_tag:'Pick',promo_empty:'Feature<br>yours',promo_swipe:n=>`${n} featured, swipe for more`,promo_btn_left:h=>`Featured ${h}h`,promo_empty_sub:'Members only',promo_btn:'Feature',promo_btn_on:'Featured',t_promo_on:'Featured on the home page for 24 hours',t_promo_off:'Removed from featured',t_promo_how:'Go to My listings and tap “Feature” to put an item on the home page',nick_edit:'Edit name',nick_ph:'Nickname (up to 20 characters)',nick_save:'Save',nick_cancel:'Cancel',t_nick:'Nickname updated',nick_empty:'Nickname can’t be empty',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
+  my_listings:'My listings',nick_edit:'Edit name',nick_ph:'Nickname (up to 20 characters)',nick_save:'Save',nick_cancel:'Cancel',t_nick:'Nickname updated',nick_empty:'Nickname can’t be empty',no_listings:'Nothing listed yet. Tap “Sell” below to start!',my_orders:'My orders',orders_n:n=>`${n} ›`,
   deal_none:'Choose a move-out deal',deal_opts:[['0.8','20% off'],['0.5','50% off'],['0','Give away free']],suggest:'Under 3 days left: we suggest 50% off',suggest_btn:'Apply',tag_suggest:'Suggested',deal_cancel:'Cancel deal',
   deal_on:{'0.8':'20% off','0.5':'50% off','0':'Giving away free'},deal_hint:n=>`Tap the circles to choose which items get the deal (${n} selected)`,off_tag:r=>r===0?'Free':`${Math.round((1-r)*100)}% off`,cd_deal:l=>`${l}, sent to your building`,
   t_deal:(l,d)=>`“${l}” sent to ${d||'your building'}`,free:'Free',
@@ -665,7 +694,7 @@ en:{
   back:'Back',sell_title:'Photo listing',cam_denied:'No camera permission. Allow this site to use the camera in your browser settings, or pick a photo from your album.',cam_fail:'The camera could not start (it needs an https address and a device with a camera). You can pick a photo from your album.',cam_album:'Album',shot_opt:'Optional',shots_done:'Done ›',need_req:'Front and back photos are required',cam_wait:'The camera is still starting. Wait a moment or pick from your album',shots_aria:'Photo steps',retake:' (taken, tap to retake)',
   done_h:n=>`${n} photos taken!`,done_p:'AI has recognised the item, size and condition.<br>Next, check the details.',
   to_review:'Next: check details',reshoot:'Retake all',shutter:'Take photo',skip:'Skip ›',
-  review_title:'Check your listing',view_fail:'View count not saved (Firebase rules may not be published yet)',price_basis:(n,b)=>`AI estimates ${b?`“${b}”`:'this item'} costs about NT$ ${n} new, then discounts it by condition. `,views_n:n=>`${n} view${n===1?'':'s'}`,hot_empty:'No views yet. Browse around and popular items will show up here!',hot_rank:n=>`Top ${n}`,loading_items:'Loading items…',items_err:'Couldn’t load items. Please refresh and try again.',dorm_title:'Set your dorm',dorm_lead:'Pick the building you live in. Your listings are tagged with it, so neighbours can pick up just downstairs.',dorm_area:{zq:'Ziqiang area (uphill)',zj:'Zhuangjing area (downhill)'},dorm_name:b=>b,dorm_bld:'Building',dorm_bld_ph:'e.g. Ziqiang 10',dorm_floor:'Floor',dorm_floor_opt:n=>`Floor ${n}`,dorm_save:'Save',dorm_privacy:'Only your building is shown, never your floor or room number. You can change it later in My page.',dorm_need:'Please choose your dorm',t_dorm:'Dorm saved',dorm_edit:'Change dorm',dorm_unset:'Dorm not set',same_bldg:' · your building',dorm_unknown:'Dorm not given',all_dorms:'All dorms',mode_single:'One item · guided',mode_batch:'Batch shoot',batch_label:'Batch: one photo per item',batch_hint:'Point at an item, tap the shutter, move to the next',batch_n:n=>`${n} item${n>1?'s':''} shot`,batch_done:'Send to AI',batch_title:n=>`List ${n} items at once`,batch_ai:'AI is analyzing…',batch_ok:'AI filled this in. Please check.',batch_fail:'AI failed. Please fill it in.',batch_pub:n=>`List all (${n})`,batch_pubbing:(i,n)=>`Listing ${i} / ${n}…`,t_batch_done:n=>`Listed ${n} items!`,batch_name_ph:'Item name',batch_note:'Members only: shoot your whole room, and AI fills in each item.',batch_album:'Pick photos',ai_left:n=>`${n} free AI use${n===1?'':'s'} left this month`,ai_quota_out:'You’ve used your 3 free AI estimates this month. Join the Move-out Pass for unlimited use, or fill it in yourself.',ai_quota_join:'Join the pass',edit:'Edit',edit_title:'Edit listing',edit_save:'Save changes',edit_note:'Photos can’t be changed. To use new photos, unlist and list it again.',t_saved_edit:'Listing updated',edit_reserved:'Someone has reserved this item. Message the buyer before changing the price.',rate_h:'Rate this deal',rate_sub_buyer:'Did the item match the listing? Was the seller on time?',rate_sub_seller:'Was the buyer on time and easy to talk to?',rate_ph:'Anything to add? (optional)',rate_send:'Submit rating',rate_need:'Tap a star first',t_rated:'Thanks for rating!',rated_you:'Your rating',no_rating:'No ratings yet',zoom_lbl:'Zoom',inapp_h:'Please open in Safari or Chrome',inapp_p:'You are in an in-app browser (LINE, Instagram…). Google doesn’t allow sign-in here. Tap “⋯” and choose “Open in browser”.',inapp_copy:'Copy link',t_copied:'Link copied. Paste it into Safari or Chrome.',chat_ph:'Type a message…',send:'Send',ord_st:{requested:'Waiting for seller',confirmed:'Confirmed, meet up next',done:'Completed',cancelled:'Cancelled'},ord_slot:'Pickup time',act_confirm:'Confirm',act_decline:'Decline',act_cancel:'Cancel request',code_buyer:'Your pickup code',code_buyer_note:'When you get the item, show these 4 digits to the seller. The deal completes when they enter it.',code_seller:'Enter the buyer’s pickup code',code_seller_note:'When you hand over the item, ask the buyer for their 4-digit code and enter it to complete the deal.',act_complete:'Complete',t_wrong_code:'Wrong code. Please check again.',t_done:'Deal completed!',t_req_sent:'Request sent. Waiting for the seller.',t_confirmed:'Request confirmed',t_cancelled:'Cancelled',own_item:'This is your listing',see_order:'View request & chat',no_threads:'No chats yet. Request an item to message the seller about where to meet.',first_msg:s=>`Hi! Can I pick this up ${s}?`,role_buyer:'You are the buyer',role_seller:'You are the seller',with_who:n=>`with ${n}`,reserved_tag:'Reserved',st_reqn:n=>`${n} request${n>1?'s':''}`,st_reserved:'Reserved',st_sold:'Sold',ord_err:'Something went wrong: ',need_login:'Please sign in with your NCCU account',ord_wait_buyer:'Your pickup code appears here once the seller confirms.',ord_wait_seller:'Once confirmed, the item shows as Reserved and others can’t request it.',done_note:'Thanks for giving this furniture another life 🌱',ord_wait_buyer:'Once the seller confirms, scan the QR code on their phone at pickup to complete the deal.',code_seller:'Let the buyer scan this QR code at pickup',code_seller_note:'When the buyer gets the item and scans this code, the deal completes. If scanning fails, they can type the 6-digit code below.',code_buyer:'Got the item?',code_buyer_note:'Check the item first, then scan the QR code on the seller’s phone or type their 6-digit code. This can’t be undone.',scan_btn:'Scan the seller’s QR code',or_type:'or type the seller’s 6-digit code',act_received:'I got it',t_wrong_code:'Wrong code. Please check again.',scan_title:'Point at the QR code on the seller’s phone',scan_close:'Close',scan_wrong:'This QR code is for a different deal',scan_err:'Camera unavailable. Type the 6-digit code instead.',qr_loading:'Making QR code…',t_uploading:'Publishing and uploading photos…',t_pub_local:'Not signed in. This item is only saved on this phone.',t_pub_fail:'Publishing failed: ',db_err_rules:'No permission for the cloud database (security rules not set up)',db_err_nodb:'The cloud database has not been created yet',db_err:'Cloud connection problem. Try again later.',unlist:'Unlist',unlist_q:'Unlist this item?',t_unlisted:'Unlisted',ai_busy:'AI is looking at your photos…',ai_busy_sub:'About 5–15 seconds. It fills everything in for you.',ai_fail_banner:'AI didn’t work this time. Please fill it in yourself.',ai_retry:'Try again',ai_unavail:'AI is still loading. Please fill this in yourself.',ai_err:'AI analysis failed. Tap “Try again” or fill it in yourself.',ai_err_setup:'AI is not enabled in Firebase yet (AI Logic)',ai_err_appcheck:'AI was blocked by App Check. A reCAPTCHA key is needed.',ai_err_quota:'The free AI quota is used up for now. Try again later.',f_desc:'Description',ai_banner:'AI filled this in. Check it before you publish.',
+  review_title:'Check your listing',view_fail:'View count not saved (Firebase rules may not be published yet)',price_basis:(n,b)=>`AI estimates ${b?`“${b}”`:'this item'} costs about NT$ ${n} new, then discounts it by condition. `,views_n:n=>`${n} view${n===1?'':'s'}`,hot_empty:'No views yet. Browse around and popular items will show up here!',hot_rank:n=>`Top ${n}`,loading_items:'Loading items…',items_err:'Couldn’t load items. Please refresh and try again.',dorm_title:'Set your dorm',dorm_lead:'Pick the building you live in. Your listings are tagged with it, so neighbours can pick up just downstairs.',dorm_area:{zq:'Ziqiang area (uphill)',zj:'Zhuangjing area (downhill)'},dorm_name:b=>b,dorm_bld:'Building',dorm_bld_ph:'e.g. Ziqiang 10',dorm_floor:'Floor',dorm_floor_opt:n=>`Floor ${n}`,dorm_save:'Save',dorm_privacy:'Only your building is shown, never your floor or room number. You can change it later in My page.',dorm_need:'Please choose your dorm',t_dorm:'Dorm saved',dorm_edit:'Change dorm',dorm_unset:'Dorm not set',same_bldg:' · your building',dorm_unknown:'Dorm not given',all_dorms:'All dorms',mode_single:'One item · guided',mode_batch:'Batch shoot',batch_label:'Batch: one photo per item',batch_hint:'Point at an item, tap the shutter, move to the next',batch_n:n=>`${n} item${n>1?'s':''} shot`,batch_done:'Send to AI',batch_title:n=>`List ${n} items at once`,batch_ai:'AI is analyzing…',batch_ok:'AI filled this in. Please check.',batch_fail:'AI failed. Please fill it in.',batch_pub:n=>`Publish (${n})`,batch_pubbing:(i,n)=>`Listing ${i} / ${n}…`,t_batch_done:n=>`Listed ${n} items!`,batch_name_ph:'Item name',batch_note:'Shoot your whole room and AI fills in each item. Each item uses 1 listing.',batch_album:'Pick photos',edit:'Edit',edit_title:'Edit listing',edit_save:'Save changes',edit_note:'Photos can’t be changed. To use new photos, unlist and list it again.',t_saved_edit:'Listing updated',edit_reserved:'Someone has reserved this item. Message the buyer before changing the price.',rate_h:'Rate this deal',rate_sub_buyer:'Did the item match the listing? Was the seller on time?',rate_sub_seller:'Was the buyer on time and easy to talk to?',rate_ph:'Anything to add? (optional)',rate_send:'Submit rating',rate_need:'Tap a star first',t_rated:'Thanks for rating!',rated_you:'Your rating',no_rating:'No ratings yet',zoom_lbl:'Zoom',inapp_h:'Please open in Safari or Chrome',inapp_p:'You are in an in-app browser (LINE, Instagram…). Google doesn’t allow sign-in here. Tap “⋯” and choose “Open in browser”.',inapp_copy:'Copy link',t_copied:'Link copied. Paste it into Safari or Chrome.',chat_ph:'Type a message…',send:'Send',ord_st:{requested:'Waiting for seller',confirmed:'Confirmed, meet up next',done:'Completed',cancelled:'Cancelled'},ord_slot:'Pickup time',act_confirm:'Confirm',act_decline:'Decline',act_cancel:'Cancel request',code_buyer:'Your pickup code',code_buyer_note:'When you get the item, show these 4 digits to the seller. The deal completes when they enter it.',code_seller:'Enter the buyer’s pickup code',code_seller_note:'When you hand over the item, ask the buyer for their 4-digit code and enter it to complete the deal.',act_complete:'Complete',t_wrong_code:'Wrong code. Please check again.',t_done:'Deal completed!',t_req_sent:'Request sent. Waiting for the seller.',t_confirmed:'Request confirmed',t_cancelled:'Cancelled',own_item:'This is your listing',see_order:'View request & chat',no_threads:'No chats yet. Request an item to message the seller about where to meet.',first_msg:s=>`Hi! Can I pick this up ${s}?`,role_buyer:'You are the buyer',role_seller:'You are the seller',with_who:n=>`with ${n}`,reserved_tag:'Reserved',st_reqn:n=>`${n} request${n>1?'s':''}`,st_reserved:'Reserved',st_sold:'Sold',ord_err:'Something went wrong: ',need_login:'Please sign in with your NCCU account',ord_wait_buyer:'Your pickup code appears here once the seller confirms.',ord_wait_seller:'Once confirmed, the item shows as Reserved and others can’t request it.',done_note:'Thanks for giving this furniture another life 🌱',ord_wait_buyer:'Once the seller confirms, scan the QR code on their phone at pickup to complete the deal.',code_seller:'Let the buyer scan this QR code at pickup',code_seller_note:'When the buyer gets the item and scans this code, the deal completes. If scanning fails, they can type the 6-digit code below.',code_buyer:'Got the item?',code_buyer_note:'Check the item first, then scan the QR code on the seller’s phone or type their 6-digit code. This can’t be undone.',scan_btn:'Scan the seller’s QR code',or_type:'or type the seller’s 6-digit code',act_received:'I got it',t_wrong_code:'Wrong code. Please check again.',scan_title:'Point at the QR code on the seller’s phone',scan_close:'Close',scan_wrong:'This QR code is for a different deal',scan_err:'Camera unavailable. Type the 6-digit code instead.',qr_loading:'Making QR code…',t_uploading:'Publishing and uploading photos…',t_pub_local:'Not signed in. This item is only saved on this phone.',t_pub_fail:'Publishing failed: ',db_err_rules:'No permission for the cloud database (security rules not set up)',db_err_nodb:'The cloud database has not been created yet',db_err:'Cloud connection problem. Try again later.',unlist:'Unlist',unlist_q:'Unlist this item?',t_unlisted:'Unlisted',ai_busy:'AI is looking at your photos…',ai_busy_sub:'About 5–15 seconds. It fills everything in for you.',ai_fail_banner:'AI didn’t work this time. Please fill it in yourself.',ai_retry:'Try again',ai_unavail:'AI is still loading. Please fill this in yourself.',ai_err:'AI analysis failed. Tap “Try again” or fill it in yourself.',ai_err_setup:'AI is not enabled in Firebase yet (AI Logic)',ai_err_appcheck:'AI was blocked by App Check. A reCAPTCHA key is needed.',ai_err_quota:'The free AI quota is used up for now. Try again later.',f_desc:'Description',ai_banner:'AI filled this in. Check it before you publish.',
   f_name:'Item name',f_cat:'Category',f_cond:'Condition',f_price:'Price (NT$)',f_price_note:'This is only an AI suggestion based on the item and its condition, not a set price. Decide the final price yourself; you can edit it above.',ai_tag:'AI suggested',
   f_place:'Pickup spot',place_note:'Only the building and floor are shown, never the room number.',publish:'Publish',
   t_published:'Published! Your building can see it now.',draft_name:'Wooden 2-tier shelf',untitled:'Untitled item',new_desc:'Just listed. Photos taken with guided capture.',
@@ -675,12 +704,27 @@ en:{
   intro_p:'Don’t throw out your furniture when you move out. Pass it on to the next student in your building.',
   intro_li:['Snap photos, AI fills in the listing','Browse by dorm and floor','4-digit code confirms each handoff'],
   intro_small:'Demo prototype: items, prices and names are examples.',
-  early_h:'Members first',early_sub:'New listings are members-only for the first hour',early_lock:m=>`Public in ${m} min`,early_tag:'Early',
-  pass_kicker:'DORMLOOP MOVE-OUT PASS',pass_h:'Get there first this move-out season',pass_price:'NT$ 99',pass_per:' / semester',pass_early:(d)=>`Early bird (until ${d})`,pass_orig:'Regular',
-  pass_li:[['Unlimited AI + batch shoot','Free users get 3 AI estimates a month; members get unlimited, and can shoot a whole room at once'],['Home page spotlight','Feature items at the top of the home page for 24 hours, as often as you like']],
-  pass_join:p=>`Join for ${p}`,co_h:'Confirm payment',co_item:'Item',co_name:e=>`Move-out Pass${e?' (early bird)':''}`,co_term:'Valid for',co_term_v:'This semester',co_method:'Payment',co_method_v:'Demo payment (no real charge)',co_total:'Total',co_pay:p=>`Pay ${p}`,co_back:'Back',co_busy:'Processing…',co_ok:'Payment complete',co_ok_sub:'Your Move-out Pass is active: unlimited AI and home spotlight.',co_start:'Start using it',co_order:n=>`Order ${n}`,mem_cancel:'Cancel membership',mem_cancel_q:'Cancel your Move-out Pass? AI goes back to 3 uses a month and spotlight is turned off. (Demo payment: no refund)',t_mem_cancelled:'Membership cancelled',pay_login:'Please sign in before paying',paid_rec:(a,n)=>`Paid NT$ ${a} · order ${n}`,pass_later:'Not now',t_joined:'You joined the Move-out Pass',
-  mem_off:'Join the Move-out Pass',mem_off_sub:m=>`${m} / semester: unlimited AI, batch shoot, home spotlight`,mem_on:'Move-out Pass · Active',mem_on_sub:'Valid this semester: unlimited AI, batch shoot, home spotlight',
-  fee_item:'Item',fee_buyer:'Fee',fee_none:'None',fee_member:'Free for members',fee_total:'Total',fee_note:'DormLoop charges no fees. Pay the seller directly at pickup.',fee_freeitem:'No fee on free items',
+  plan_h:'Want to list more?',plan_sub:n=>n>0?`Your first 3 listings are free. ${n} left · see plans`:'Your 3 free listings are used up. Buy a plan to keep listing',plan_sub2:n=>`${n} listing${n===1?'':'s'} left · see plans`,
+  plans_out:'You have no listings left',plans_lead:'Every account gets 3 free listings. After that, buy a listing plan. Each listing includes AI photo recognition, price estimate and flaw markers.',
+  plans:[['Starter',5,49],['Tidy-up',10,90],['Clear-out',15,130]],plan_n:n=>`${n} listings`,plan_per:p=>`about NT$ ${p} each`,plan_best:'Best value',plan_note:'Plans never expire. Buy more when you run out.',plan_buy:(nm,p)=>`Buy “${nm}” NT$ ${p}`,plans_later:'Not now',
+  co_h:'Confirm payment',co_item:'Item',co_method:'Payment',co_method_v:'Demo payment (no real charge)',co_total:'Total',co_pay:p=>`Pay ${p}`,co_back:'Back',co_busy:'Processing…',co_ok:'Payment complete',co_order:n=>`Order ${n}`,pay_login:'Please sign in before paying',
+  co_plan_name:(nm,n)=>`“${nm}” plan · ${n} listings`,co_plan_ok:n=>`${n} listings added. They never expire.`,co_plan_start:'Start listing',co_close:'Done',t_out:'No listings left. Buy a plan to keep listing',
+  cred_h:n=>`${n} listing${n===1?'':'s'} left`,cred_sub:'First 3 are free, then buy a listing plan (includes AI photo recognition, never expires)',cred_buy:'Buy a plan',pub_left:n=>`Publishing uses 1 listing (${n} left now)`,
+  bq_h:(n,free)=>free?`Only 3 free listings. You have ${n} left`:`You have ${n} listing${n===1?'':'s'} left`,bq_p:'Tick the items to list now. To list the rest too, buy a listing plan.',bq_on:'List',bq_off:'Skip',bq_over:n=>`You can pick up to ${n}`,bq_plans:'See plans',
+  f_slots:'Pickup times',slots_note:'Add 1–5 times that work for you. The buyer picks one.',slot_add:'+ Add a time',slot_del:'Delete this time',slot_date:'Date',slot_from:'Start',slot_to:'End',slot_need:'Fill in at least one full pickup time (date, start and end)',slot_bad:'End time must be after start time',slot_max:'Up to 5 times',
+  slot_other:'Another time (message the seller)',slot_other_short:'Another time, by message',first_msg_other:'Hi! I’d like to buy this, but none of these times work for me. Could we meet at another time?',slots_past:'All of the seller’s times have passed. Pick “Another time” to arrange one.',wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],fmt_slot:(m,d,w,a,b)=>`${w} ${m}/${d} ${a}–${b}`,batch_slots:'Pickup times for these items',
+  bb_card_h:'Out of time? Sell it to us',bb_card_p:'AI checks your item and tells you right away if we can buy it, and for how much.',bb_title:'Sell to DormLoop',bb_rules_h:'What we buy',
+  bb_rules:['Only things students need every semester: desk lamps, fans, chairs, desks, storage cabinets','No broken, badly worn or niche items','Our price: 50% of your listed price','Bring the item to Loop Station. We pay you after staff check it in'],
+  bb_pick:'Pick an item to sell to DormLoop',bb_none:'No items to check (they must be listed and not reserved).',bb_busy:'AI is checking…',bb_ok:'We can buy this!',bb_price:'Our offer',
+  bb_calc:p=>`Your price NT$ ${p} × 50%`,bb_no:'We can’t buy this one',
+  bb_r_cat:'Not in demand: we only buy desk lamps, fans, chairs, desks and storage cabinets',bb_r_cond:'Visible flaws or wear make it hard to resell',bb_r_free:'We don’t buy items you are giving away free',bb_r_req:'Someone has requested this item. Deal with the request first',
+  bb_go:p=>`Sell to DormLoop for NT$ ${p}`,bb_go_q:p=>`Sell this item to DormLoop for NT$ ${p}? DormLoop will sell it from now on, so you won’t need to meet buyers.`,bb_mine:'Sold to DormLoop',
+  bb_st:{wait:'Bring to Loop Station',in:'Waiting for check-in',sold:'Resold by DormLoop'},bb_todo:'Next: bring the item to Loop Station',bb_pay_note:p=>`After staff check the item in, we pay you NT$ ${p} (demo payment, no real transfer).`,
+  bb_sent:'I dropped it off',bb_cancel:'Cancel sale',bb_cancel_q:'Cancel selling this to DormLoop? You will sell it yourself again.',t_bb_ok:'Deal! Remember to bring the item to Loop Station',t_bb_sent:'Staff will check it in',t_bb_cancel:'Sale to DormLoop cancelled',bb_tag:'DormLoop',bb_locked:'You sold this to DormLoop, so it can’t be edited or unlisted',
+  depot:'DormLoop storage, “Loop Station”',depot_short:'Loop Station',depot_place:'[Location TBD]',depot_hours:'Hours [TBD]',depot_slots:['Semester start · weekdays 12:00–14:00','Semester start · weekdays 17:00–20:00','Semester start · weekends 13:00–17:00'],
+  dp_box_p:'DormLoop bought this item. Pay in the app, then go to Loop Station and staff will hand it to you.',dp_pick:'Pick a pickup time',dp_seller:'Sold by DormLoop · condition checked',dp_buy:p=>`Pay & book pickup ${p}`,dp_co_slot:'Pickup time',dp_co_place:'Pickup at',
+  dp_ok:'Paid. Pickup booked',dp_ok_sub:'Show your pickup code to staff at Loop Station.',dp_code:'Pickup code',dp_mine:'Loop Station pickups',dp_paid:'Paid · see pickup code',dp_sold:'Sold',dp_fee_note:'Pay in the app (demo payment, no real charge), pick up at Loop Station.',
+  fee_item:'Item',fee_buyer:'Fee',fee_none:'None',fee_total:'Total',fee_note:'DormLoop charges no fees. Pay the seller directly at pickup.',fee_freeitem:'No fee on free items',
   def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
   lv1:'Minor',lv2:'Visible',
   rev_def_h:n=>`AI found ${n} flaw${n>1?'s':''} and marked ${n>1?'them':'it'} on the photo`,rev_def_sub:'Check they are right. Confirmed flaws show on the listing so buyers can trust it.',def_yes:'Flaw',def_no:'Not a flaw',
@@ -732,7 +776,7 @@ try{const v=localStorage.getItem('dormloop-lang');if(v==='en'||v==='zh')savedLan
 const S={lang:savedLang,tab:'home',view:null,itemId:null,slot:0,building:1,drop:false,homeTab:0,cat:'all',query:'',
   saved:(()=>{try{return (JSON.parse(localStorage.getItem('dl-saved')||'[]')||[]).map(String);}catch(e){return [];}})(),deal:null,dealOpen:false,moveOut:(()=>{try{return localStorage.getItem('dl-moveout')||'';}catch(e){return '';}})(),moEdit:false,method:'dorm',orders:[],
   mine:[],
-  shot:0,shots:[0,0,0,0,0],flash:false,draft:null,dorm:{bld:'',floor:0},bldg:null,batch:false,batchShots:[],batchItems:[],aiUse:{month:'',count:0},myRev:{},rateDraft:{stars:0,comment:''},userStats:{},zoom:1,cloudOrders:[],orderId:null,chat:null,codes:{},codeInput:'',chatDraft:'',pendingOpen:null,member:false,sheet:null,defOk:[1,1]};
+  shot:0,shots:[0,0,0,0,0],flash:false,draft:null,dorm:{bld:'',floor:0},bldg:null,batch:false,batchShots:[],batchItems:[],batchSlots:[],credits:{used:0,bought:0,loaded:false},depot:[],myRev:{},rateDraft:{stars:0,comment:''},userStats:{},zoom:1,cloudOrders:[],orderId:null,chat:null,codes:{},codeInput:'',chatDraft:'',pendingOpen:null,sheet:null,defOk:[1,1]};
 
 const T=()=>L[S.lang];
 const tx=v=>(v&&typeof v==='object')?v[S.lang]:v;
@@ -756,7 +800,7 @@ function persistSaved(){try{localStorage.setItem('dl-saved',JSON.stringify(S.sav
 const myDorm=()=>S.dorm.bld||'';
 /* 政大宿舍：自強宿舍區（山上）、莊敬宿舍區（山下） */
 const DORMS=[['zq',['自強一舍','自強二舍','自強三舍','自強四舍','自強五舍','自強六舍','自強七舍','自強八舍','自強九舍','自強十舍']],['zj',['莊敬一舍','莊敬二舍','莊敬三舍','莊敬九舍']]];
-const loc=it=>(it.dorm||T().dorm_unknown)+(S.dorm.bld&&it.bldg===S.dorm.bld?T().same_bldg:'');
+const loc=it=>it.bb?T().depot_short:(it.dorm||T().dorm_unknown)+(S.dorm.bld&&it.bldg===S.dorm.bld?T().same_bldg:'');
 const curBldg=()=>S.bldg===null?'':S.bldg;   // '' = 全部宿舍（首頁預設）
 const bldgLabel=b=>b||T().all_dorms;
 
@@ -839,60 +883,107 @@ function homeList(){
   if(!list.length) return head+`<p class="empty">${q?t.search_none:S.homeTab===1?t.hot_empty:t.empty_home}</p>`;
   return head+(fuzzy?`<p class="fuzzynote">${t.search_fuzzy}</p>`:'')+`<div class="grid">${list.map((it,ri)=>`<article class="card">
     <button class="open" data-act="open" data-id="${it.id}">
-      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span>${hasOff(it)?`<span class="offtag">${t.off_tag(it.off)}</span>`:""}${it.status==="reserved"?`<span class="mtag" style="top:auto;bottom:8px;background:var(--blue)">${t.reserved_tag}</span>`:(S.homeTab===1&&ri<3?`<span class="hotrank">${t.hot_rank(ri+1)}</span>`:"")}</span>
+      <span class="thumb" style="height:128px;background:${tint(it)}">${svg(I[it.cat],52,1.2)}${ph(it)}<span class="cond ${CONDCLS[it.cond]}">${t.cond[it.cond]}</span>${it.bb?`<span class="bbtag">${t.bb_tag}</span>`:''}${hasOff(it)?`<span class="offtag">${t.off_tag(it.off)}</span>`:""}${it.status==="reserved"?`<span class="mtag" style="top:auto;bottom:8px;background:var(--blue)">${t.reserved_tag}</span>`:(S.homeTab===1&&ri<3?`<span class="hotrank">${t.hot_rank(ri+1)}</span>`:"")}</span>
       <span class="meta"><span class="name">${esc(tx(it.name))}</span><span class="sub"><span>${loc(it)}</span>${it.cloud?`<span class="views">${svg(I.eye,13,2)}${it.views||0}</span>`:''}</span><span class="price">${priceHtml(it)}</span></span>
     </button>${heartBtn(it)}</article>`).join('')}</div>${S.itemsMore?`<button class="btn btn-line" data-act="more" style="width:100%;margin:14px 0 6px">${S.loadingMore?t.loading_more:t.load_more}</button>`:''}`;
 }
-/* 推薦位：每次推薦 24 小時，可以左右滑看全部，不限三個 */
-const PROMO_MS=24*3600*1000;
-const promoActive=it=>typeof it.promo==='number'&&Date.now()-it.promo<PROMO_MS;
-const promoLeftH=it=>Math.max(1,Math.ceil((PROMO_MS-(Date.now()-it.promo))/3600000));
-function promoSlots(){
-  const t=T();
-  const picks=items.filter(it=>it.cloud&&promoActive(it)&&it.status!=='sold').sort((a,b)=>b.promo-a.promo);
-  const card=it=>`<button class="pitem" data-act="open" data-id="${it.id}"><span class="ptag">${svg(I.crown,10,2.4)}${t.promo_tag}</span><span class="pimg" style="background:${tint(it)}">${svg(I[it.cat],28,1.3)}${ph(it)}</span><span class="pmeta"><b>${esc(tx(it.name))}</b><span>${hasOff(it)?(it.off===0?t.free:'NT$ '+priceOf(it)):'NT$ '+it.price}</span></span></button>`;
-  const empty=`<button class="pempty" data-act="promoadd"><i style="background:var(--yellow)">${svg(I.crown,20,2)}</i><span>${t.promo_empty}<small>${t.promo_empty_sub}</small></span></button>`;
-  // 推薦的商品全部排出來，最後放一格「放上你的商品」；少於三件時補滿三格
-  const n=Math.max(1,3-picks.length);
-  return `<div class="promohd"><b>${svg(I.crown,15,2.2)}${t.promo_h}</b><small>${picks.length>2?t.promo_swipe(picks.length):t.promo_sub}</small></div><div class="promos">${picks.map(card).join('')}${Array(n).fill(empty).join('')}</div>`;
+/* ---------- 上架額度：每個帳號前 3 件免費（下架也照算），之後買方案，方案不會過期 ---------- */
+const FREE_LIST=3;
+const credLeft=()=>(!S.user||!S.credits.loaded)?Infinity:Math.max(0,FREE_LIST+S.credits.bought-S.credits.used);
+const credLeftN=()=>{const n=credLeft();return n===Infinity?FREE_LIST:n;};
+const freeOnly=()=>!S.credits.bought;
+function planBar(){
+  const t=T();const n=credLeftN();
+  return `<button class="memcard planbar" data-act="plans"><i>${svg(I.spark,18,2)}</i><span><b>${t.plan_h}</b><span>${freeOnly()?t.plan_sub(n):t.plan_sub2(n)}</span></span></button>`;
 }
-function earlyStrip(){
-  const t=T();const list=items.filter(it=>it.early).sort((a,b)=>a.early-b.early);
-  if(!list.length)return '';
-  return `<section class="early" aria-label="${t.early_h}"><div class="eh"><b>${svg(I.crown,18,2)}${t.early_h}</b><small>${t.early_sub}</small></div>
-  <div class="row2">${list.map(it=>S.member
-    ?`<button class="ecard" data-act="open" data-id="${it.id}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="mtag">${svg(I.crown,11,2.2)}${t.early_tag}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`
-    :`<button class="ecard locked" data-act="member" aria-label="${t.early_h}: ${t.early_lock(it.early)}"><span class="th" style="background:${tint(it)}">${svg(I[it.cat],44,1.2)}<span class="lk"><i>${svg(I.lock,16,2.2)}</i>${t.early_lock(it.early)}</span></span><span class="mt"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price}</span></span></button>`).join('')}</div></section>`;
-}
-/* 通行證價格：早鳥價到 PASS.earlyUntil 那天為止（含當天），之後原價。改日期或價格只要改這裡 */
-const PASS={regular:99,early:69,earlyUntil:'2027-01-10'};
-function passPrice(){const end=new Date(PASS.earlyUntil+'T23:59:59+08:00');const early=Date.now()<=end.getTime();
-  const [y,m,d]=PASS.earlyUntil.split('-').map(Number);
-  return {early,price:early?PASS.early:PASS.regular,label:'NT$ '+(early?PASS.early:PASS.regular),until:S.lang==='zh'?`${m}/${d}`:`${m}/${d}`};}
-function memberSheet(){
-  const t=T();const ic=[I.cam,I.spark,I.check,I.box];
-  return `<div class="backdrop" data-act="closesheet"><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.pass_kicker}" data-act="noop">
-    <div class="pass"><small>${t.pass_kicker}</small><h3>${t.pass_h}</h3>${(()=>{const p=passPrice();return p.early?`<div style="font-size:12px;font-weight:800;color:var(--yellow);margin-top:2px">${t.pass_early(p.until)}</div><div class="pr">${p.label}<span>${t.pass_per}</span><s style="font-size:14px;color:#BFD8D5;margin-left:8px;font-weight:700">${t.pass_orig} NT$ ${PASS.regular}</s></div>`:`<div class="pr">${p.label}<span>${t.pass_per}</span></div>`;})()}
-    <svg style="position:absolute;right:-8px;bottom:-10px;opacity:.18" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="${I.crown}"/></svg></div>
-    <ul>${t.pass_li.map((x,i)=>`<li><i>${svg(ic[i],15,2.2)}</i><span><b>${x[0]}</b><span>${x[1]}</span></span></li>`).join('')}</ul>
-    <button class="btn btn-main" data-act="join" style="height:52px;font-size:16px">${t.pass_join(passPrice().label)}</button>
-    <button class="later" data-act="closesheet">${t.pass_later}</button>
+function plansSheet(){
+  const t=T();const sel=S.planSel??1;
+  return `<div class="backdrop" data-act="closesheet"><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.plan_h}" data-act="noop">
+    <h3 style="margin:0;font-size:20px">${t.plan_h}</h3>
+    ${S.planWhy==='out'?`<p class="warn">${t.plans_out}</p>`:''}
+    <p class="lead">${t.plans_lead}</p>
+    <div class="plans" role="radiogroup" aria-label="${t.plan_h}">${t.plans.map(([nm,n,pr],i)=>`<button type="button" class="plan" role="radio" aria-checked="${sel===i}" data-act="plansel" data-id="${i}"><span class="rd"></span><span class="nm"><b>${nm}・${t.plan_n(n)}</b><small>${t.plan_per((pr/n).toFixed(1).replace(/\.0$/,''))}</small></span><span class="pr">NT$ ${pr}</span>${i===t.plans.length-1?`<span class="best">${t.plan_best}</span>`:''}</button>`).join('')}</div>
+    <small style="font-size:12px;color:var(--muted)">${t.plan_note}</small>
+    <button class="btn btn-main" data-act="planbuy" style="height:52px;font-size:16px">${t.plan_buy(t.plans[sel][0],t.plans[sel][2])}</button>
+    <button class="later" data-act="closesheet">${t.plans_later}</button>
   </div></div>`;
 }
+/* 付款畫面（示範付款）：買上架方案，或買平台收購的商品（Loop 站取貨） */
+function coInfo(){const t=T();const c=S.co||{};
+  if(c.kind==='plan'){const [nm,n,pr]=t.plans[c.idx];return {rows:[[t.co_item,t.co_plan_name(nm,n)]],price:pr};}
+  const it=byId(c.itemId);if(!it)return null;
+  return {rows:[[t.co_item,esc(tx(it.name))],[t.dp_co_place,t.depot_short+'・'+t.depot_place],[t.dp_co_slot,esc(c.slot||'')]],price:priceOf(it)};
+}
 function checkoutSheet(){
-  const t=T(),p=passPrice(),st=S.coState||'confirm';
-  if(st==='done')return `<div class="backdrop"><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.co_ok}" data-act="noop" style="align-items:center;text-align:center;gap:10px">
+  const t=T(),st=S.coState||'confirm';const c=S.co||{};const plan=c.kind==='plan';
+  if(st==='done')return `<div class="backdrop"><div class="msheet" role="dialog" aria-modal="true" aria-label="${plan?t.co_ok:t.dp_ok}" data-act="noop" style="align-items:center;text-align:center;gap:10px">
     <span style="width:64px;height:64px;border-radius:32px;background:var(--mint);color:var(--teal-deep);display:grid;place-items:center;margin-top:6px">${svg(I.check,34,2.6)}</span>
-    <h3 style="margin:4px 0 0;font-size:22px">${t.co_ok}</h3><p style="margin:0;font-size:14px;color:var(--muted)">${t.co_ok_sub}</p>
-    <small style="font-size:12px;color:var(--muted)">${t.co_order(S.coNo||'')}・NT$ ${S.coAmt||p.price}</small>
-    <button class="btn btn-main" data-act="codone" style="height:52px;font-size:16px;width:100%;margin-top:6px">${t.co_start}</button></div></div>`;
-  const row=(k,v,b)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--chip);font-size:15px"><span style="color:var(--muted)">${k}</span><span style="text-align:right;${b?'font-weight:900;font-size:20px;color:var(--teal-deep)':'font-weight:700'}">${v}</span></div>`;
-  const busy=st==='busy';
+    <h3 style="margin:4px 0 0;font-size:22px">${plan?t.co_ok:t.dp_ok}</h3><p style="margin:0;font-size:14px;color:var(--muted)">${plan?t.co_plan_ok(t.plans[c.idx][1]):t.dp_ok_sub}</p>
+    ${plan?'':`<b style="font-size:14px">${t.dp_code}</b><div class="dpcode" aria-label="${t.dp_code} ${esc(S.coCode||'')}">${String(S.coCode||'').split('').map(d=>`<span>${esc(d)}</span>`).join('')}</div><small style="font-size:12px;color:var(--muted)">${t.depot}・${t.depot_place}${S.coSlot?'・'+esc(S.coSlot):''}</small>`}
+    <small style="font-size:12px;color:var(--muted)">${t.co_order(esc(S.coNo||''))}・NT$ ${S.coAmt||0}</small>
+    <button class="btn btn-main" data-act="codone" style="height:52px;font-size:16px;width:100%;margin-top:6px">${plan&&S.afterPlan==='sell'?t.co_plan_start:t.co_close}</button></div></div>`;
+  const info=coInfo();if(!info)return '';
+  const row=(k,v,b)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--chip);font-size:15px"><span style="color:var(--muted);flex-shrink:0">${k}</span><span style="text-align:right;${b?'font-weight:900;font-size:20px;color:var(--teal-deep)':'font-weight:700'}">${v}</span></div>`;
+  const busy=st==='busy';const label='NT$ '+info.price;
   return `<div class="backdrop" ${busy?'':'data-act="coback"'}><div class="msheet" role="dialog" aria-modal="true" aria-label="${t.co_h}" data-act="noop">
     <h3 style="margin:0;font-size:20px">${t.co_h}</h3>
-    <div>${row(t.co_item,'DormLoop '+t.co_name(p.early))}${row(t.co_term,t.co_term_v)}${row(t.co_method,t.co_method_v)}${row(t.co_total,p.label,1)}</div>
-    <button class="btn btn-main" data-act="copay" ${busy?'disabled aria-busy="true"':''} style="height:52px;font-size:16px">${busy?t.co_busy:t.co_pay(p.label)}</button>
+    <div>${info.rows.map(r=>row(r[0],r[1])).join('')}${row(t.co_method,t.co_method_v)}${row(t.co_total,label,1)}</div>
+    <button class="btn btn-main" data-act="copay" ${busy?'disabled aria-busy="true"':''} style="height:52px;font-size:16px">${busy?t.co_busy:t.co_pay(label)}</button>
     ${busy?'':`<button class="later" data-act="coback">${t.co_back}</button>`}
+  </div></div>`;
+}
+/* ---------- 面交時段：賣家上架時設定 1～5 個，買家從裡面選，或選「其他時間」私訊約 ---------- */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const slotEnd=x=>new Date(x.d+'T'+(x.e||x.s||'23:59')).getTime();
+function fmtSlot(x){const t=T();const d=new Date(x.d+'T00:00');if(isNaN(d))return '';return t.fmt_slot(d.getMonth()+1,d.getDate(),t.wd[d.getDay()],x.s,x.e);}
+function newSlot(list){const last=list[list.length-1];const base=last&&last.d?new Date(last.d+'T00:00'):new Date();if(isNaN(base))return {d:'',s:'19:00',e:'21:00'};base.setDate(base.getDate()+1);return {d:ymd(base),s:last?last.s:'19:00',e:last?last.e:'21:00'};}
+// 預設帶入上次用過、還沒過期的時段，連續上架好幾件不用每次重填
+function defaultSlots(){let v=[];try{v=JSON.parse(localStorage.getItem('dl-slots')||'[]')||[];}catch(e){}
+  v=v.filter(x=>x&&x.d&&slotEnd(x)>Date.now()).slice(0,5);return v.length?v.map(x=>({...x})):[newSlot([])];}
+function rememberSlots(list){try{localStorage.setItem('dl-slots',JSON.stringify(list));}catch(e){}}
+function cleanSlots(list){const t=T();const out=[];
+  for(const x of list||[]){if(!x.d&&!x.s&&!x.e)continue;if(!x.d||!x.s||!x.e)return {err:t.slot_need};if(x.e<=x.s)return {err:t.slot_bad};out.push({d:x.d,s:x.s,e:x.e});}
+  return out.length?{list:out.slice(0,5)}:{err:t.slot_need};}
+const slotList=k=>k==='draft'?(S.draft&&S.draft.slots):k==='edit'?(S.edit&&S.edit.slots):S.batchSlots;
+function slotEditor(key,list){const t=T();const today=ymd(new Date());
+  return `<div class="field"><span class="lbl">${t.f_slots}</span><small>${t.slots_note}</small>
+  ${list.map((x,i)=>`<div class="slotrow"><input type="date" min="${today}" data-sk="${key}" data-si="${i}" data-sf="d" value="${esc(x.d||'')}" aria-label="${t.slot_date} ${i+1}"><input type="time" data-sk="${key}" data-si="${i}" data-sf="s" value="${esc(x.s||'')}" aria-label="${t.slot_from} ${i+1}"><span class="dash">–</span><input type="time" data-sk="${key}" data-si="${i}" data-sf="e" value="${esc(x.e||'')}" aria-label="${t.slot_to} ${i+1}"><button type="button" data-act="slotdel" data-id="${key}|${i}" aria-label="${t.slot_del}">${svg(I.close,14,2.4)}</button></div>`).join('')}
+  ${list.length<5?`<button type="button" class="slotadd" data-act="slotadd" data-id="${key}">${t.slot_add}</button>`:''}</div>`;}
+// 買家看得到的時段：平台收購的商品用 Loop 站的開放時段；舊商品沒設定就用原本的時段
+function itemSlots(it){const t=T();
+  if(it.bb)return t.depot_slots;
+  if(!Array.isArray(it.slots))return t.slots;
+  return it.slots.filter(x=>slotEnd(x)>Date.now()).map(fmtSlot).filter(Boolean);}
+/* ---------- 平台收購：只收開學好賣的品類，收購價 = 上架價 × 5 折 ---------- */
+const BB_CATS=['lamp','chair','desk','cabinet'];
+const isFan=it=>/風扇|電扇|循環扇|立扇|桌扇|吊扇|\bfan\b/i.test([it.name&&it.name.zh,it.name&&it.name.en,it.kw].join(' '));
+function bbCheck(it){
+  if(S.cloudOrders.some(o=>o.itemId===it.id&&(o.status==='requested'||o.status==='confirmed')))return {r:'req'};
+  if(!(it.price>0)||it.off===0)return {r:'free'};
+  if(!(BB_CATS.includes(it.cat)||(it.cat==='fan'&&isFan(it))))return {r:'cat'};
+  if(it.cond==='worn'||(it.defects||[]).some(d=>d.lv===2))return {r:'cond'};
+  return {ok:true,price:Math.max(1,Math.round(it.price/2))};
+}
+const bbSt=it=>(it.status==='sold'||it.status==='reserved')?'sold':(it.bb&&it.bb.st==='in'?'in':'wait');
+function bbMine(it){const t=T();const st=bbSt(it);
+  return `<div class="box" style="gap:8px"><div style="display:flex;gap:10px;align-items:center"><span class="sq" style="width:48px;height:48px;background:${tint(it)}">${svg(I[it.cat],24,1.4)}${ph(it)}</span><span class="col" style="flex:1;min-width:0"><b>${esc(tx(it.name))}</b><span class="sub">${t.bb_price} NT$ ${it.bb.price}</span></span><span class="pill ${st==='sold'?'c-new':'c-used'}">${t.bb_st[st]}</span></div>
+    ${st==='wait'?`<small><b style="color:var(--ink)">${t.bb_todo}</b><br>${t.depot}・${t.depot_place}・${t.depot_hours}</small>`:''}
+    ${st!=='sold'?`<small>${t.bb_pay_note(it.bb.price)}</small>`:''}
+    ${st==='wait'?`<div style="display:flex;gap:8px"><button class="btn btn-line" style="flex:1" data-act="bbcancel" data-id="${it.id}">${t.bb_cancel}</button><button class="btn btn-main" style="flex:1" data-act="bbsent" data-id="${it.id}">${t.bb_sent}</button></div>`:''}
+  </div>`;}
+function buybackView(){
+  const t=T();const mine=myItems().filter(it=>it.cloud);
+  const cand=mine.filter(it=>!it.bb&&it.status==='active');const done=mine.filter(it=>it.bb);
+  const why={req:t.bb_r_req,free:t.bb_r_free,cat:t.bb_r_cat,cond:t.bb_r_cond};
+  const res=it=>{if(S.bbState==='busy')return `<div class="bbres busy" role="status"><span class="aispin"></span>${t.bb_busy}</div>`;
+    const r=bbCheck(it);
+    return r.ok?`<div class="bbres ok" role="status"><b>${svg(I.check,16,2.6)} ${t.bb_ok}</b><span style="font-size:13px">${t.bb_price}</span><span class="amt">NT$ ${r.price}</span><small>${t.bb_calc(it.price)}</small><button class="btn btn-main" data-act="bbgo" data-id="${it.id}">${t.bb_go(r.price)}</button></div>`
+      :`<div class="bbres no" role="status"><b>${t.bb_no}</b><span style="font-size:13px">${why[r.r]}</span></div>`;};
+  return subBar(t.bb_title)+`<div class="scroll"><div class="pad" style="gap:12px">
+    ${done.length?`<h4 style="margin:0">${t.bb_mine}</h4>${done.map(bbMine).join('')}`:''}
+    <div class="box"><b>${t.bb_rules_h}</b><ul class="bbrules">${t.bb_rules.map(x=>`<li>${x}</li>`).join('')}</ul><small>${t.depot}・${t.depot_place}・${t.depot_hours}</small></div>
+    <h4 style="margin:0">${t.bb_pick}</h4>
+    ${cand.length?cand.map(it=>`<button class="bbpick" data-act="bbpick" data-id="${it.id}" aria-pressed="${S.bbSel===it.id}"><span class="sq" style="width:52px;height:52px;background:${tint(it)}">${svg(I[it.cat],26,1.4)}${ph(it)}</span><span class="col" style="flex:1;min-width:0"><span class="name">${esc(tx(it.name))}</span><span class="sub">NT$ ${it.price} · ${t.cond[it.cond]}</span></span></button>${S.bbSel===it.id&&S.bbState?res(it):''}`).join(''):`<p class="empty" style="margin:0">${t.bb_none}</p>`}
   </div></div>`;
 }
 function galPhotos(it){if(it.photos&&it.photos.length)return it.photos;if(it.thumb)return [it.thumb];return [];}
@@ -929,7 +1020,7 @@ function feeBox(it){
   return `<div class="feebox"><div class="fr"><span>${t.fee_item}</span><span>NT$ ${pr}</span></div>
   <div class="fr"><span>${t.fee_buyer}</span><span>NT$ 0（${t.fee_none}）</span></div>
   <div class="fr tot"><span>${t.fee_total}</span><span>NT$ ${pr}</span></div>
-  <small>${t.fee_note}</small></div>`;
+  <small>${it.bb?t.dp_fee_note:t.fee_note}</small></div>`;
 }
 function home(){
   const t=T();
@@ -942,7 +1033,7 @@ function home(){
     <label class="search" for="q">${svg(I.search,18,2)}<span class="sr">${t.search_sr}</span><input id="q" type="search" value="${esc(S.query)}" placeholder="${t.search_ph}" autocomplete="off"></label>
   </div>
   <div class="tabs">${t.tabs.map((x,i)=>`<button data-act="htab" data-id="${i}" aria-pressed="${S.homeTab===i}">${x}</button>`).join('')}</div>
-  ${promoSlots()}
+  ${planBar()}
   <div class="chips" role="group" aria-label="${t.cats_aria}">${CATKEYS.map(k=>`<button data-act="cat" data-id="${k}" aria-pressed="${S.cat===k}">${svg(I[k],18,1.8)}${t.cats[k]}</button>`).join('')}</div>
   <div id="homeList">${homeList()}</div>`;
 }
@@ -1062,6 +1153,7 @@ function openChat(id){
 }
 function stLabel(m,it){const t=T();
   if(!it.cloud)return {txt:t.st[m.st],cls:m.cls};
+  if(it.bb)return {txt:t.bb_tag,cls:'c-new'};
   if(it.status==='sold')return {txt:t.st_sold,cls:'c-new'};
   if(it.status==='reserved')return {txt:t.st_reserved,cls:'c-used'};
   const n=S.cloudOrders.filter(o=>o.itemId===it.id&&o.status==='requested').length;
@@ -1090,19 +1182,21 @@ function me(){
   const rows=S.mine.filter(m=>byId(m.id)).map(m=>{const it=byId(m.id);
     const priceTxt=hasOff(it)?(it.off===0?t.free:`NT$ ${priceOf(it)}`):`NT$ ${it.price}`;
     const old=hasOff(it)?`<s class="sub" style="font-size:12px">NT$ ${it.price}</s>`:'';
-    const pick=(rate!==null&&it.status!=='sold')?`<button class="pick ${it.off===rate?'on':''}" data-act="dealpick" data-id="${it.id}" aria-pressed="${it.off===rate}" aria-label="${esc(tx(it.name))}">${it.off===rate?svg(I.check,16,3):''}</button>`:'';
-    return `<div class="row">${pick}<span class="sq" style="width:56px;height:56px;background:${tint(it)}">${svg(I[it.cat],28,1.4)}${ph(it)}</span><span class="col" style="flex:1"><span class="name">${esc(tx(it.name))}</span>${(()=>{const L2=stLabel(m,it);return `<span class="pill ${L2.cls}">${L2.txt}</span>`;})()}</span><span class="col" style="align-items:flex-end">${old}<span class="price">${priceTxt}</span>${it.cloud?`<span class="views">${svg(I.eye,13,2)}${t.views_n(it.views||0)}</span>`:''}${it.cloud?`<span class="rowbtns">${it.status!=='sold'?`<button class="unlist ${promoActive(it)?'on':''}" data-act="promo" data-id="${it.id}">${promoActive(it)?t.promo_btn_left(promoLeftH(it)):t.promo_btn}</button><button class="unlist" data-act="edit" data-id="${it.id}">${t.edit}</button>`:''}<button class="unlist" data-act="unlist" data-id="${it.id}">${t.unlist}</button></span>`:''}</span></div>`;}).join('');
+    const pick=(rate!==null&&it.status!=='sold'&&!it.bb)?`<button class="pick ${it.off===rate?'on':''}" data-act="dealpick" data-id="${it.id}" aria-pressed="${it.off===rate}" aria-label="${esc(tx(it.name))}">${it.off===rate?svg(I.check,16,3):''}</button>`:'';
+    return `<div class="row">${pick}<span class="sq" style="width:56px;height:56px;background:${tint(it)}">${svg(I[it.cat],28,1.4)}${ph(it)}</span><span class="col" style="flex:1"><span class="name">${esc(tx(it.name))}</span>${(()=>{const L2=stLabel(m,it);return `<span class="pill ${L2.cls}">${L2.txt}</span>`;})()}</span><span class="col" style="align-items:flex-end">${old}<span class="price">${priceTxt}</span>${it.cloud?`<span class="views">${svg(I.eye,13,2)}${t.views_n(it.views||0)}</span>`:''}${it.cloud?(it.bb?`<span class="rowbtns"><button class="unlist" data-act="buyback">${t.bb_st[bbSt(it)]}</button></span>`:`<span class="rowbtns">${it.status!=='sold'?`<button class="unlist" data-act="edit" data-id="${it.id}">${t.edit}</button>`:''}<button class="unlist" data-act="unlist" data-id="${it.id}">${t.unlist}</button></span>`):''}</span></div>`;}).join('');
   const cur=S.deal===null?null:t.deal_on[String(S.deal)];
   const menu=S.dealOpen?`<div class="dealmenu" role="menu" aria-label="${t.deal_none}">${t.deal_opts.map(o=>`<button role="menuitemradio" aria-checked="${String(S.deal)===o[0]}" data-act="deal" data-id="${o[0]}"><span>${o[1]}${o[0]===SUGGEST?` <em class="sugtag">${t.tag_suggest}</em>`:''}</span>${String(S.deal)===o[0]?svg(I.check,18,2.4):''}</button>`).join('')}${S.deal!==null?`<button class="cancel" role="menuitem" data-act="deal" data-id="cancel">${t.deal_cancel}</button>`:''}</div>`:'';
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${S.user?`${esc(myDorm()||t.dorm_unset)} · ${t.verified}<button class="nickbtn" data-act="dormedit">${t.dorm_edit}</button>`:t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
-    ${S.member?`<div class="memcard on"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_on}</b><span>${t.mem_on_sub}${(()=>{const r=payRec();return r?`<br><small style="opacity:.8">${t.paid_rec(r.amount,r.no)}</small>`:'';})()}</span></span><button class="unlist" data-act="unjoin" style="margin-left:auto;flex-shrink:0;align-self:center">${t.mem_cancel}</button></div>`:`<button class="memcard" data-act="member"><i>${svg(I.crown,18,2)}</i><span><b>${t.mem_off}</b><span>${t.mem_off_sub(passPrice().label)}</span></span></button>`}
+    ${S.user?`<div class="memcard"><i>${svg(I.spark,18,2)}</i><span><b>${t.cred_h(credLeftN())}</b><span>${t.cred_sub}</span></span><button class="unlist go" data-act="plans">${t.cred_buy}</button></div>`:''}
     <div class="countdown">${S.moEdit?`<span>${t.mo_unset_l}</span><input id="moInput" type="datetime-local" value="${esc(S.moveOut||'')}" style="height:46px;border:0;border-radius:12px;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;width:100%;box-sizing:border-box"><div style="display:flex;gap:8px"><button class="btn btn-main" data-act="mosave" style="flex:1;height:42px;background:#fff;color:var(--teal-deep)">${t.mo_save}</button>${S.moveOut?`<button type="button" data-act="moclear" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_clear}</button>`:''}<button type="button" data-act="mocancel" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_cancel}</button></div>`
       :`<span style="display:flex;justify-content:space-between;align-items:center">${S.moveOut?t.cd_label:t.mo_unset_l}<button class="unlist" data-act="moedit" style="background:rgba(255,255,255,.16);color:#fff;border-color:transparent">${S.moveOut?t.mo_edit:t.mo_set}</button></span><strong id="cdTime">${moText()}</strong>${S.moveOut?`<span>${t.mo_when(moWhen())}</span>`:''}`}<span>${cur?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
       ${S.deal===null&&!S.dealOpen&&moLeft()!==null&&moLeft()>0&&moLeft()<3*86400000?`<div class="suggest"><span>${t.suggest}</span><button data-act="deal" data-id="${SUGGEST}">${t.suggest_btn}</button></div>`:''}
       ${menu}</div>
+    <button class="bbcard" data-act="buyback"><i>${svg(I.box,18,2)}</i><span><b>${t.bb_card_h}</b><span>${t.bb_card_p}</span></span></button>
     <h4>${t.my_listings}</h4>${rows?'':`<p class="empty" style="margin:0">${t.no_listings}</p>`}${rate!==null?`<p class="dealhint">${t.deal_hint(nSel)}</p>`:''}${rows}
+    ${S.depot.length?`<h4>${t.dp_mine}</h4>${S.depot.map(o=>`<button class="linkrow" data-act="dpshow" data-id="${esc(o.itemId)}"><span>${esc(tx(o.itemName))}</span><small>${esc(o.slot||'')} ›</small></button>`).join('')}`:''}
     <button class="linkrow" data-act="orders">${t.my_orders}<small>${t.orders_n(S.user?S.cloudOrders.length:S.orders.length)}</small></button>
     <h4>${t.settings}</h4>
     <div class="settings">
@@ -1120,6 +1214,10 @@ function detail(){
   const myOrd=(it.cloud&&S.user)?S.cloudOrders.find(o=>o.itemId===it.id&&o.buyerUid===S.user.uid&&(o.status==='requested'||o.status==='confirmed')):null;
   const own=it.cloud&&S.user&&it.sellerUid===S.user.uid;if(it.cloud)loadStats(it.sellerUid);
   const booked=it.cloud?!!myOrd:S.orders.some(o=>o.itemId===it.id);
+  const opts=itemSlots(it);const past=!it.bb&&Array.isArray(it.slots)&&!opts.length;
+  const myDp=it.bb&&S.depot.find(o=>o.itemId===it.id);
+  const cta=it.bb?(own?`<span class="owntag">${t.bb_tag}</span>`:myDp?`<button class="btn btn-line" data-act="dpshow" data-id="${it.id}">${t.dp_paid}</button>`:it.status!=='active'?`<span class="owntag">${t.dp_sold}</span>`:`<button class="btn btn-main" data-act="dpbuy">${t.dp_buy('NT$ '+priceOf(it))}</button>`)
+    :own?(it.status==='sold'?`<span class="owntag">${t.st_sold}</span>`:`<button class="btn btn-line" data-act="edit" data-id="${it.id}">${t.edit_title}</button>`):(it.status==='reserved'&&!myOrd)?`<span class="owntag">${t.reserved_tag}</span>`:`<button class="btn ${booked?'btn-line':'btn-main'}" data-act="book">${booked?(it.cloud?t.see_order:t.booked_btn):t.book_btn}</button>`;
   return subBar(t.detail_title)+`<div class="scroll detail">
     <div class="detail-img" style="background:${tint(it)}">${gallery(it)}</div>
     <div class="pad" style="gap:14px">
@@ -1127,11 +1225,11 @@ function detail(){
       <p>${esc(tx(it.desc))}</p>
       ${defList(it)}
       ${feeBox(it)}
-      <div class="box"><b>${t.m_dorm} · ${esc(it.dorm||t.dorm_unknown)}</b><small>${t.dorm_note}</small></div>
-      <div class="col" style="gap:8px"><b style="font-size:14px">${S.method==='room'?t.pick_session:t.pick_time}</b><div class="slots">${(S.method==='room'?t.room_slots:t.slots).map((s,i)=>`<button data-act="slot" data-id="${i}" aria-pressed="${S.slot===i}">${s}</button>`).join('')}</div></div>
-      <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px"><span class="avatar" style="width:36px;height:36px;background:var(--blue);font-size:14px">${tx(it.seller)[0]}</span><span class="sub" style="font-size:13px;color:var(--ink-2)">${t.seller(tx(it.seller))}${it.cloud?statTxt(it.sellerUid):''}</span></div>
+      ${it.bb?`<div class="box"><b>${t.depot}・${t.depot_place}</b><small>${t.dp_box_p}</small><small>${t.depot_hours}</small></div>`:`<div class="box"><b>${t.m_dorm} · ${esc(it.dorm||t.dorm_unknown)}</b><small>${t.dorm_note}</small></div>`}
+      <div class="col" style="gap:8px"><b style="font-size:14px">${it.bb?t.dp_pick:t.pick_time}</b>${past?`<small style="font-size:12px;color:var(--muted)">${t.slots_past}</small>`:''}<div class="slots">${opts.map((s,i)=>`<button data-act="slot" data-id="${i}" aria-pressed="${S.slot===i}">${esc(s)}</button>`).join('')}${it.bb?'':`<button class="other" data-act="slot" data-id="${opts.length}" aria-pressed="${S.slot===opts.length}">${t.slot_other}</button>`}</div></div>
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px"><span class="avatar" style="width:36px;height:36px;background:var(--blue);font-size:14px">${it.bb?'D':tx(it.seller)[0]}</span><span class="sub" style="font-size:13px;color:var(--ink-2)">${it.bb?t.dp_seller:t.seller(tx(it.seller))+(it.cloud?statTxt(it.sellerUid):'')}</span></div>
     </div></div>
-    <div class="cta">${heartBtn(it)}${own?(it.status==='sold'?`<span class="owntag">${t.st_sold}</span>`:`<button class="btn btn-line" data-act="edit" data-id="${it.id}">${t.edit_title}</button>`):(it.status==='reserved'&&!myOrd)?`<span class="owntag">${t.reserved_tag}</span>`:`<button class="btn ${booked?'btn-line':'btn-main'}" data-act="book">${booked?(it.cloud?t.see_order:t.booked_btn):t.book_btn}</button>`}</div>`;
+    <div class="cta">${heartBtn(it)}${cta}</div>`;
 }
 function orders(){
   const t=T();
@@ -1157,7 +1255,7 @@ function sell(){
       <svg class="ghost" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".35" stroke-dasharray=".9 .6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g.ghost}"/></svg>
       <p>${cur[2]}</p><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="dist">${cur[3]}</span></div>
       <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.cam_album}<input type="file" accept="image/*" id="filepick"></label><button class="shutter" data-act="shoot" aria-label="${t.shutter}"><span></span></button>${g.optional?`<span class="skipcol"><button class="skip" data-act="skipshot">${t.skip}</button>${missingReq()<0?`<button class="skip" data-act="shotsdone">${t.shots_done}</button>`:''}</span>`:'<span></span>'}</div>`;
-  const seg=`<div class="modeseg" role="group"><button data-act="mode" data-id="single" aria-pressed="${!S.batch}">${t.mode_single}</button><button data-act="mode" data-id="batch" aria-pressed="${!!S.batch}">${svg(I.crown,13,2.2)}${t.mode_batch}</button></div>`;
+  const seg=`<div class="modeseg" role="group"><button data-act="mode" data-id="single" aria-pressed="${!S.batch}">${t.mode_single}</button><button data-act="mode" data-id="batch" aria-pressed="${!!S.batch}">${t.mode_batch}</button></div>`;
   if(S.batch)return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${seg}${batchCam()}</div>`;
   return `<div class="night" style="display:flex;flex-direction:column;height:100%">${subBar(t.sell_title,true)}${seg}${strip}${body}</div>`;
 }
@@ -1168,15 +1266,17 @@ function batchCam(){
     <div class="shutterbar"><label class="albumbtn"><i>${svg(I.cam,22,1.8)}</i>${t.batch_album}<input type="file" accept="image/*" multiple id="batchpick"></label><button class="shutter" data-act="bshoot" aria-label="${t.shutter}"><span></span></button><button class="bdone" data-act="batchdone" ${n?'':'disabled'}>${t.batch_done}${n?` (${n})`:''}</button></div>`;
 }
 function batchView(){
-  const t=T();const its=S.batchItems;const n=its.length;
+  const t=T();const its=S.batchItems;const n=its.length;const left=credLeft();const over=n>left;if(!over)its.forEach(b=>{b.on=true;});const k=its.filter(b=>b.on).length;
   return subBar(t.batch_title(n))+`<div class="scroll"><div class="pad" style="gap:10px">
-    ${its.map((b,i)=>`<div class="bcard ${b.status==='fail'?'fail':''}"><span class="bimg" style="background-image:url('${b.photo}')"><button data-act="bdel" data-id="${i}" aria-label="remove">${svg(I.close,14,2.4)}</button></span>
-      <span class="bf"><span class="bst">${b.status==='busy'||b.status==='wait'?`<span class="aispin"></span>${t.batch_ai}`:b.status==='ok'?`${svg(I.spark,13,2)}${t.batch_ok}`:t.batch_fail}</span>
+    ${over?`<div class="bqbar" role="alert"><b>${t.bq_h(left,freeOnly())}</b><span>${t.bq_p}</span><button type="button" data-act="plans">${t.bq_plans}</button></div>`:''}
+    ${slotEditor('batch',S.batchSlots)}
+    ${its.map((b,i)=>`<div class="bcard ${b.status==='fail'?'fail':''} ${b.on?'':'off'}"><span class="bimg" style="background-image:url('${b.photo}')"><button data-act="bdel" data-id="${i}" aria-label="remove">${svg(I.close,14,2.4)}</button></span>
+      <span class="bf">${over?`<button type="button" class="bon" data-act="bon" data-id="${i}" aria-pressed="${!!b.on}">${b.on?svg(I.check,12,2.6)+' '+t.bq_on:t.bq_off}</button>`:''}<span class="bst">${b.status==='busy'||b.status==='wait'?`<span class="aispin"></span>${t.batch_ai}`:b.status==='ok'?`${svg(I.spark,13,2)}${t.batch_ok}`:t.batch_fail}</span>
         <input data-bi="${i}" data-bf="name" value="${esc(b.name||'')}" placeholder="${t.batch_name_ph}" maxlength="60" aria-label="${t.f_name}">
         <span class="r2"><select data-bi="${i}" data-bf="cat" aria-label="${t.f_cat}">${catOpts(b.cat)}</select>
         <select data-bi="${i}" data-bf="cond" aria-label="${t.f_cond}">${Object.keys(CONDCLS).map(c=>`<option value="${c}" ${b.cond===c?'selected':''}>${t.cond[c]}</option>`).join('')}</select>
         <input data-bi="${i}" data-bf="price" type="number" inputmode="numeric" min="0" value="${esc(b.price??'')}" placeholder="NT$" aria-label="${t.f_price}"></span>${catOther('b-catx-'+i,b.catText,b.cat,`data-bi="${i}" data-bf="catText"`)}</span></div>`).join('')}
-  </div></div><div class="cta"><button class="btn btn-main" data-act="batchpub" ${n&&!S.batchBusy?'':'disabled'}>${S.batchBusy?S.batchBusy:t.batch_pub(n)}</button></div>`;
+  </div></div><div class="cta"><button class="btn btn-main" data-act="batchpub" ${k&&k<=left&&!S.batchBusy?'':'disabled'}>${S.batchBusy?S.batchBusy:t.batch_pub(k)}</button></div>`;
 }
 async function runBatchAI(){
   if(!window.DL_AI){try{await loadAI();}catch(e){}}
@@ -1193,7 +1293,7 @@ async function runBatchAI(){
   }
 }
 // 只更新狀態，不打斷正在輸入的欄位
-function refreshBatch(){const a=document.activeElement;if(a&&a.dataset&&a.dataset.bi!==undefined){
+function refreshBatch(){const a=document.activeElement;if(a&&a.dataset&&(a.dataset.bi!==undefined||a.dataset.sk!==undefined)){
   document.querySelectorAll('.bcard').forEach((c,i)=>{const b=S.batchItems[i];if(!b)return;const st=c.querySelector('.bst');if(st)st.innerHTML=b.status==='ok'?`${svg(I.spark,13,2)}${T().batch_ok}`:b.status==='fail'?T().batch_fail:`<span class="aispin"></span>${T().batch_ai}`;});return;}
   render();}
 const REVDEF=[{x:70,y:38,zh:'右側板刮痕',en:'Scratch on right panel',dz:'約 3 公分',de:'About 3 cm',lv:1},{x:32,y:70,zh:'底部邊角掉漆',en:'Chipped paint at bottom corner',dz:'約 1 公分',de:'About 1 cm',lv:1}];
@@ -1218,6 +1318,7 @@ function editView(){
     <div class="field"><span class="lbl">${t.f_cond}</span><div class="condpick">${Object.keys(CONDCLS).map(c=>`<button type="button" data-act="econd" data-id="${c}" aria-pressed="${d.cond===c}">${t.cond[c]}</button>`).join('')}</div></div>
     <div class="field"><label for="e-price">${t.f_price}</label><input id="e-price" type="number" inputmode="numeric" min="0" max="100000" value="${esc(d.price)}"></div>
     <div class="field"><label for="e-desc">${t.f_desc}</label><textarea id="e-desc" maxlength="500">${esc(d.desc||'')}</textarea></div>
+    ${slotEditor('edit',d.slots)}
     <button class="btn btn-main" type="submit" style="height:52px;font-size:16px">${t.edit_save}</button>
   </form></div>`;
 }
@@ -1225,7 +1326,7 @@ function review(){
   const t=T();const d=S.draft;
   const photos=`<div class="photos">${S.shots.map((v,i)=>v?(typeof v==='string'?`<img src="${v}" alt="${t.shots[i][0]}">`:`<span style="background:${TINT[i%4]}">${t.shots[i][0]}</span>`):'').join('')}</div>`;
   if(S.aiBusy) return subBar(t.review_title)+`<div class="scroll"><div class="pad" style="gap:16px">${photos}<div class="aibusy" role="status"><span class="aispin"></span><b>${t.ai_busy}</b><small>${t.ai_busy_sub}</small></div></div></div>`;
-  const banner=S.aiQuotaOut?`<div class="aibanner fail" role="alert">${svg(I.spark,18,2)}<span>${t.ai_quota_out}</span><button type="button" data-act="member">${t.ai_quota_join}</button></div>`:S.aiFail?`<div class="aibanner fail" role="alert">${svg(I.spark,18,2)}<span>${t.ai_fail_banner}${S.aiErrText?`<br><small style="font-weight:400;font-size:11px;opacity:.75">${esc(S.aiErrText)}</small>`:''}</span><button type="button" data-act="airetry">${t.ai_retry}</button></div>`:`<div class="aibanner">${svg(I.spark,18,2)}<span>${t.ai_banner}${S.member?'':`<span class="aiquota">（${t.ai_left(aiLeft())}）</span>`}</span></div>`;
+  const banner=S.aiFail?`<div class="aibanner fail" role="alert">${svg(I.spark,18,2)}<span>${t.ai_fail_banner}${S.aiErrText?`<br><small style="font-weight:400;font-size:11px;opacity:.75">${esc(S.aiErrText)}</small>`:''}</span><button type="button" data-act="airetry">${t.ai_retry}</button></div>`:`<div class="aibanner">${svg(I.spark,18,2)}<span>${t.ai_banner}</span></div>`;
   return subBar(t.review_title)+`<div class="scroll"><form class="pad" id="reviewForm" style="gap:16px">
     ${photos}
     ${banner}
@@ -1236,13 +1337,15 @@ function review(){
     <div class="field"><label for="f-price">${t.f_price}<span class="aitag">${t.ai_tag}</span></label><input id="f-price" type="number" inputmode="numeric" min="0" value="${esc(d.price)}" aria-describedby="price-note"><div class="pricenote" id="price-note" role="note">${svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M12 8v5M12 16.5h.01',18,2.2)}<span>${d.newPrice?t.price_basis(d.newPrice,d.brand):''}${t.f_price_note}</span></div></div>
     <div class="field"><label for="f-desc">${t.f_desc}</label><textarea id="f-desc">${esc(d.desc||'')}</textarea></div>
     <div class="field"><span class="lbl">${t.f_place}</span><div class="box"><b>${t.place_room} · ${esc(myDorm()||t.dorm_unset)}</b><small>${t.place_note2}</small></div></div>
+    ${slotEditor('draft',d.slots||[])}
+    ${credLeft()!==Infinity?`<small style="font-size:12px;color:var(--muted);text-align:center">${t.pub_left(credLeft())}</small>`:''}
     <button class="btn btn-main" type="submit" style="height:52px;font-size:16px">${t.publish}</button>
   </form></div>`;
 }
 /* 瑕疵：AI 結果（S.aiDefs）或示範資料（REVDEF） */
 const curDefs=()=>Array.isArray(S.aiDefs)?S.aiDefs.map(x=>({photo:x.photo,x:x.x,y:x.y,zh:x.title_zh,en:x.title_en||x.title_zh,dz:x.detail_zh||'',de:x.detail_en||x.detail_zh||'',lv:x.level})):REVDEF;
 function defSection(d){
-  if(S.aiFail||S.aiQuotaOut)return '';
+  if(S.aiFail)return '';
   const t=T();const defs=curDefs();
   if(Array.isArray(S.aiDefs)&&!defs.length) return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.def_h}</div><span class="nodef">${svg(I.check,15,2.4)} ${t.def_none}</span></div>`;
   const pics=S.aiPics||[];
@@ -1260,12 +1363,6 @@ function aiErrMsg(e){const t=T();const m=String((e&&(e.message||e.code))||'');
   if(/quota|429|RESOURCE_EXHAUSTED/i.test(m))return t.ai_err_quota;
   if(/has not been used|not enabled|PERMISSION_DENIED|API_NOT_ENABLED|403/i.test(m))return t.ai_err_setup;
   return t.ai_err;}
-const FREE_AI=3;
-const curMonth=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
-const aiUsed=()=>S.aiUse.month===curMonth()?S.aiUse.count:0;
-const aiLeft=()=>S.member?Infinity:Math.max(0,FREE_AI-aiUsed());
-function countAI(n){if(S.member)return;const m=curMonth();S.aiUse={month:m,count:aiUsed()+(n||1)};
-  if(window.DL_DB&&window.DL_DB.saveAIUsage)window.DL_DB.saveAIUsage(m,S.aiUse.count).catch(()=>{});}
 function loadAI(){return window.__aiP||(window.__aiP=import('./js/ai.js?v=11').catch(e=>{window.__aiP=null;throw e;}));}
 async function runAI(){
   const pics=S.aiPics;S.aiBusy=true;S.aiFail=false;S.aiErrText='';render();
@@ -1275,9 +1372,9 @@ async function runAI(){
     const r=await window.DL_AI.analyze(pics);
     if(S.view!=='review'||!S.draft)return;
     const zh=S.lang==='zh';
-    S.draft={name:zh?r.name_zh:r.name_en,nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',kw:(r.keywords||[]).join(' '),cond:r.condition||'used',price:r.price,aiPrice:r.price,newPrice:r.new_price||0,brand:r.brand||'',desc:zh?r.desc_zh:r.desc_en,descZh:r.desc_zh,descEn:r.desc_en};
+    S.draft={name:zh?r.name_zh:r.name_en,nameZh:r.name_zh,nameEn:r.name_en,cat:r.category,catText:r.category==='other'?(r.cat_other||''):'',kw:(r.keywords||[]).join(' '),cond:r.condition||'used',price:r.price,aiPrice:r.price,newPrice:r.new_price||0,brand:r.brand||'',desc:zh?r.desc_zh:r.desc_en,descZh:r.desc_zh,descEn:r.desc_en,slots:S.draft.slots};
     S.draft.aiName=S.draft.name;S.draft.aiDesc=S.draft.desc;
-    S.aiDefs=r.defects||[];S.defOk=S.aiDefs.map(()=>1);countAI(1);
+    S.aiDefs=r.defects||[];S.defOk=S.aiDefs.map(()=>1);
   }catch(e){console.warn('[DormLoop] AI error',e);S.aiFail=true;S.aiErrText=String((e&&(e.message||e.code))||'').replace(/^AI:\s*/,'').slice(0,140);toast(e&&e.message==='not-loaded'?T().ai_unavail:aiErrMsg(e));}
   S.aiBusy=false;render();
 }
@@ -1328,8 +1425,6 @@ async function signIn(){
   }
 }
 /* Firebase 登入狀態改變時（登入、登出、重新整理頁面） */
-/* ---------- 通行證付款紀錄（示範）---------- */
-function payRec(){try{const r=JSON.parse(localStorage.getItem('dl-pass-receipt')||'null');return r&&S.user&&r.uid===S.user.uid?r:null;}catch(e){return null;}}
 window.addEventListener('dl-auth',e=>{
   const u=e.detail,tried=S.verifying;
   S.user=u;S.authReady=true;S.verifying=false;
@@ -1351,10 +1446,10 @@ window.addEventListener('dl-saved',e=>{const ids=e.detail&&e.detail.ids;if(Array
   if(Array.isArray(ids)){const merged=[...new Set([...ids.map(String),...S.saved])];const changed=merged.length!==ids.length;S.saved=merged;try{localStorage.setItem('dl-saved',JSON.stringify(S.saved));}catch(err){}if(changed)persistSaved();}
   else if(S.saved.length)persistSaved();
   if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat')render();});
-/* ---------- AI 使用次數 ---------- */
-window.addEventListener('dl-ai-usage',e=>{const d=e.detail||{};S.aiUse={month:d.month||'',count:d.count||0};});
-/* ---------- 會員 ---------- */
-window.addEventListener('dl-member',e=>{const m=!!(e.detail&&e.detail.member);if(m===S.member)return;S.member=m;if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat')render();});
+/* ---------- 上架額度（已上架件數、買過的方案件數）---------- */
+window.addEventListener('dl-credits',e=>{const d=e.detail||{};S.credits={used:d.used||0,bought:d.bought||0,loaded:true};if(S.view!=='sell'&&S.view!=='chat')render();});
+/* ---------- 我在 Loop 站買的東西 ---------- */
+window.addEventListener('dl-depot',e=>{S.depot=(e.detail&&e.detail.list)||[];if(window.DL_DB&&window.DL_DB.ensure)window.DL_DB.ensure(S.depot.map(o=>o.itemId));if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat'&&S.view!=='batch')render();});
 /* ---------- 暱稱 ---------- */
 window.addEventListener('dl-nick',e=>{const n=e.detail&&e.detail.name;if(!n||!S.user)return;S.user.name=n;if(S.view!=='review'&&S.view!=='sell'&&S.view!=='chat')render();});
 /* ---------- 預約與私訊同步 ---------- */
@@ -1363,7 +1458,7 @@ window.addEventListener('dl-orders',e=>{
   if(error){console.warn('[DormLoop] orders',error);return;}
   S.cloudOrders=list||[];if(window.DL_DB&&window.DL_DB.ensure)window.DL_DB.ensure(S.cloudOrders.map(o=>o.itemId));
   // 我是賣家：買家取消了已確認的預約 → 商品重新開放
-  if(S.user&&window.DL_ORD)items.filter(it=>it.cloud&&it.sellerUid===S.user.uid&&it.status==='reserved').forEach(it=>{
+  if(S.user&&window.DL_ORD)items.filter(it=>it.cloud&&it.sellerUid===S.user.uid&&it.status==='reserved'&&!it.bb).forEach(it=>{
     const os=S.cloudOrders.filter(o=>o.itemId===it.id);
     if(os.length&&os.every(o=>o.status==='cancelled'||o.status==='requested')&&os.some(o=>o.status==='cancelled'))window.DL_ORD.reopen(it.id).catch(()=>{});});
   if(S.user&&window.DL_ORD)S.cloudOrders.filter(o=>o.status==='done'&&o.sellerUid===S.user.uid).forEach(o=>{
@@ -1377,9 +1472,6 @@ window.addEventListener('dl-msgs',e=>{
   if(d.list)S.chat.list=d.list;refreshChat();
 });
 /* ---------- 雲端商品同步 ---------- */
-// 會員搶先看：別人上架未滿 60 分鐘的商品，回傳還剩幾分鐘公開
-function earlyMin(x){if(!x.createdAt||!x.createdAt.toMillis||(S.user&&x.sellerUid===S.user.uid))return 0;
-  const left=60-Math.floor((Date.now()-x.createdAt.toMillis())/60000);return left>0?left:0;}
 function dbErr(e){const t=T();const m=String((e&&(e.code||e.message))||e||'');
   if(/permission/i.test(m))return t.db_err_rules;
   if(/not-found|NOT_FOUND|does not exist/i.test(m))return t.db_err_nodb;
@@ -1390,7 +1482,7 @@ window.addEventListener('dl-items',e=>{
   S.itemsLoaded=!!(e.detail&&e.detail.live);S.itemsErr=false;S.itemsMore=!!(e.detail&&e.detail.more);S.loadingMore=false;
   for(let i=items.length-1;i>=0;i--)if(items[i].cloud)items.splice(i,1);
   const conv=(list||[]).filter(x=>x.status!=='removed').map(x=>({id:x.id,cloud:true,name:x.name||{zh:'',en:''},price:x.price||0,cond:x.cond||'used',b:x.b??1,cat:CATKEYS.includes(x.cat)?x.cat:'other',catText:x.catText||'',kw:x.kw||'',hot:0,sale:0,
-    seller:{zh:x.sellerName||'',en:x.sellerName||''},sellerUid:x.sellerUid,status:x.status||'active',views:(typeof x.views==='number')?x.views:0,bldg:x.bldg||'',dorm:x.dorm||'',promo:(typeof x.promo==='number')?x.promo:null,off:(typeof x.off==='number')?x.off:null,desc:x.desc||{zh:'',en:''},defects:x.defects||[],thumb:x.thumb||'',photos:photoCache[x.id]||null}));
+    seller:{zh:x.sellerName||'',en:x.sellerName||''},sellerUid:x.sellerUid,status:x.status||'active',views:(typeof x.views==='number')?x.views:0,bldg:x.bldg||'',dorm:x.dorm||'',slots:Array.isArray(x.slots)?x.slots:null,bb:(x.bb&&typeof x.bb.price==='number')?x.bb:null,off:(typeof x.off==='number')?x.off:null,desc:x.desc||{zh:'',en:''},defects:x.defects||[],thumb:x.thumb||'',photos:photoCache[x.id]||null}));
   items.unshift(...conv);
   S.mine=S.mine.filter(m=>typeof m.id!=='string');
   if(S.user)S.mine=conv.filter(x=>x.sellerUid===S.user.uid).map(x=>({id:x.id,st:'fresh',cls:'c-new'})).concat(S.mine);
@@ -1470,12 +1562,13 @@ function render(){
   else if(S.view==='batch') html=batchView();
   else if(S.view==='dorm') html=dormView();
   else if(S.view==='edit') html=editView();
+  else if(S.view==='buyback') html=buybackView();
   else{
     const title={home:'',saved:t.title_saved,msg:t.title_msg,me:t.title_me}[S.tab];
     const body={home:home,saved:saved,msg:msgs,me:me}[S.tab]();
     html=topBar(title)+`<div class="scroll">${body}</div>`+navBar();
   }
-  app.innerHTML=html+(S.sheet==='member'?memberSheet():S.sheet==='checkout'?checkoutSheet():'')+(S.scan?scanOverlay():'')+(S.viewer&&S.view==='detail'?viewerOverlay():'')+'<div class="toast" role="status" hidden></div>';
+  app.innerHTML=html+(S.sheet==='plans'?plansSheet():S.sheet==='checkout'?checkoutSheet():'')+(S.scan?scanOverlay():'')+(S.viewer&&S.view==='detail'?viewerOverlay():'')+'<div class="toast" role="status" hidden></div>';
   const sc=app.querySelector('.scroll');if(sc)sc.scrollTop=keep;
   // 分類列是橫向捲動的，重畫或從商品頁回來都留在原本的位置，不要跳回第一個
   const ch=app.querySelector('.chips');if(ch)ch.scrollLeft=S.chipsX||0;
@@ -1495,20 +1588,49 @@ app.addEventListener('click',e=>{
     case 'glogin': signIn();return;
     case 'copylink': {const u=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t.t_copied)).catch(()=>{prompt(t.inapp_copy,u);});return;}
     case 'noop': return;
-    case 'member': S.sheet='member';break;
-    case 'closesheet': S.sheet=null;break;
-    case 'join': if(!S.user){toast(t.pay_login);return;}S.sheet='checkout';S.coState='confirm';break;
-    case 'coback': if(S.coState==='busy')return;S.sheet='member';break;
-    case 'copay': {if(S.coState!=='confirm')return;S.coState='busy';render();const pp=passPrice();
-      setTimeout(()=>{const no='DL'+Date.now().toString().slice(-10);S.coNo=no;S.coAmt=pp.price;
-        try{localStorage.setItem('dl-pass-receipt',JSON.stringify({no,amount:pp.price,uid:S.user&&S.user.uid,at:Date.now()}));}catch(e){}
-        S.member=true;S.aiQuotaOut=false;if(S.user&&window.DL_DB&&window.DL_DB.setMember)window.DL_DB.setMember(true).catch(err=>console.warn('[DormLoop] member',err));
-        S.coState='done';render();},1200);return;}
-    case 'codone': S.sheet=null;S.coState=null;render();toast(t.t_joined);return;
-    case 'promoadd': if(!S.member){S.sheet='member';break;}S.tab='me';S.view=null;render();toast(t.t_promo_how);return;
-    case 'promo': {const it=byId(id);if(!it||!it.cloud)return;if(!S.member){S.sheet='member';break;}
-      const on=!promoActive(it);it.promo=on?Date.now():null;render();
-      window.DL_DB.setPromo(it.id,on).then(()=>toast(on?T().t_promo_on:T().t_promo_off)).catch(err=>{toast(T().ord_err+dbErr(err));});return;}
+    case 'closesheet': S.sheet=null;S.afterPlan=null;break;
+    /* 上架方案 */
+    case 'plans': S.sheet='plans';S.planWhy=credLeft()<=0?'out':null;S.planSel=S.planSel??1;break;
+    case 'plansel': S.planSel=+id;break;
+    case 'planbuy': if(!S.user){toast(t.pay_login);return;}S.co={kind:'plan',idx:S.planSel??1};S.sheet='checkout';S.coState='confirm';break;
+    case 'coback': if(S.coState==='busy')return;S.sheet=S.co&&S.co.kind==='plan'?'plans':null;break;
+    case 'copay': {if(S.coState!=='confirm'||!S.co)return;const c=S.co;const info=coInfo();if(!info)return;S.coState='busy';render();
+      const no='DL'+Date.now().toString().slice(-10);
+      const fail=err=>{console.warn('[DormLoop] pay',err);S.coState='confirm';render();toast(T().ord_err+dbErr(err));};
+      setTimeout(()=>{
+        if(c.kind==='plan'){const n=T().plans[c.idx][1];
+          window.DL_DB.buyPlan(n).then(()=>{S.credits.bought+=n;S.coNo=no;S.coAmt=info.price;S.coState='done';
+            // 多件連拍：買完方案，自動把還沒勾的商品勾起來（額度內）
+            if(S.view==='batch'){let k=credLeft();S.batchItems.forEach(b=>{b.on=k-->0;});}
+            render();}).catch(fail);}
+        else{const it=byId(c.itemId);
+          window.DL_DB.depotBuy({id:it.id,name:it.name,cat:it.cat,price:priceOf(it)},c.slot,no).then(code=>{S.coNo=no;S.coAmt=info.price;S.coCode=code;S.coSlot=c.slot;S.coState='done';it.status='reserved';render();}).catch(fail);}
+      },900);return;}
+    case 'codone': {const go=S.co&&S.co.kind==='plan'&&S.afterPlan==='sell';S.sheet=null;S.coState=null;S.co=null;S.afterPlan=null;
+      if(go){S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;S.batchShots=[];loadAI().catch(()=>{});}break;}
+    /* 面交時段 */
+    case 'slotadd': {const l=slotList(id);if(!l)return;if(l.length>=5){toast(t.slot_max);return;}l.push(newSlot(l));render();return;}
+    case 'slotdel': {const [k,i]=id.split('|');const l=slotList(k);if(!l)return;l.splice(+i,1);if(!l.length)l.push(newSlot([]));render();return;}
+    /* 多件連拍：額度不夠時勾選要上架哪幾件 */
+    case 'bon': {const b=S.batchItems[+id];if(!b)return;const left=credLeft();
+      if(!b.on&&S.batchItems.filter(x=>x.on).length>=left){toast(t.bq_over(left));return;}b.on=!b.on;break;}
+    /* 平台收購 */
+    case 'buyback': S.view='buyback';S.bbSel=null;S.bbState=null;break;
+    case 'bbpick': {const it=byId(id);if(!it)return;S.bbSel=it.id;S.bbState='busy';render();
+      setTimeout(()=>{if(S.bbSel===it.id&&S.bbState==='busy'){S.bbState='done';if(S.view==='buyback')render();}},1200);return;}
+    case 'bbgo': {const it=byId(id);if(!it||!window.DL_DB)return;const r=bbCheck(it);if(!r.ok)return;
+      if(!confirm(t.bb_go_q(r.price)))return;
+      window.DL_DB.setBuyback(it.id,{price:r.price}).then(()=>{toast(T().t_bb_ok);}).catch(err=>toast(T().ord_err+dbErr(err)));
+      it.bb={price:r.price,st:'wait',at:Date.now()};it.off=null;S.bbSel=null;S.bbState=null;break;}
+    case 'bbsent': {const it=byId(id);if(!it||!it.bb||!window.DL_DB)return;it.bb={...it.bb,st:'in'};
+      window.DL_DB.bbSent(it.id).then(()=>toast(T().t_bb_sent)).catch(err=>toast(T().ord_err+dbErr(err)));break;}
+    case 'bbcancel': {const it=byId(id);if(!it||!it.bb||!window.DL_DB||!confirm(t.bb_cancel_q))return;it.bb=null;
+      window.DL_DB.bbCancel(it.id).then(()=>toast(T().t_bb_cancel)).catch(err=>toast(T().ord_err+dbErr(err)));break;}
+    /* 買平台收購的商品：先付款，再到 Loop 站取貨 */
+    case 'dpbuy': {const it=byId(S.itemId);if(!it||!it.bb)return;if(!S.user||!window.DL_DB){toast(t.need_login);return;}
+      const opts=itemSlots(it);S.co={kind:'depot',itemId:it.id,slot:opts[S.slot]||opts[0]};S.sheet='checkout';S.coState='confirm';break;}
+    case 'dpshow': {const o=S.depot.find(x=>String(x.itemId)===String(id));if(!o)return;
+      S.co={kind:'depot',itemId:o.itemId};S.coNo=o.payNo;S.coAmt=o.price;S.coCode=o.code;S.coSlot=o.slot;S.coState='done';S.sheet='checkout';break;}
     case 'defok': S.defOk[+id]=S.defOk[+id]?0:1;break;
     case 'logout': if(window.DL_AUTH)window.DL_AUTH.logout(); S.user=null;S.dorm={bld:'',floor:0};S.bldg=null;S.deep=false;S.view='login';S.email='';render();toast(T().t_logout);return;
     case 'drop': S.drop=!S.drop;break;
@@ -1531,37 +1653,39 @@ app.addEventListener('click',e=>{
     case 'mocancel': S.moEdit=false;render();return;
     case 'moclear': S.moEdit=false;setMoveOut('');render();return;
     case 'mosave': {const el=document.getElementById('moInput');const v=el&&el.value;if(!v||isNaN(new Date(v))){toast(t.mo_need);return;}S.moEdit=false;setMoveOut(v.slice(0,16));render();toast(t.t_mo);return;}
-    case 'unjoin': {if(!confirm(t.mem_cancel_q))return;S.member=false;try{localStorage.removeItem('dl-pass-receipt');}catch(e){}
-      if(S.user&&window.DL_DB&&window.DL_DB.setMember)window.DL_DB.setMember(false).catch(err=>toast(T().t_pub_fail+dbErr(err)));render();toast(t.t_mem_cancelled);return;}
-    case 'unlist': {if(!window.DL_DB||!confirm(t.unlist_q))return;window.DL_DB.remove(id).then(()=>toast(T().t_unlisted)).catch(err=>toast(T().t_pub_fail+dbErr(err)));return;}
+    case 'unlist': {const u0=byId(id);if(u0&&u0.bb){toast(t.bb_locked);return;}if(!window.DL_DB||!confirm(t.unlist_q))return;window.DL_DB.remove(id).then(()=>toast(T().t_unlisted)).catch(err=>toast(T().t_pub_fail+dbErr(err)));return;}
     case 'method': S.method=id;S.slot=0;break;
     case 'save': {const n=String(id);const on=isSaved(n);S.saved=on?S.saved.filter(x=>x!==n):S.saved.concat(n);persistSaved();render();toast(on?t.t_unsaved:t.t_saved);return;}
-    case 'back': S.viewer=false;if(S.view==='dorm'){S.view=null;S.tab='me';break;}if(S.view==='batch'){S.view='sell';break;}if(S.view==='edit'){S.view=S.editFrom==='detail'?'detail':null;if(!S.view)S.tab='me';break;}
+    case 'back': S.viewer=false;if(S.view==='dorm'){S.view=null;S.tab='me';break;}if(S.view==='batch'){S.view='sell';break;}if(S.view==='buyback'){S.view=null;S.tab='me';break;}if(S.view==='edit'){S.view=S.editFrom==='detail'?'detail':null;if(!S.view)S.tab='me';break;}
       if(S.view==='chat'){stopScan();if(window.DL_ORD)window.DL_ORD.closeChat();S.view=null;S.tab='msg';break;}
       S.view=(S.view==='review')?'sell':null;break;
     case 'chat': openChat(id);return;
     case 'dormedit': S.dormDraft=null;S.view='dorm';break;
     case 'dormpick': S.dormDraft={bld:id};break;
-    case 'mode': if(id==='batch'&&!S.member){S.sheet='member';break;}S.batch=id==='batch';break;
+    case 'mode': S.batch=id==='batch';break;
     case 'bshoot': {const img=grab();if(!img){toast(t.cam_wait);return;}S.batchShots.push(img);S.flash=true;render();S.flash=false;return;}
-    case 'batchdone': {if(!S.batchShots.length)return;S.batchItems=S.batchShots.map(photo=>({photo,status:'wait',name:'',cat:'cabinet',cond:'used',price:''}));S.batchShots=[];S.batchBusy='';S.view='batch';render();runBatchAI();return;}
+    case 'batchdone': {if(!S.batchShots.length)return;let k=credLeft();S.batchItems=S.batchShots.map(photo=>({photo,status:'wait',name:'',cat:'cabinet',cond:'used',price:'',on:k-->0}));S.batchSlots=defaultSlots();S.batchShots=[];S.batchBusy='';S.view='batch';render();runBatchAI();return;}
     case 'bdel': S.batchItems.splice(+id,1);if(!S.batchItems.length){S.view='sell';}break;
     case 'batchpub': {if(S.batchBusy||!S.batchItems.length)return;if(!S.user||!window.DL_DB){toast(t.need_login);return;}
-      (async()=>{const list=S.batchItems.slice();let ok=0;
+      const sel=S.batchItems.filter(b=>b.on);const left=credLeft();if(!sel.length)return;
+      if(sel.length>left){if(left<=0){S.sheet='plans';S.planWhy='out';render();return;}toast(t.bq_over(left));return;}
+      const cs=cleanSlots(S.batchSlots);if(cs.err){toast(cs.err);return;}rememberSlots(cs.list);
+      (async()=>{const list=sel;let ok=0;const done=new Set();
         for(let i=0;i<list.length;i++){const b=list[i];S.batchBusy=T().batch_pubbing(i+1,list.length);render();
           const nm=(b.name||'').trim()||T().untitled;const same=b.aiName&&nm===b.aiName&&b.nameZh;
-          try{await window.DL_DB.publish({name:same?{zh:b.nameZh,en:b.nameEn||b.nameZh}:{zh:nm,en:nm},desc:{zh:b.descZh||'',en:b.descEn||''},price:parseInt(b.price,10)||0,cond:b.cond,cat:b.cat,catText:b.cat==='other'?(b.catText||'').trim():'',kw:b.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:b.defects||[]},[b.photo]);ok++;}
+          try{await window.DL_DB.publish({name:same?{zh:b.nameZh,en:b.nameEn||b.nameZh}:{zh:nm,en:nm},desc:{zh:b.descZh||'',en:b.descEn||''},price:parseInt(b.price,10)||0,cond:b.cond,cat:b.cat,catText:b.cat==='other'?(b.catText||'').trim():'',kw:b.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:b.defects||[],slots:cs.list},[b.photo]);ok++;done.add(b);S.credits.used++;}
           catch(err){console.warn('[DormLoop] batch publish',err);toast(T().t_pub_fail+dbErr(err));break;}}
-        S.batchBusy='';S.batchItems=S.batchItems.slice(ok);
+        S.batchBusy='';S.batchItems=S.batchItems.filter(b=>!done.has(b));
         if(!S.batchItems.length){S.view=null;S.tab='me';S.batch=false;}
+        else{let k=credLeft();S.batchItems.forEach(b=>{b.on=k-->0;});}
         render();if(ok)toast(T().t_batch_done(ok));})();
       return;}
     case 'nickedit': S.nickEdit=true;S.nickDraft=null;render();{const el=document.getElementById('nick-input');if(el){el.focus();el.select();}}return;
     case 'nickcancel': S.nickEdit=false;break;
     case 'viewer': S.galIdx=+id;S.viewer=true;break;
     case 'viewerclose': S.viewer=false;break;
-    case 'edit': {const it=byId(id);if(!it||!it.cloud)return;S.editId=it.id;S.editFrom=S.view==='detail'?'detail':'me';
-      S.edit={name:tx(it.name),cat:it.cat,catText:it.catText||'',cond:it.cond,price:it.price,desc:tx(it.desc)};S.view='edit';lastKey='';break;}
+    case 'edit': {const it=byId(id);if(!it||!it.cloud)return;if(it.bb){toast(t.bb_locked);return;}S.editId=it.id;S.editFrom=S.view==='detail'?'detail':'me';
+      S.edit={name:tx(it.name),cat:it.cat,catText:it.catText||'',cond:it.cond,price:it.price,desc:tx(it.desc),slots:Array.isArray(it.slots)&&it.slots.length?it.slots.map(x=>({...x})):defaultSlots()};S.view='edit';lastKey='';break;}
     case 'econd': if(S.edit)S.edit.cond=id;break;
     case 'rstar': {const [oid,n]=id.split('|');S.rateDraft={orderId:oid,stars:+n,comment:S.rateDraft.orderId===oid?S.rateDraft.comment:''};refreshChat();return;}
     case 'rsubmit': {const o=S.cloudOrders.find(x=>x.id===id);if(!o)return;const d=S.rateDraft.orderId===id?S.rateDraft:{stars:0};
@@ -1582,8 +1706,9 @@ app.addEventListener('click',e=>{
         if(it.sellerUid===S.user.uid)return;
         const ex=S.cloudOrders.find(o=>o.itemId===it.id&&o.buyerUid===S.user.uid&&(o.status==='requested'||o.status==='confirmed'));
         if(ex){openChat(ex.id);return;}
-        const slot=t.slots[S.slot]||'';
-        window.DL_ORD.book({id:it.id,name:it.name,cat:it.cat,price:priceOf(it),sellerUid:it.sellerUid,sellerName:tx(it.seller)},slot,t.first_msg(slot))
+        if(it.bb)return;
+        const opts=itemSlots(it);const other=S.slot>=opts.length;const slot=other?t.slot_other_short:opts[S.slot];
+        window.DL_ORD.book({id:it.id,name:it.name,cat:it.cat,price:priceOf(it),sellerUid:it.sellerUid,sellerName:tx(it.seller)},slot,other?t.first_msg_other:t.first_msg(slot))
           .then(oid=>{toast(T().t_req_sent);if(S.cloudOrders.some(o=>o.id===oid))openChat(oid);else S.pendingOpen=oid;})
           .catch(err=>{console.warn('[DormLoop] book',err);toast(T().ord_err+dbErr(err));});
         return;}
@@ -1593,23 +1718,22 @@ app.addEventListener('click',e=>{
     case 'adv': {const o=S.orders.find(x=>x.id===id);o.status++;render();toast(o.status===1?t.t_conf:t.t_done);return;}
     case 'dealmenu': S.dealOpen=!S.dealOpen;break;
     case 'deal': {S.dealOpen=false;
-      if(id==='cancel'){S.deal=null;myItems().forEach(it=>setOff(it,null));render();toast(t.t_bundle_off);return;}
-      S.deal=+id;myItems().filter(it=>it.status!=='sold').forEach(it=>setOff(it,S.deal));
+      if(id==='cancel'){S.deal=null;myItems().filter(it=>!it.bb).forEach(it=>setOff(it,null));render();toast(t.t_bundle_off);return;}
+      S.deal=+id;myItems().filter(it=>it.status!=='sold'&&!it.bb).forEach(it=>setOff(it,S.deal));
       const lbl=t.deal_opts.find(o=>o[0]===id)[1];render();toast(t.t_deal(lbl,S.dorm.bld));return;}
     case 'dealpick': {const it=byId(id);if(!it||typeof S.deal!=='number')return;setOff(it,it.off===S.deal?null:S.deal);render();return;}
     case 'lang': {if(S.lang===id)return;S.lang=id;try{localStorage.setItem('dormloop-lang',id);}catch(err){}intro();render();toast(T().t_lang);return;}
-    case 'sell': S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;S.batchShots=[];loadAI().catch(()=>{});break;
+    case 'sell': if(credLeft()<=0){S.sheet='plans';S.planWhy='out';S.afterPlan='sell';toast(t.t_out);break;}S.view='sell';S.shot=0;S.shots=[0,0,0,0,0];S.camErr=null;S.batchShots=[];loadAI().catch(()=>{});break;
     case 'pickshot': S.shot=+id;break;
     case 'shoot': {const img=grab();if(!img){toast(t.cam_wait);return;}S.shots[S.shot]=img;nextShot();S.flash=true;render();S.flash=false;return;}
     case 'skipshot': nextShot();break;
     case 'shotsdone': {const m=missingReq();if(m>=0){S.shot=m;toast(t.need_req);}else S.shot=NSHOTS;break;}
     case 'reshoot': S.shot=0;S.shots=[0,0,0,0,0];break;
     case 'toreview': {if(missingReq()>=0){S.shot=missingReq();toast(t.need_req);break;}const pics=S.shots.filter(x=>typeof x==='string');S.view='review';
-      if(!pics.length){S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300,desc:''};S.aiDefs=null;S.aiPics=null;S.aiFail=false;S.defOk=[1,1];break;}
-      S.aiPics=pics;S.draft={name:'',cat:'cabinet',cond:'used',price:'',desc:''};S.aiDefs=[];S.defOk=[];
-      if(aiLeft()<=0){S.aiQuotaOut=true;S.aiFail=false;S.aiDefs=null;break;}
-      S.aiQuotaOut=false;runAI();return;}
-    case 'airetry': if(aiLeft()<=0){S.aiQuotaOut=true;render();return;}runAI();return;
+      if(!pics.length){S.draft={name:t.draft_name,cat:'cabinet',cond:'used',price:300,desc:'',slots:defaultSlots()};S.aiDefs=null;S.aiPics=null;S.aiFail=false;S.defOk=[1,1];break;}
+      S.aiPics=pics;S.draft={name:'',cat:'cabinet',cond:'used',price:'',desc:'',slots:defaultSlots()};S.aiDefs=[];S.defOk=[];
+      runAI();return;}
+    case 'airetry': runAI();return;
     case 'cond': {const d=S.draft;d.cond=id;
       // 賣家沒改過 AI 的價格時，換使用狀況就跟著重算
       if(d.newPrice&&String(d.price)===String(d.aiPrice)){const p=d.newPrice*({new:0.6,used:0.45,worn:0.3}[id]||0.45);d.price=d.aiPrice=p>=1000?Math.round(p/50)*50:Math.max(10,Math.round(p/10)*10);}
@@ -1619,6 +1743,7 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   if(S.edit&&S.view==='edit'){if(e.target.id==='e-name'){S.edit.name=e.target.value;return;}if(e.target.id==='e-price'){S.edit.price=e.target.value;return;}if(e.target.id==='e-desc'){S.edit.desc=e.target.value;return;}if(e.target.id==='e-catx'){S.edit.catText=e.target.value;return;}}
+  if(e.target.dataset&&e.target.dataset.sk!==undefined){const l=slotList(e.target.dataset.sk);const x=l&&l[+e.target.dataset.si];if(x)x[e.target.dataset.sf]=e.target.value;return;}
   if(e.target.dataset&&e.target.dataset.bi!==undefined){const b=S.batchItems[+e.target.dataset.bi];if(b)b[e.target.dataset.bf]=e.target.value;return;}
   if(e.target.id==='nick-input'){S.nickDraft=e.target.value;return;}
   if(e.target.id==='chat-input'){S.chatDraft=e.target.value;return;}
@@ -1650,6 +1775,7 @@ app.addEventListener('keydown',e=>{
   const box=document.getElementById('homeList');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});
 });
 app.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.sk!==undefined){const l=slotList(e.target.dataset.sk);const x=l&&l[+e.target.dataset.si];if(x)x[e.target.dataset.sf]=e.target.value;return;}
   if(e.target.id==='f-cat'||e.target.id==='e-cat'||e.target.dataset.bf==='cat'){
     const x=e.target.id==='f-cat'?'f-catx':e.target.id==='e-cat'?'e-catx':'b-catx-'+e.target.dataset.bi;
     const el=document.getElementById(x);if(el){el.hidden=e.target.value!=='other';if(!el.hidden)el.focus();}}
@@ -1676,24 +1802,27 @@ app.addEventListener('submit',e=>{
     const old=S.user.name;S.user.name=v;S.nickEdit=false;render();
     window.DL_DB.setNick(v).then(()=>toast(T().t_nick)).catch(err=>{S.user.name=old;render();toast(T().ord_err+dbErr(err));});return;}
   if(e.target.id==='editForm'){const d=S.edit,it=byId(S.editId);if(!d||!it||!window.DL_DB)return;
+    const cs=cleanSlots(d.slots);if(cs.err){toast(cs.err);return;}rememberSlots(cs.list);
     const nm=d.name.trim()||T().untitled,ds=(d.desc||'').trim();
     // 只改中文或英文其中一種時，另一種語言也一起換成新的內容
     const name=nm===tx(it.name)?it.name:{zh:nm,en:nm};const desc=ds===tx(it.desc)?it.desc:{zh:ds,en:ds};
-    window.DL_DB.update(it.id,{name,desc,price:parseInt(d.price,10)||0,cond:d.cond,cat:d.cat,catText:d.cat==='other'?(d.catText||'').trim():''})
+    window.DL_DB.update(it.id,{name,desc,price:parseInt(d.price,10)||0,cond:d.cond,cat:d.cat,catText:d.cat==='other'?(d.catText||'').trim():'',slots:cs.list})
       .then(()=>{toast(T().t_saved_edit);}).catch(err=>toast(T().ord_err+dbErr(err)));
     S.view=S.editFrom==='detail'?'detail':null;if(!S.view)S.tab='me';S.edit=null;render();return;}
   if(e.target.id==='chatForm'){const el=document.getElementById('chat-input');const txt=(el?el.value:'').trim();if(!txt||!S.orderId||!window.DL_ORD)return;
     el.value='';S.chatDraft='';window.DL_ORD.send(S.orderId,txt).catch(err=>{toast(T().ord_err+dbErr(err));});return;}
   if(e.target.id==='loginForm'){const v=(S.email||'').trim();if(/^[^\s@]+@(g\.)?nccu\.edu\.tw$/i.test(v)){signIn();}else{S.emailErr=true;render();const el=document.getElementById('login-email');if(el)el.focus();}return;}
-  const t=T();const d=S.draft;const price=Math.max(0,parseInt(d.price,10)||0);
+  const t=T();const d=S.draft;if(!d)return;const price=Math.max(0,parseInt(d.price,10)||0);
+  if(credLeft()<=0){S.sheet='plans';S.planWhy='out';render();return;}
+  const cs=cleanSlots(d.slots);if(cs.err){toast(cs.err);return;}rememberSlots(cs.list);
   const name=d.name.trim()||t.untitled;
   const nm=(d.aiName&&d.name===d.aiName&&d.nameZh)?{zh:d.nameZh,en:d.nameEn||d.nameZh}:{zh:name,en:name};
   const dtx=(d.desc||'').trim();const ds=(d.aiDesc&&d.desc===d.aiDesc&&d.descZh)?{zh:d.descZh,en:d.descEn||d.descZh}:(dtx?{zh:dtx,en:dtx}:{zh:L.zh.new_desc,en:L.en.new_desc});
-  const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:nm,price,cond:d.cond,b:1,cat:d.cat,catText:d.cat==='other'?(d.catText||'').trim():'',hot:0,sale:0,seller:S.user?{zh:S.user.name,en:S.user.name}:{zh:'申惟旻',en:'Wei-Min'},defects:curDefs().filter((x,i)=>S.defOk[i]),desc:ds};
+  const it={id:nextId++,photos:S.shots.filter(x=>typeof x==='string'),name:nm,price,cond:d.cond,b:1,cat:d.cat,catText:d.cat==='other'?(d.catText||'').trim():'',hot:0,sale:0,seller:S.user?{zh:S.user.name,en:S.user.name}:{zh:'申惟旻',en:'Wei-Min'},defects:curDefs().filter((x,i)=>S.defOk[i]),desc:ds,slots:cs.list};
   if(S.user&&window.DL_DB){
     S.draft=null;S.view=null;S.tab='me';render();toast(t.t_uploading);
-    window.DL_DB.publish({name:it.name,desc:it.desc,price:it.price,cond:it.cond,cat:it.cat,catText:it.catText,kw:d.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:it.defects||[]},it.photos)
-      .then(()=>toast(T().t_published)).catch(err=>{console.warn('[DormLoop] publish',err);toast(T().t_pub_fail+dbErr(err));});
+    window.DL_DB.publish({name:it.name,desc:it.desc,price:it.price,cond:it.cond,cat:it.cat,catText:it.catText,kw:d.kw||'',b:0,bldg:S.dorm.bld,dorm:myDorm(),defects:it.defects||[],slots:cs.list},it.photos)
+      .then(()=>{S.credits.used++;toast(T().t_published);if(S.view!=='sell'&&S.view!=='review'&&S.view!=='chat')render();}).catch(err=>{console.warn('[DormLoop] publish',err);toast(T().t_pub_fail+dbErr(err));});
     return;
   }
   items.unshift(it);
@@ -1714,11 +1843,8 @@ app.addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList
   if(!h||h==='login') S.view='login'; else S.deep=true;
   switch(h){
     case 'home': break;
-    case 'early': break;
-    case 'early-on': S.member=true;break;
-    case 'member': S.sheet='member';break;
-    case 'me-member': S.tab='me';S.member=true;break;
-    case 'detail-member': S.view='detail';S.itemId=2;S.member=true;break;
+    case 'plans': S.sheet='plans';break;
+    case 'buyback': S.view='buyback';S.tab='me';break;
     case 'detail-chair': S.view='detail';S.itemId=3;break;
     case 'drop': S.drop=true;break;
     case 'saved': S.tab='saved';break;
@@ -1729,7 +1855,7 @@ app.addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList
     case 'sell': S.view='sell';break;
     case 'sell-3': S.view='sell';S.shot=3;S.shots=[1,1,1,0,0];break;
     case 'sell-done': S.view='sell';S.shot=5;S.shots=[1,1,1,1,0];break;
-    case 'review': S.view='review';S.shots=[1,1,1,1,0];S.draft={name:T2.draft_name,cat:'cabinet',cond:'used',price:300};break;
+    case 'review': S.view='review';S.shots=[1,1,1,1,0];S.draft={name:T2.draft_name,cat:'cabinet',cond:'used',price:300,slots:[newSlot([])]};break;
     case 'detail': S.view='detail';S.itemId=2;break;
     case 'detail-dorm': S.view='detail';S.itemId=2;break;
     case 'orders': S.view='orders';break;
@@ -1741,7 +1867,7 @@ render();
 })();
 </script>
 <script type="module" src="js/firebase-auth.js?v=7"></script>
-<script type="module" src="js/db.js?v=18"></script>
+<script type="module" src="js/db.js?v=19"></script>
 <script type="module" src="js/orders.js?v=12"></script>
 </body>
 </html>
