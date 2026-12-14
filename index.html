@@ -786,6 +786,7 @@ const S={lang:savedLang,tab:'home',view:null,itemId:null,slot:0,building:1,drop:
   saved:(()=>{try{return (JSON.parse(localStorage.getItem('dl-saved')||'[]')||[]).map(String);}catch(e){return [];}})(),deal:null,dealOpen:false,moveOut:(()=>{try{return localStorage.getItem('dl-moveout')||'';}catch(e){return '';}})(),moEdit:false,method:'dorm',orders:[],
   mine:[],
   shot:0,shots:[0,0,0,0,0],flash:false,draft:null,dorm:{bld:'',floor:0},bldg:null,batch:false,batchShots:[],batchItems:[],batchSlots:[],credits:{used:0,bought:0,loaded:false},depot:[],myRev:{},rateDraft:{stars:0,comment:''},userStats:{},zoom:1,cloudOrders:[],orderId:null,chat:null,codes:{},codeInput:'',chatDraft:'',pendingOpen:null,sheet:null,defOk:[1,1]};
+window.DL_APP={S,render:()=>render()};   // 給 js/tour.js（新手導覽）用
 
 const T=()=>L[S.lang];
 const tx=v=>(v&&typeof v==='object')?v[S.lang]:v;
@@ -1217,6 +1218,7 @@ function me(){
     <h4>${t.my_listings}</h4>${rows?'':`<p class="empty" style="margin:0">${t.no_listings}</p>`}${rate!==null?`<p class="dealhint">${t.deal_hint(nSel)}</p>`:''}${rows}
     ${S.depot.length?`<h4>${t.dp_mine}</h4>${S.depot.map(o=>`<button class="linkrow" data-act="dpshow" data-id="${esc(o.itemId)}"><span>${esc(tx(o.itemName))}</span><small>${esc(o.slot||'')} ›</small></button>`).join('')}`:''}
     <button class="linkrow" data-act="orders">${t.my_orders}<small>${t.orders_n(S.user?S.cloudOrders.length:S.orders.length)}</small></button>
+    <button class="linkrow" data-act="tour">${S.lang==='en'?'Replay the app tour':'重看新手導覽'}<small>›</small></button>
     <h4>${t.settings}</h4>
     <div class="settings">
       <span class="lbl" id="lang-label">${svg(I.globe,18,1.8)}${t.lang_label}</span>
@@ -1596,6 +1598,7 @@ function render(){
   syncCam();
   syncScan();
   syncGal();
+  if(window.DL_TOUR)window.DL_TOUR.after();
 }
 
 app.addEventListener('click',e=>{
@@ -1605,6 +1608,7 @@ app.addEventListener('click',e=>{
   if(act!=='drop') S.drop=false;
   switch(act){
     case 'nav': S.tab=id;S.view=null;break;
+    case 'tour': S.tab='home';S.view=null;render();if(window.DL_TOUR){window.DL_TOUR.reset();window.DL_TOUR.start();}return;
     case 'glogin': signIn();return;
     case 'copylink': {const u=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t.t_copied)).catch(()=>{prompt(t.inapp_copy,u);});return;}
     case 'noop': return;
@@ -1887,6 +1891,7 @@ intro();
 render();
 })();
 </script>
+<script src="js/tour.js?v=1"></script>
 <script type="module" src="js/firebase-auth.js?v=7"></script>
 <script type="module" src="js/db.js?v=19"></script>
 <script type="module" src="js/orders.js?v=12"></script>
