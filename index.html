@@ -450,6 +450,13 @@ img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* ===== 上架方案、面交時段、平台收購 ===== */
 .planbar{margin:16px 16px 0;width:calc(100% - 32px)}
 .memcard .go{margin-left:auto;flex-shrink:0;align-self:center}
+/* ===== 減碳量估算（ESG）===== */
+.co2card{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;background:#E9F6EE;border:1.5px solid #BFE3CB;width:100%;text-align:left;font:inherit;color:inherit;box-sizing:border-box}
+.co2card i{flex-shrink:0;width:38px;height:38px;border-radius:19px;background:#2F8F5B;color:#fff;display:grid;place-items:center}
+.co2card b{display:block;font-size:14px;color:var(--ink)}
+.co2card span{font-size:12px;color:var(--muted)}
+.co2how{margin:-6px 0 0;padding:10px 12px;border-radius:12px;background:#F3FAF5;font-size:12px;line-height:1.6;color:var(--ink)}
+.co2done{margin:0;text-align:center;font-size:13px;font-weight:700;color:#2F8F5B}
 .plans{display:flex;flex-direction:column;gap:8px}
 .plan{display:flex;align-items:center;gap:12px;border:1.5px solid var(--chip);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;position:relative}
 .plan[aria-checked="true"]{border-color:var(--teal-deep);background:var(--mint)}
@@ -643,6 +650,7 @@ zh:{
   depot:'DormLoop 寄物站「Loop 站」',depot_short:'Loop 站',depot_place:'[地點待定]',depot_hours:'開放時間 [待定]',depot_slots:['開學週・平日 12:00–14:00','開學週・平日 17:00–20:00','開學週・週末 13:00–17:00'],
   dp_box_p:'這件是平台收購的商品：先在平台付款，再到 Loop 站，現場會有工作人員帶你取貨。',dp_pick:'選擇取貨時段',dp_seller:'賣家 DormLoop 平台・商品狀況已檢查',dp_buy:p=>`付款並預約取貨 ${p}`,dp_co_slot:'取貨時段',dp_co_place:'取貨地點',
   dp_ok:'付款成功，已預約取貨',dp_ok_sub:'到 Loop 站時，把取貨碼給工作人員看。',dp_code:'取貨碼',dp_mine:'Loop 站取貨',dp_paid:'已付款・查看取貨碼',dp_sold:'已售出',dp_fee_note:'在平台付款（示範付款，不會真的扣款），到 Loop 站取貨。',
+  co2_note:'估算值，不是碳權',co2_item:k=>`買二手這件，約減少 ${k} kg 碳排放（CO₂e）`,co2_done:k=>`這次交易約減少 ${k} kg 碳排放`,co2_me_h:k=>`你的交易約減少 ${k} kg 碳排放`,co2_me_sub:n=>`${n} 筆完成的交易・估算值，不是碳權・點我看怎麼算`,co2_me_zero:'完成交易後，這裡會累計你幫地球減少的碳排放',co2_how_p:'怎麼算：依商品分類，估計「製造一件新品」的碳排放，再乘以 50%（假設一半的買家原本會買新品）。係數取自國外的再利用研究：書桌 12.7、椅子 15、收納櫃 22.4、寢具與衣物 13.9、燈具 10、小家電 10、筆電／平板／手機 256.7、書籍 1.6 kg。其他分類還沒有可靠資料，暫不計算。這只是估算，不是經過認證的碳權。',
   fee_item:'商品',fee_buyer:'手續費',fee_none:'不收',fee_total:'合計',fee_note:'DormLoop 買賣都不收手續費，面交時直接付給賣家。',fee_freeitem:'免費物品不收',
   def_h:'AI 瑕疵標記',def_beta:'AI',def_none:'AI 沒有找到明顯瑕疵',def_hint:'標記位置對應商品照片上的編號',
   lv1:'輕微',lv2:'明顯',
@@ -724,6 +732,7 @@ en:{
   depot:'DormLoop storage, “Loop Station”',depot_short:'Loop Station',depot_place:'[Location TBD]',depot_hours:'Hours [TBD]',depot_slots:['Semester start · weekdays 12:00–14:00','Semester start · weekdays 17:00–20:00','Semester start · weekends 13:00–17:00'],
   dp_box_p:'DormLoop bought this item. Pay in the app, then go to Loop Station and staff will hand it to you.',dp_pick:'Pick a pickup time',dp_seller:'Sold by DormLoop · condition checked',dp_buy:p=>`Pay & book pickup ${p}`,dp_co_slot:'Pickup time',dp_co_place:'Pickup at',
   dp_ok:'Paid. Pickup booked',dp_ok_sub:'Show your pickup code to staff at Loop Station.',dp_code:'Pickup code',dp_mine:'Loop Station pickups',dp_paid:'Paid · see pickup code',dp_sold:'Sold',dp_fee_note:'Pay in the app (demo payment, no real charge), pick up at Loop Station.',
+  co2_note:'An estimate, not carbon credits',co2_item:k=>`Buying this secondhand saves about ${k} kg CO₂e`,co2_done:k=>`This deal saved about ${k} kg CO₂e`,co2_me_h:k=>`Your deals saved about ${k} kg CO₂e`,co2_me_sub:n=>`${n} completed deal${n===1?'':'s'} · an estimate, not carbon credits · tap for details`,co2_me_zero:'Complete a deal and we’ll add up the emissions you helped avoid',co2_how_p:'How we estimate: for each category we take the emissions of making a new item and multiply by 50% (assuming half of buyers would otherwise buy new). Factors come from overseas reuse studies: desk 12.7, chair 15, storage cabinet 22.4, bedding and clothes 13.9, lamp 10, small appliance 10, laptop/tablet/phone 256.7, book 1.6 kg. Other categories have no reliable data yet and count as 0. This is an estimate, not certified carbon credits.',
   fee_item:'Item',fee_buyer:'Fee',fee_none:'None',fee_total:'Total',fee_note:'DormLoop charges no fees. Pay the seller directly at pickup.',fee_freeitem:'No fee on free items',
   def_h:'AI flaw markers',def_beta:'AI',def_none:'AI found no visible flaws',def_hint:'Numbers match the markers on the photo',
   lv1:'Minor',lv2:'Visible',
@@ -1015,6 +1024,16 @@ function defList(it){
   return `<div class="defbox"><div class="dh">${svg(I.spark,16,2)}${t.def_h}<em>${t.def_beta}</em></div>
   ${ds.length?`<ol>${ds.map((d,i)=>`<li><span class="n">${i+1}</span><span class="tx"><b>${S.lang==='zh'?d.zh:d.en}</b><small>${S.lang==='zh'?d.dz:d.de}</small></span><span class="lv ${d.lv===2?'l2':''}">${d.lv===2?t.lv2:t.lv1}</span></li>`).join('')}</ol><small class="sub" style="font-size:12px">${t.def_hint}</small>`:`<span class="nodef">${svg(I.check,15,2.4)} ${t.def_none}</span>`}</div>`;
 }
+/* ---------- 減碳量估算（ESG）：每件 = 製造新品的碳排放 × 50%（估算，不是碳權）---------- */
+const CO2F={desk:12.7,chair:15,cabinet:22.4,bed:13.9,clothes:13.9,lamp:10,fan:10,books:1.6};
+const CO2DEV=/筆電|電腦|平板|手機|螢幕|laptop|notebook|macbook|tablet|ipad|iphone|phone|monitor/i;
+function co2Of(cat,name){const nm=typeof name==='string'?name:[name&&name.zh,name&&name.en].filter(Boolean).join(' ');
+  let f=CO2F[cat]||0;if(cat==='tech'&&CO2DEV.test(nm))f=256.7;return Math.round(f*0.5*10)/10;}
+const co2Fmt=k=>k>=100?String(Math.round(k)):String(k);
+function co2Total(){const done=(S.cloudOrders||[]).filter(o=>o.status==='done');
+  return {n:done.length,k:Math.round(done.reduce((a,o)=>a+co2Of(o.itemCat,o.itemName),0)*10)/10};}
+function co2MeCard(){const t=T();const c=co2Total();
+  return `<button class="co2card" data-act="co2how" aria-expanded="${!!S.co2How}"><i>${svg(I.leaf,18,2)}</i><span><b>${c.n?t.co2_me_h(co2Fmt(c.k)):t.co2_me_h(0)}</b><span>${c.n?t.co2_me_sub(c.n):t.co2_me_zero}</span></span></button>${S.co2How?`<p class="co2how">${t.co2_how_p}</p>`:''}`;}
 function feeBox(it){
   const t=T();const pr=priceOf(it);
   return `<div class="feebox"><div class="fr"><span>${t.fee_item}</span><span>NT$ ${pr}</span></div>
@@ -1082,7 +1101,7 @@ function ordCard(o){
       body=`<b style="font-size:14px;text-align:center">${t.code_seller}</b>${c&&window.qrcode?`<div class="qrbox">${qrSvg(c.qr)}</div>`:`<div class="qrbox wait">${t.qr_loading}</div>`}${c?`<div class="code" aria-label="${c.code}">${c.code.split('').map(d=>`<span>${d}</span>`).join('')}</div>`:''}<p class="note">${t.code_seller_note}</p>${cancelBtn}`;}
     else body=`<b style="font-size:14px">${t.code_buyer}</b><button class="btn btn-main scanbtn" data-act="oscan" data-id="${o.id}">${svg(I.cam,20,2)}${t.scan_btn}</button><span class="note">${t.or_type}</span><div class="codein"><input id="code-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="${esc(S.codeInput||'')}" aria-label="${t.or_type}"><button class="btn btn-line" data-act="ocomplete" data-id="${o.id}">${t.act_received}</button></div><p class="note">${t.code_buyer_note}</p>${cancelBtn}`;
   }
-  else if(o.status==='done') body=`<p class="done">${svg(I.check,16,2.6)} ${t.ord_st.done}</p><p class="note" style="text-align:center">${t.done_note}</p>${rateBox(o,seller)}`;
+  else if(o.status==='done') body=`<p class="done">${svg(I.check,16,2.6)} ${t.ord_st.done}</p><p class="note" style="text-align:center">${t.done_note}</p>${co2Of(o.itemCat,o.itemName)>0?`<p class="co2done">${t.co2_done(co2Fmt(co2Of(o.itemCat,o.itemName)))}</p>`:''}${rateBox(o,seller)}`;
   return `<div class="ohead"><span class="sq2" style="background:${it?tint(it):'var(--soft)'}">${svg(I[o.itemCat]||I.box,28,1.4)}${it?ph(it):''}</span><span class="col" style="flex:1;min-width:0;gap:2px"><b style="font-size:15px">${esc(tx(o.itemName))}</b><span class="meta">NT$ ${o.price} · ${t.ord_slot} ${esc(o.slot)}</span><span class="meta">${seller?t.role_seller:t.role_buyer}</span></span><span class="pill ${ordCls(o.status)}">${t.ord_st[o.status]||o.status}</span></div>${body}`;
 }
 function msgList(o){
@@ -1188,7 +1207,7 @@ function me(){
   const menu=S.dealOpen?`<div class="dealmenu" role="menu" aria-label="${t.deal_none}">${t.deal_opts.map(o=>`<button role="menuitemradio" aria-checked="${String(S.deal)===o[0]}" data-act="deal" data-id="${o[0]}"><span>${o[1]}${o[0]===SUGGEST?` <em class="sugtag">${t.tag_suggest}</em>`:''}</span>${String(S.deal)===o[0]?svg(I.check,18,2.4):''}</button>`).join('')}${S.deal!==null?`<button class="cancel" role="menuitem" data-act="deal" data-id="cancel">${t.deal_cancel}</button>`:''}</div>`:'';
   return `<div class="pad">
     <div class="profile"><span class="avatar">${S.user?esc([...S.user.name].pop()):t.me_initial}</span><span class="col" style="flex:1;min-width:0">${S.user&&S.nickEdit?`<form class="nickrow" id="nickForm"><input id="nick-input" maxlength="20" value="${esc(S.nickDraft??S.user.name)}" placeholder="${t.nick_ph}" aria-label="${t.nick_ph}" autocomplete="nickname"><button class="ok" type="submit">${t.nick_save}</button><button class="no" type="button" data-act="nickcancel">${t.nick_cancel}</button></form>`:`<b>${S.user?esc(S.user.name):t.me_name}${S.user?`<button class="nickbtn" data-act="nickedit">${t.nick_edit}</button>`:''}</b>`}<span class="sub" style="font-size:13px">${S.user?`${esc(myDorm()||t.dorm_unset)} · ${t.verified}<button class="nickbtn" data-act="dormedit">${t.dorm_edit}</button>`:t.me_sub}</span>${S.user?`<span class="sub" style="font-size:12px">${esc(S.user.email)}${statTxt(S.user.uid)}</span>`:''}</span></div>
-    ${S.user?`<div class="memcard"><i>${svg(I.spark,18,2)}</i><span><b>${t.cred_h(credLeftN())}</b><span>${t.cred_sub}</span></span><button class="unlist go" data-act="plans">${t.cred_buy}</button></div>`:''}
+    ${S.user?`<div class="memcard"><i>${svg(I.spark,18,2)}</i><span><b>${t.cred_h(credLeftN())}</b><span>${t.cred_sub}</span></span><button class="unlist go" data-act="plans">${t.cred_buy}</button></div>`+co2MeCard():''}
     <div class="countdown">${S.moEdit?`<span>${t.mo_unset_l}</span><input id="moInput" type="datetime-local" value="${esc(S.moveOut||'')}" style="height:46px;border:0;border-radius:12px;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;width:100%;box-sizing:border-box"><div style="display:flex;gap:8px"><button class="btn btn-main" data-act="mosave" style="flex:1;height:42px;background:#fff;color:var(--teal-deep)">${t.mo_save}</button>${S.moveOut?`<button type="button" data-act="moclear" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_clear}</button>`:''}<button type="button" data-act="mocancel" style="background:transparent;border:0;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:42px">${t.mo_cancel}</button></div>`
       :`<span style="display:flex;justify-content:space-between;align-items:center">${S.moveOut?t.cd_label:t.mo_unset_l}<button class="unlist" data-act="moedit" style="background:rgba(255,255,255,.16);color:#fff;border-color:transparent">${S.moveOut?t.mo_edit:t.mo_set}</button></span><strong id="cdTime">${moText()}</strong>${S.moveOut?`<span>${t.mo_when(moWhen())}</span>`:''}`}<span>${cur?t.cd_deal(cur):t.cd_unsold(S.mine.length)}</span>
       <button class="dealbtn" data-act="dealmenu" aria-haspopup="menu" aria-expanded="${!!S.dealOpen}"><span>${cur||t.deal_none}</span>${svg(I.chev,18,2.4)}</button>
@@ -1225,6 +1244,7 @@ function detail(){
       <p>${esc(tx(it.desc))}</p>
       ${defList(it)}
       ${feeBox(it)}
+      ${co2Of(it.cat,it.name)>0?`<div class="co2card"><i>${svg(I.leaf,18,2)}</i><span><b>${t.co2_item(co2Fmt(co2Of(it.cat,it.name)))}</b><span>${t.co2_note}</span></span></div>`:''}
       ${it.bb?`<div class="box"><b>${t.depot}・${t.depot_place}</b><small>${t.dp_box_p}</small><small>${t.depot_hours}</small></div>`:`<div class="box"><b>${t.m_dorm} · ${esc(it.dorm||t.dorm_unknown)}</b><small>${t.dorm_note}</small></div>`}
       <div class="col" style="gap:8px"><b style="font-size:14px">${it.bb?t.dp_pick:t.pick_time}</b>${past?`<small style="font-size:12px;color:var(--muted)">${t.slots_past}</small>`:''}<div class="slots">${opts.map((s,i)=>`<button data-act="slot" data-id="${i}" aria-pressed="${S.slot===i}">${esc(s)}</button>`).join('')}${it.bb?'':`<button class="other" data-act="slot" data-id="${opts.length}" aria-pressed="${S.slot===opts.length}">${t.slot_other}</button>`}</div></div>
       <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px"><span class="avatar" style="width:36px;height:36px;background:var(--blue);font-size:14px">${it.bb?'D':tx(it.seller)[0]}</span><span class="sub" style="font-size:13px;color:var(--ink-2)">${it.bb?t.dp_seller:t.seller(tx(it.seller))+(it.cloud?statTxt(it.sellerUid):'')}</span></div>
@@ -1645,6 +1665,7 @@ app.addEventListener('click',e=>{
     case 'clearq': if(history.state&&history.state.dlSearch)history.back();else clearSearch();return;
     case 'samefloor': S.bldg=S.dorm.bld||'';S.cat='all';S.homeTab=0;render();toast(t.t_same);return;
     case 'salepromo': S.bldg='';S.cat='all';S.homeTab=2;render();toast(t.t_sale);return;
+    case 'co2how': S.co2How=!S.co2How;break;
     case 'more': loadMoreItems();return;
     case 'open': {S.view='detail';S.galIdx=0;S.viewer=false;S.itemId=pid(id);S.slot=0;S.method='dorm';lastKey='';const it=byId(S.itemId);countView(it);
       if(it&&it.cloud&&!it.photos&&window.DL_DB){window.DL_DB.getPhotos(it.id).then(p=>{it.photos=p;photoCache[it.id]=p;if(S.view==='detail'&&S.itemId===it.id)render();}).catch(err=>console.warn('[DormLoop] photos',err));}
