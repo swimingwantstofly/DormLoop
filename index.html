@@ -1427,7 +1427,7 @@ function login(){
       <p class="lead">${t.login_sub}</p>
       <button type="button" class="gbtn" data-act="glogin">${svg(cap,22,2)}${t.g_btn}</button>
       ${IN_APP?`<div class="inapp" role="alert"><b>${t.inapp_h}</b>${t.inapp_p}<br><button type="button" data-act="copylink">${t.inapp_copy}</button></div>`:''}
-      ${S.loginErr?`<p class="lerr2" role="alert">${esc(S.loginErr)}</p>`:''}
+      ${S.loginErr?`<p class="lerr2" role="alert">${t[S.loginErr.k]}${S.loginErr.code?`<br><small style="opacity:.7">${esc(S.loginErr.code)}</small>`:''}</p>`:''}
       <p class="fine">${t.fine}</p>
     </form>
     ${(S.verifying||(!S.authReady&&WAS_IN))?`<div class="verifying" role="status"><span class="spin"></span>${t.verifying}</div>`:''}
@@ -1442,8 +1442,12 @@ async function signIn(){
     S.verifying=false;render();
     const c=(e&&e.code)||'';
     if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
-    toast(c==='dl/not-nccu'?t.auth_not_nccu:c==='auth/unauthorized-domain'?t.auth_domain:c==='auth/popup-blocked'?t.auth_popup:t.auth_fail);
-    console.warn('[DormLoop] sign-in error',c,e);S.loginErr=(c||String(e&&e.message||e)).slice(0,120);render();
+    // 存提示的名稱（不是文字），切換中英文時紅字也會跟著換
+    const k=c==='dl/not-nccu'?'auth_not_nccu':c==='auth/unauthorized-domain'?'auth_domain':c==='auth/popup-blocked'?'auth_popup':'auth_fail';
+    toast(t[k]);
+    console.warn('[DormLoop] sign-in error',c,e);
+    // 不明原因的錯誤，在說明後面附上錯誤代碼，方便回報
+    S.loginErr={k,code:k==='auth_fail'?(c||String(e&&e.message||e)).slice(0,120):''};render();
   }
 }
 /* Firebase 登入狀態改變時（登入、登出、重新整理頁面） */
